@@ -30,7 +30,29 @@ cp .env.example .env   # preencha as credenciais do R2
 docker compose up --build
 ```
 
-A API sobe em `http://localhost:3000`, o worker de OCR em `http://localhost:8000`.
+A API sobe em `http://localhost:3300`, o worker de OCR em `http://localhost:8000`.
+
+> **Pré-requisito de R2:** os dois buckets (`R2_ORIGINALS_BUCKET` e
+> `R2_PROCESSED_BUCKET`) precisam existir na conta R2 **antes** do primeiro
+> upload. Crie-os no painel da Cloudflare R2 — um token escopado a operações de
+> objeto autentica e lê/grava objetos, mas não cria buckets. Sem eles, o
+> `POST /v1/ocr` faz a leitura por OCR normalmente e falha apenas no
+> arquivamento, retornando `503 Could not process plate`.
+
+### Testar o fluxo
+
+```bash
+# leitura pura (sem R2), com uma placa real da sprint-challenge
+B64=$(base64 -i ../../sprint-challenge-2-2026/placas/originais/M-01.png)
+curl -s -X POST http://localhost:8000/ocr \
+  -H 'content-type: application/json' \
+  -d "{\"image_base64\":\"$B64\",\"rotation\":0}"
+
+# fluxo completo pelo gateway (requer buckets R2 criados)
+curl -s -X POST http://localhost:3300/v1/ocr \
+  -H 'content-type: application/json' \
+  -d "{\"assetCode\":\"M-01\",\"imageBase64\":\"$B64\"}"
+```
 
 ## Princípios de código
 
