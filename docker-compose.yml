@@ -1,0 +1,98 @@
+services:
+  mongodb:
+    container_name: intelligent-machine-db
+    image: mongo:6.0.9-jammy
+    restart: always
+    networks:
+      - intelligent-machine-network
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASS}
+      MONGO_INITDB_DATABASE: ${MONGO_DB}
+    volumes:
+      - ./mongo-volume:/data/db
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: '1GB'
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 15s
+      timeout: 120s
+      retries: 30
+      start_period: 20s
+
+  ocr-processor:
+    container_name: intelligent-machine-ocr
+    restart: always
+    build:
+      context: ./ocr-processor
+      dockerfile: Dockerfile
+    networks:
+      - intelligent-machine-network
+    ports:
+      - '8000:8000'
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: '1GB'
+    healthcheck:
+      test: python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"
+      interval: 15s
+      timeout: 60s
+      retries: 20
+      start_period: 20s
+
+  api:
+    container_name: intelligent-machine-api
+    restart: always
+    env_file: .env
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    networks:
+      - intelligent-machine-network
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: ${PORT}
+      LOG_LEVEL: ${LOG_LEVEL}
+      APP_SECRET: ${APP_SECRET}
+      MONGO_CONNECTION_TYPE: ${MONGO_CONNECTION_TYPE}
+      MONGO_USER: ${MONGO_USER}
+      MONGO_PASS: ${MONGO_PASS}
+      MONGO_HOST: ${MONGO_HOST}
+      MONGO_PORT: ${MONGO_PORT}
+      MONGO_DB: ${MONGO_DB}
+      OCR_JOBS_COLLECTION: ${OCR_JOBS_COLLECTION}
+      OCR_PROCESSOR_URL: ${OCR_PROCESSOR_URL}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY}
+      R2_ORIGINALS_BUCKET: ${R2_ORIGINALS_BUCKET}
+      R2_PROCESSED_BUCKET: ${R2_PROCESSED_BUCKET}
+    volumes:
+      - ./logs/:/home/logs
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      ocr-processor:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: '0.5GB'
+    healthcheck:
+      test: curl --silent --fail http://localhost:3000/v1 || exit 1
+      interval: 30s
+      timeout: 60s
+      retries: 20
+      start_period: 30s
+
+networks:
+  intelligent-machine-network:
+    driver: bridge

@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# env & secrets
+.env
+**/.env
+!**/.env.example
+
+# logs
+logs/
+*.log
+npm-logs/
+
+# coverage / test artifacts
+coverage/
+.nyc_output/
+
+# data volumes
+mongo-volume/
+
+# os
+.DS_Store
