@@ -1,0 +1,38 @@
+import 'dotenv/config';
+
+const {
+  APP_SECRET,
+  LOG_LEVEL,
+  PORT,
+  MONGO_CONNECTION_TYPE,
+  MONGO_USER,
+  MONGO_PASS,
+  MONGO_HOST,
+  MONGO_PORT,
+  MONGO_DB,
+  OCR_JOBS_COLLECTION,
+  OCR_PROCESSOR_URL,
+} = process.env;
+
+const config = {
+  app: {
+    port: PORT,
+    logLevel: LOG_LEVEL,
+    secret: APP_SECRET,
+    ocrProcessorUrl: OCR_PROCESSOR_URL,
+  },
+  db: {
+    databaseURL: `${
+      MONGO_CONNECTION_TYPE}${
+      MONGO_USER}:${
+      MONGO_PASS}@${
+      MONGO_HOST}:${
+      MONGO_PORT}/${
+      MONGO_DB}?authSource=admin`,
+    collections: {
+      ocrJobs: OCR_JOBS_COLLECTION,
+    },
+  },
+};
+
+export default Object.freeze(config);

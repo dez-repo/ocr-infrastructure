@@ -1,0 +1,22 @@
+{
+  "name": "intelligent-machine-api",
+  "version": "0.1.0",
+  "description": "Gateway da Intelligent Machine — recebe placas, delega OCR e arquiva no R2",
+  "main": "app/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app/index.js",
+    "test": "node --test ./tests/**/*.test.js"
+  },
+  "author": "Filipe M. Silva",
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "@intelligent-machine/storage": "file:../storage",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.1",
+    "mongodb": "^6.8.0",
+    "pino": "^9.4.0",
+    "simple-connection": "^4.1.0"
+  }
+}

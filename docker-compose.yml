@@ -50,8 +50,8 @@ services:
     restart: always
     env_file: .env
     build:
-      context: ./api
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: ./api/Dockerfile
     networks:
       - intelligent-machine-network
     ports:
@@ -75,7 +75,7 @@ services:
       R2_ORIGINALS_BUCKET: ${R2_ORIGINALS_BUCKET}
       R2_PROCESSED_BUCKET: ${R2_PROCESSED_BUCKET}
     volumes:
-      - ./logs/:/home/logs
+      - ./logs/:/home/api/logs
     depends_on:
       mongodb:
         condition: service_healthy
