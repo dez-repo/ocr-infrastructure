@@ -1,0 +1,19 @@
+{
+  "name": "@intelligent-machine/storage",
+  "version": "0.1.0",
+  "description": "Camada de armazenamento de imagens em Cloudflare R2",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "test": "node --test ./tests/**/*.test.js"
+  },
+  "author": "Filipe M. Silva",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.654.0",
+    "@aws-sdk/s3-request-presigner": "^3.657.0"
+  }
+}
