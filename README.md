@@ -32,12 +32,13 @@ docker compose up --build
 
 A API sobe em `http://localhost:3300`, o worker de OCR em `http://localhost:8000`.
 
-> **Pré-requisito de R2:** os dois buckets (`R2_ORIGINALS_BUCKET` e
-> `R2_PROCESSED_BUCKET`) precisam existir na conta R2 **antes** do primeiro
-> upload. Crie-os no painel da Cloudflare R2 — um token escopado a operações de
-> objeto autentica e lê/grava objetos, mas não cria buckets. Sem eles, o
-> `POST /v1/ocr` faz a leitura por OCR normalmente e falha apenas no
-> arquivamento, retornando `503 Could not process plate`.
+> **Pré-requisito de R2:** o bucket precisa existir na conta R2 **antes** do
+> primeiro upload (um token escopado a operações de objeto lê/grava, mas não
+> cria buckets). `R2_ORIGINALS_BUCKET` e `R2_PROCESSED_BUCKET` podem apontar
+> para o **mesmo** bucket — original e processada usam chaves distintas
+> (`<assetCode>/<jobId>/original` e `.../processed.png`). O ambiente atual usa
+> um único bucket `inteligent-machines`. Sem o bucket, o `POST /v1/ocr` faz a
+> leitura por OCR normalmente e falha apenas no arquivamento (`503`).
 
 ### Testar o fluxo
 
