@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "Intelligent Machine",
+    "description": "Coleção para executar a Intelligent Machine via Postman.\n\nDois grupos:\n- **API Gateway** (porta 3300): recebe a placa, delega ao OCR, arquiva no R2 e persiste o job.\n- **OCR Worker** (porta 8000): leitura OCR direta — funciona sem o R2.\n\nVariáveis usadas (defina no Environment): `baseUrl`, `ocrUrl`, `assetCode`, `rotation`, `imageBase64`, `jobId`.\n\nPré-requisito: suba a stack com `docker compose up -d`. O `POST /v1/ocr` só completa com os 2 buckets R2 criados; sem eles, a leitura OCR ocorre e o arquivamento retorna 503 (use o grupo OCR Worker para testar o OCR isoladamente).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API Gateway",
+      "item": [
+        {
+          "name": "Health — GET /v1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/v1", "host": ["{{baseUrl}}"], "path": ["v1"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('responde working', () => pm.expect(pm.response.json().message).to.eql('working'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Processar placa — POST /v1/ocr",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetCode\": \"{{assetCode}}\",\n  \"imageBase64\": \"{{imageBase64}}\",\n  \"contentType\": \"image/png\",\n  \"rotation\": {{rotation}}\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/v1/ocr", "host": ["{{baseUrl}}"], "path": ["v1", "ocr"] }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('imageBase64')) {",
+                  "  console.warn('imageBase64 vazio — rode postman/seed-env.sh para preencher com a placa M-01.');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201 (job criado)', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "if (pm.response.code === 201) {",
+                  "  pm.environment.set('jobId', body.id);",
+                  "  pm.test('retorna campos', () => pm.expect(body.fields).to.be.an('object'));",
+                  "  console.log('jobId salvo:', body.id);",
+                  "} else if (pm.response.code === 424 || pm.response.code === 503) {",
+                  "  console.warn('Dependência indisponível — provavelmente os buckets R2 não existem. Veja postman/README.md.');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar resultado — GET /v1/ocr/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/ocr/{{jobId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "ocr", "{{jobId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('tem URLs assinadas das imagens', () => pm.expect(b.images).to.have.property('originalUrl'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OCR Worker (direto)",
+      "item": [
+        {
+          "name": "Health — GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{ocrUrl}}/health", "host": ["{{ocrUrl}}"], "path": ["health"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('status ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ler placa — POST /ocr",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image_base64\": \"{{imageBase64}}\",\n  \"rotation\": {{rotation}}\n}"
+            },
+            "url": { "raw": "{{ocrUrl}}/ocr", "host": ["{{ocrUrl}}"], "path": ["ocr"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('extraiu asset_code', () => pm.expect(b.fields.asset_code).to.be.a('string'));",
+                  "console.log('campos lidos:', JSON.stringify(b.fields));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
