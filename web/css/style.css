@@ -14,6 +14,10 @@ body {
   color: var(--im-ink);
 }
 
+.login-page {
+  background-color: var(--im-ink);
+}
+
 .navbar-im {
   background-color: var(--im-ink);
 }
@@ -30,6 +34,10 @@ body {
 .navbar-im .nav-link.active,
 .navbar-im .nav-link:hover {
   color: #ffffff;
+}
+
+.navbar-user {
+  color: #cadcfc;
 }
 
 .card-im {
@@ -59,6 +67,10 @@ body {
   color: var(--im-muted);
 }
 
+.text-muted-light {
+  color: #94a3b8;
+}
+
 .badge-im-completed {
   background-color: #dcfce7;
   color: #15803d;
@@ -72,6 +84,11 @@ body {
 .badge-im-error {
   background-color: #fee2e2;
   color: #b91c1c;
+}
+
+.badge-twin {
+  background-color: #ccfbf1;
+  color: #0f766e;
 }
 
 .plate-preview {
@@ -89,10 +106,6 @@ body {
   border-radius: 0.75rem;
 }
 
-.hero-im .text-muted-light {
-  color: #94a3b8;
-}
-
 .dropzone {
   border: 2px dashed var(--im-border);
   border-radius: 0.75rem;
@@ -108,8 +121,40 @@ body {
   background-color: #f0fdfa;
 }
 
+.location-status {
+  min-height: 1.5rem;
+}
+
 .field-key {
   font-family: 'Courier New', monospace;
   color: var(--im-muted);
   font-size: 0.85rem;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.metric-unit {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--im-muted);
+  margin-left: 0.25rem;
+}
+
+.chart-box {
+  position: relative;
+  height: 280px;
+}
+
+.twin-frame {
+  display: block;
+  width: 100%;
+  height: 680px;
+  border: 0;
+  background-color: #0e1117;
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
 }

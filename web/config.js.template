@@ -1,3 +1,4 @@
-// Gerado no start do container a partir de ASSETS_API_BASE_URL (ver Dockerfile/entrypoint).
-// Fora do Docker, edite este valor direto ou sirva o arquivo com seu próprio processo de build.
+// Gerado no start do container a partir das variáveis de ambiente (ver docker-entrypoint.sh).
+// São URLs vistas pelo NAVEGADOR, não pela rede interna do Docker.
 window.API_BASE_URL = "${API_BASE_URL}";
+window.TWIN_DASHBOARD_URL = "${TWIN_DASHBOARD_URL}";

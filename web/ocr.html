@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ler Placa · Intelligent Machine</title>
+  <script src="config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>Auth.requireLogin();</script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
   <link rel="stylesheet" href="css/style.css" />
@@ -17,10 +20,14 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link active" href="ocr.html">Ler Placa</a></li>
           <li class="nav-item"><a class="nav-link" href="assets.html">Ativos</a></li>
           <li class="nav-item"><a class="nav-link" href="history.html">Histórico</a></li>
+          <li class="nav-item d-flex align-items-center gap-2 ms-lg-3 mt-2 mt-lg-0">
+            <span class="navbar-user small"><i class="bi bi-person-circle"></i> <span data-slot="username"></span></span>
+            <button type="button" class="btn btn-sm btn-outline-light" data-action="logout"><i class="bi bi-box-arrow-right"></i> Sair</button>
+          </li>
         </ul>
       </div>
     </div>
@@ -28,7 +35,7 @@
 
   <div class="container pb-5">
     <h1 class="h3 fw-bold mb-1">Ler placa de um ativo</h1>
-    <p class="text-im-muted mb-4">Escolha o ativo, envie a foto da placa e veja os campos extraídos.</p>
+    <p class="text-im-muted mb-4">Fotografe a placa: o OCR identifica o ativo, a leitura guarda onde a foto foi tirada e o dashboard do ativo fica a um clique.</p>
 
     <div id="alertBox"></div>
 
@@ -36,16 +43,16 @@
       <div class="col-lg-5">
         <div class="card card-im">
           <div class="card-body">
-            <form id="ocrForm">
+            <form id="ocrForm" novalidate>
               <div class="mb-3">
-                <label class="form-label">Ativo *</label>
-                <select class="form-select" id="fieldAssetSelect" required>
-                  <option value="" disabled selected>Carregando ativos…</option>
+                <label class="form-label" for="fieldAssetSelect">Ativo</label>
+                <select class="form-select" id="fieldAssetSelect">
+                  <option value="__auto__" selected>Identificar pela placa (automático)</option>
                 </select>
               </div>
 
               <div class="mb-3 d-none" id="manualCodeWrapper">
-                <label class="form-label">Código do ativo *</label>
+                <label class="form-label" for="fieldManualCode">Código do ativo *</label>
                 <input type="text" class="form-control" id="fieldManualCode" placeholder="Ex.: M-05" />
               </div>
 
@@ -53,16 +60,17 @@
                 <label class="form-label">Foto da placa *</label>
                 <div class="dropzone" id="dropzone">
                   <i class="bi bi-camera fs-2 text-im-muted"></i>
-                  <p class="mb-0 text-im-muted">Clique para escolher ou tirar uma foto</p>
-                  <input type="file" accept="image/*" capture="environment" id="fieldImage" class="d-none" required />
+                  <p class="mb-0 text-im-muted">Toque para tirar ou escolher uma foto</p>
+                  <input type="file" accept="image/*" capture="environment" id="fieldImage" class="d-none" />
                 </div>
                 <img id="imagePreview" class="plate-preview mt-3 d-none" alt="Pré-visualização da placa" />
+                <div id="locationStatus" class="small text-im-muted mt-2 location-status"></div>
               </div>
 
               <details class="mb-3">
                 <summary class="text-im-muted" style="cursor:pointer;">Opções avançadas</summary>
                 <div class="mt-2">
-                  <label class="form-label">Rotação conhecida (graus)</label>
+                  <label class="form-label" for="fieldRotation">Rotação conhecida (graus)</label>
                   <input type="number" class="form-control" id="fieldRotation" value="0" step="0.1" />
                 </div>
               </details>
@@ -82,7 +90,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/ocr.js"></script>

@@ -7,6 +7,7 @@
   const modalEl = document.getElementById('assetModal');
   const modalTitle = document.getElementById('assetModalTitle');
   const codeField = document.getElementById('fieldCode');
+  const digitalTwinField = document.getElementById('fieldDigitalTwin');
   const deleteModalEl = document.getElementById('deleteModal');
   const deleteAssetCodeEl = document.getElementById('deleteAssetCode');
   const btnConfirmDelete = document.getElementById('btnConfirmDelete');
@@ -30,6 +31,7 @@
     manufacturer: document.getElementById('fieldManufacturer').value.trim(),
     model: document.getElementById('fieldModel').value.trim(),
     expectedPlateFields: parseFieldList(document.getElementById('fieldExpectedPlateFields').value),
+    digitalTwin: digitalTwinField.checked,
   });
 
   const fillForm = (asset) => {
@@ -39,12 +41,18 @@
     document.getElementById('fieldManufacturer').value = asset.manufacturer || '';
     document.getElementById('fieldModel').value = asset.model || '';
     document.getElementById('fieldExpectedPlateFields').value = (asset.expectedPlateFields || []).join(', ');
+    digitalTwinField.checked = Boolean(asset.digitalTwin);
   };
 
   const resetForm = () => {
     form.reset();
     codeField.disabled = false;
   };
+
+  const twinCell = (asset) =>
+    asset.digitalTwin
+      ? '<span class="badge badge-twin"><i class="bi bi-broadcast"></i> conectado</span>'
+      : '<span class="text-im-muted small">—</span>';
 
   const rowHtml = (asset) => `
     <tr>
@@ -53,11 +61,15 @@
       <td>${escapeHtml(asset.sector) || '—'}</td>
       <td>${escapeHtml(asset.manufacturer) || '—'}</td>
       <td>${escapeHtml(asset.model) || '—'}</td>
-      <td class="text-end">
-        <button class="btn btn-sm btn-outline-secondary btn-edit" data-code="${escapeHtml(asset.code)}">
+      <td>${twinCell(asset)}</td>
+      <td class="text-end text-nowrap">
+        <a class="btn btn-sm btn-outline-secondary" href="${dashboardUrl(asset.code)}" title="Dashboard do ativo">
+          <i class="bi bi-speedometer2"></i>
+        </a>
+        <button class="btn btn-sm btn-outline-secondary btn-edit" data-code="${escapeHtml(asset.code)}" title="Editar">
           <i class="bi bi-pencil"></i>
         </button>
-        <button class="btn btn-sm btn-outline-danger btn-delete" data-code="${escapeHtml(asset.code)}">
+        <button class="btn btn-sm btn-outline-danger btn-delete" data-code="${escapeHtml(asset.code)}" title="Excluir">
           <i class="bi bi-trash"></i>
         </button>
       </td>
@@ -68,7 +80,7 @@
     const isEmpty = assets.length === 0;
     if (isEmpty) {
       tableBody.innerHTML =
-        '<tr><td colspan="6" class="text-center text-im-muted py-4">Nenhum ativo cadastrado ainda.</td></tr>';
+        '<tr><td colspan="7" class="text-center text-im-muted py-4">Nenhum ativo cadastrado ainda.</td></tr>';
       return;
     }
 
@@ -81,14 +93,16 @@
       renderAssets(assets);
     } catch (err) {
       showAlert(alertBox, friendlyErrorMessage(err));
-      tableBody.innerHTML = '<tr><td colspan="6" class="text-center text-danger py-4">Falha ao carregar.</td></tr>';
+      tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-danger py-4">Falha ao carregar.</td></tr>';
     }
   };
 
-  const openCreateModal = () => {
+  const openCreateModal = (prefillCode = '') => {
     editingCode = null;
     resetForm();
+    codeField.value = prefillCode;
     modalTitle.textContent = 'Novo ativo';
+    assetModal.show();
   };
 
   const openEditModal = async (code) => {
@@ -143,6 +157,13 @@
     }
   };
 
+  // Vindo da leitura de placa (?new=CODE): abre o cadastro já com o código lido.
+  const openRequestedCreate = () => {
+    const requestedCode = new URLSearchParams(location.search).get('new');
+    const hasRequest = Boolean(requestedCode);
+    if (hasRequest) openCreateModal(requestedCode);
+  };
+
   // Delegação de eventos nos botões de cada linha (a tabela é re-renderizada a cada load).
   tableBody.addEventListener('click', (event) => {
     const editBtn = event.target.closest('.btn-edit');
@@ -152,9 +173,10 @@
     if (deleteBtn) requestDelete(deleteBtn.dataset.code);
   });
 
-  document.getElementById('btnNewAsset').addEventListener('click', openCreateModal);
+  document.getElementById('btnNewAsset').addEventListener('click', () => openCreateModal());
   form.addEventListener('submit', submitForm);
   btnConfirmDelete.addEventListener('click', confirmDelete);
 
   loadAssets();
+  openRequestedCreate();
 })();

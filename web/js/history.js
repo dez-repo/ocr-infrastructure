@@ -10,25 +10,25 @@
 
   const jobModal = new bootstrap.Modal(jobModalEl);
 
-  const mainFieldsSummary = (fields) => {
-    const entries = Object.entries(fields || {}).filter(([, value]) => value);
-    const hasFields = entries.length > 0;
+  const dashboardButton = (assetCode) => {
+    const hasCode = Boolean(assetCode);
+    if (!hasCode) return '';
 
-    if (!hasFields) return '—';
-
-    return entries
-      .slice(0, 3)
-      .map(([key, value]) => `${escapeHtml(key)}: ${escapeHtml(value)}`)
-      .join(' · ');
+    return `
+      <a class="btn btn-sm btn-outline-secondary" href="${dashboardUrl(assetCode)}" title="Dashboard do ativo">
+        <i class="bi bi-speedometer2"></i>
+      </a>`;
   };
 
   const rowHtml = (job) => `
     <tr>
       <td>${formatDate(job.createdAt)}</td>
-      <td class="fw-semibold">${escapeHtml(job.assetCode)}</td>
-      <td>${statusBadge(job.status)}</td>
-      <td class="text-im-muted small">${mainFieldsSummary(job.fields)}</td>
-      <td class="text-end">
+      <td class="fw-semibold">${escapeHtml(job.assetCode) || '—'}</td>
+      <td>${identificationBadge(job.identifiedBy)}</td>
+      <td>${locationCell(job.location)}</td>
+      <td class="text-im-muted small">${fieldsSummary(job.fields)}</td>
+      <td class="text-end text-nowrap">
+        ${dashboardButton(job.assetCode)}
         <button class="btn btn-sm btn-outline-secondary btn-view" data-id="${escapeHtml(job.id)}">
           <i class="bi bi-eye"></i> Ver
         </button>
@@ -40,7 +40,7 @@
     const isEmpty = jobs.length === 0;
     if (isEmpty) {
       tableBody.innerHTML =
-        '<tr><td colspan="5" class="text-center text-im-muted py-4">Nenhuma leitura registrada ainda.</td></tr>';
+        '<tr><td colspan="6" class="text-center text-im-muted py-4">Nenhuma leitura registrada ainda.</td></tr>';
       return;
     }
 
@@ -53,7 +53,7 @@
       renderJobs(jobs);
     } catch (err) {
       showAlert(alertBox, friendlyErrorMessage(err));
-      tableBody.innerHTML = '<tr><td colspan="5" class="text-center text-danger py-4">Falha ao carregar.</td></tr>';
+      tableBody.innerHTML = '<tr><td colspan="6" class="text-center text-danger py-4">Falha ao carregar.</td></tr>';
     }
   };
 
@@ -67,17 +67,11 @@
     }
   };
 
-  const fieldsTable = (fields) => {
-    const entries = Object.entries(fields || {}).filter(([, value]) => value !== null && value !== undefined);
-    const hasFields = entries.length > 0;
+  const detailLocation = (location) => {
+    const isKnown = hasLocation(location);
+    if (!isKnown) return '<span class="text-im-muted">Sem geolocalização</span>';
 
-    if (!hasFields) return '<p class="text-im-muted mb-0">Nenhum campo foi extraído.</p>';
-
-    const rows = entries
-      .map(([key, value]) => `<tr><td class="field-key">${escapeHtml(key)}</td><td>${escapeHtml(value)}</td></tr>`)
-      .join('');
-
-    return `<table class="table table-sm mb-0"><tbody>${rows}</tbody></table>`;
+    return `<a href="${mapUrl(location)}" target="_blank" rel="noopener"><i class="bi bi-geo-alt-fill"></i> ${formatLocation(location)}</a>`;
   };
 
   const openJobDetail = async (id) => {
@@ -87,28 +81,21 @@
 
     try {
       const job = await Api.getJob(id);
-      const hasImages = Boolean(job.images);
 
-      jobModalTitle.textContent = `${job.assetCode} — ${formatDate(job.createdAt)}`;
+      jobModalTitle.textContent = `${job.assetCode || 'Ativo não identificado'} — ${formatDate(job.createdAt)}`;
       jobModalBody.innerHTML = `
-        <div class="mb-3">${statusBadge(job.status)}</div>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          ${statusBadge(job.status)}
+          ${identificationBadge(job.identifiedBy)}
+        </div>
+        <dl class="row small mb-3">
+          <dt class="col-sm-3 text-im-muted">Operador</dt>
+          <dd class="col-sm-9">${escapeHtml(job.operator) || '—'}</dd>
+          <dt class="col-sm-3 text-im-muted">Local da foto</dt>
+          <dd class="col-sm-9">${detailLocation(job.location)}</dd>
+        </dl>
         ${fieldsTable(job.fields)}
-        ${
-          hasImages
-            ? `
-              <div class="row g-3 mt-3">
-                <div class="col-6">
-                  <p class="text-im-muted mb-1 small">Original</p>
-                  <img src="${job.images.originalUrl}" class="plate-preview" alt="Imagem original" />
-                </div>
-                <div class="col-6">
-                  <p class="text-im-muted mb-1 small">Processada</p>
-                  <img src="${job.images.processedUrl}" class="plate-preview" alt="Imagem processada" />
-                </div>
-              </div>
-            `
-            : ''
-        }
+        ${imagesPair(job.images)}
       `;
     } catch (err) {
       jobModalTitle.textContent = 'Erro';
