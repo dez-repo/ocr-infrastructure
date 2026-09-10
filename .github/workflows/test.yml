@@ -1,0 +1,73 @@
+name: Tests
+
+on:
+  workflow_call
+
+jobs:
+  api:
+    name: api + storage (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22.x, 24.x]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: storage — npm ci
+        working-directory: storage
+        run: npm ci
+      - name: storage — unit tests
+        working-directory: storage
+        run: npm test
+
+      - name: api — npm ci
+        working-directory: api
+        run: npm ci
+      - name: api — unit tests
+        working-directory: api
+        run: npm test
+
+  twin-sensor:
+    name: twin-sensor (Node 24.x)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+      - name: npm ci
+        working-directory: twin-sensor
+        run: npm ci
+      - name: unit tests
+        working-directory: twin-sensor
+        run: npm run test:unit
+
+  ocr-processor:
+    name: ocr-processor (Python 3.11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: install
+        working-directory: ocr-processor
+        run: pip install -r requirements.txt pytest
+      - name: unit tests
+        working-directory: ocr-processor
+        run: python -m pytest -q
+
+  compose:
+    name: docker compose config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: validate compose with the example env
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+      - name: validate the deploy env checker
+        run: node scripts/check-env.mjs .env.example || test $? -eq 1
