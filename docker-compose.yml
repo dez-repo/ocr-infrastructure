@@ -156,10 +156,11 @@ services:
   twin-dashboard:
     container_name: intelligent-machine-twin-dashboard
     restart: always
-    # Dashboard Streamlit do Forzy, buildado direto do repositório público do
-    # time (sem copiar o código para cá). API_URL aponta para o sensor simulado.
+    # Dashboard Streamlit do Forzy (código do forzy-digital-twin-core, ver
+    # twin-dashboard/README.md). API_URL aponta para o sensor simulado.
     build:
-      context: https://github.com/Nikkas1/forzy-digital-twin-core.git#main
+      context: ./twin-dashboard
+      dockerfile: Dockerfile
     networks:
       - intelligent-machine-network
     ports:
