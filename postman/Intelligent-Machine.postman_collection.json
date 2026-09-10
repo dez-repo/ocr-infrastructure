@@ -1,16 +1,21 @@
 {
   "info": {
     "name": "Intelligent Machine",
-    "description": "Coleção para executar a Intelligent Machine via Postman.\n\nDois grupos:\n- **API Gateway** (porta 3300): recebe a placa, delega ao OCR, arquiva no R2 e persiste o job.\n- **OCR Worker** (porta 8000): leitura OCR direta — funciona sem o R2.\n\nVariáveis usadas (defina no Environment): `baseUrl`, `ocrUrl`, `assetCode`, `rotation`, `imageBase64`, `jobId`.\n\nPré-requisito: suba a stack com `docker compose up -d`. O `POST /v1/ocr` só completa com os 2 buckets R2 criados; sem eles, a leitura OCR ocorre e o arquivamento retorna 503 (use o grupo OCR Worker para testar o OCR isoladamente).",
+    "description": "Coleção para executar a Intelligent Machine via Postman.\n\n1. Rode **Auth → Login** primeiro: o token é salvo no environment e todas as outras requisições usam `Bearer {{token}}` (auth da coleção).\n2. **Ativos**: cadastro e telemetria do ativo simulado (gêmeo digital Forzy).\n3. **Leituras (OCR)**: envio da placa com geolocalização, consulta e histórico.\n4. **OCR Worker (direto)**: leitura isolada no worker, sem login e sem R2.\n\nVariáveis (Environment): `baseUrl`, `ocrUrl`, `username`, `password`, `token`, `assetCode`, `rotation`, `imageBase64`, `jobId`.\n\nPré-requisito: `docker compose up -d` e `./postman/seed-env.sh` (embute a placa de exemplo e as credenciais do `.env`).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
   },
   "item": [
     {
-      "name": "API Gateway",
+      "name": "Auth",
       "item": [
         {
           "name": "Health — GET /v1",
           "request": {
+            "auth": { "type": "noauth" },
             "method": "GET",
             "header": [],
             "url": { "raw": "{{baseUrl}}/v1", "host": ["{{baseUrl}}"], "path": ["v1"] }
@@ -29,15 +34,124 @@
           ]
         },
         {
+          "name": "Login — POST /v1/auth/login",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/v1/auth/login", "host": ["{{baseUrl}}"], "path": ["v1", "auth", "login"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200 (login aceito)', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "if (body.token) {",
+                  "  pm.environment.set('token', body.token);",
+                  "  console.log('token salvo para', body.user.username);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ativos",
+      "item": [
+        {
+          "name": "Cadastrar ativo simulado — POST /v1/assets",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{assetCode}}\",\n  \"type\": \"Motor elétrico\",\n  \"sector\": \"Linha de Produção 1\",\n  \"manufacturer\": \"WEG\",\n  \"model\": \"W22\",\n  \"expectedPlateFields\": [\"potência\", \"tensão\", \"corrente\", \"nº série\"],\n  \"digitalTwin\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/v1/assets", "host": ["{{baseUrl}}"], "path": ["v1", "assets"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 criado ou 409 já existente (seed)', () => pm.expect([201, 409]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar ativos — GET /v1/assets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/v1/assets", "host": ["{{baseUrl}}"], "path": ["v1", "assets"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista de ativos', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Telemetria do ativo — GET /v1/assets/:code/telemetry",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/assets/{{assetCode}}/telemetry",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "assets", "{{assetCode}}", "telemetry"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('estado classificado', () => pm.expect(['normal', 'atencao', 'alarme']).to.include(body.status));",
+                  "console.log('telemetria:', JSON.stringify(body.readings), '→', body.status);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Leituras (OCR)",
+      "item": [
+        {
           "name": "Processar placa — POST /v1/ocr",
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"assetCode\": \"{{assetCode}}\",\n  \"imageBase64\": \"{{imageBase64}}\",\n  \"contentType\": \"image/png\",\n  \"rotation\": {{rotation}}\n}"
+              "raw": "{\n  \"imageBase64\": \"{{imageBase64}}\",\n  \"contentType\": \"image/png\",\n  \"rotation\": {{rotation}},\n  \"location\": { \"latitude\": -23.5641, \"longitude\": -46.6524, \"accuracy\": 15 }\n}"
             },
-            "url": { "raw": "{{baseUrl}}/v1/ocr", "host": ["{{baseUrl}}"], "path": ["v1", "ocr"] }
+            "url": { "raw": "{{baseUrl}}/v1/ocr", "host": ["{{baseUrl}}"], "path": ["v1", "ocr"] },
+            "description": "Sem `assetCode`, o ativo é identificado pela placa (campo `asset_code` do OCR). Envie `assetCode` para escolher manualmente."
           },
           "event": [
             {
@@ -46,7 +160,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "if (!pm.environment.get('imageBase64')) {",
-                  "  console.warn('imageBase64 vazio — rode postman/seed-env.sh para preencher com a placa M-01.');",
+                  "  console.warn('imageBase64 vazio — rode postman/seed-env.sh para embutir a placa de exemplo.');",
                   "}"
                 ]
               }
@@ -60,10 +174,10 @@
                   "const body = pm.response.json();",
                   "if (pm.response.code === 201) {",
                   "  pm.environment.set('jobId', body.id);",
-                  "  pm.test('retorna campos', () => pm.expect(body.fields).to.be.an('object'));",
-                  "  console.log('jobId salvo:', body.id);",
+                  "  pm.test('ativo identificado', () => pm.expect(body.assetCode).to.be.a('string'));",
+                  "  console.log('jobId:', body.id, '· ativo:', body.assetCode, '(' + body.identifiedBy + ')');",
                   "} else if (pm.response.code === 424 || pm.response.code === 503) {",
-                  "  console.warn('Dependência indisponível — provavelmente os buckets R2 não existem. Veja postman/README.md.');",
+                  "  console.warn('Dependência indisponível — OCR ou bucket R2. Veja postman/README.md.');",
                   "}"
                 ]
               }
@@ -89,7 +203,33 @@
                 "exec": [
                   "pm.test('status 200', () => pm.response.to.have.status(200));",
                   "const b = pm.response.json();",
-                  "pm.test('tem URLs assinadas das imagens', () => pm.expect(b.images).to.have.property('originalUrl'));"
+                  "pm.test('tem URLs assinadas das imagens', () => pm.expect(b.images).to.have.property('originalUrl'));",
+                  "pm.test('guardou a geolocalização', () => pm.expect(b.location).to.have.property('latitude'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Histórico do ativo — GET /v1/ocr?assetCode=",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/ocr?assetCode={{assetCode}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "ocr"],
+              "query": [{ "key": "assetCode", "value": "{{assetCode}}" }]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista de leituras', () => pm.expect(pm.response.json()).to.be.an('array'));"
                 ]
               }
             }
@@ -99,6 +239,7 @@
     },
     {
       "name": "OCR Worker (direto)",
+      "auth": { "type": "noauth" },
       "item": [
         {
           "name": "Health — GET /health",
