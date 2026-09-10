@@ -94,6 +94,30 @@ services:
       retries: 20
       start_period: 30s
 
+  web:
+    container_name: intelligent-machine-web
+    restart: always
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    networks:
+      - intelligent-machine-network
+    ports:
+      - '8080:80'
+    environment:
+      # Roda no navegador do host, não na rede interna do Docker — por isso
+      # aponta para a porta publicada da API (3300), não para o hostname
+      # interno "api".
+      API_BASE_URL: ${WEB_API_BASE_URL:-http://localhost:3300}
+    depends_on:
+      api:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: '128MB'
+
 networks:
   intelligent-machine-network:
     driver: bridge

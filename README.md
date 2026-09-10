@@ -4,23 +4,24 @@ Plataforma de leitura visual de placas de ativos industriais. Recebe a foto da
 placa de um ativo, extrai os campos por OCR e arquiva as imagens (original e
 processada) no Cloudflare R2.
 
-O projeto é um monorepo com três subprojetos isolados, cada um com sua própria
-imagem Docker:
+O projeto é um monorepo com quatro subprojetos isolados, cada um com sua
+própria imagem Docker:
 
 | Subprojeto        | Stack                                  | Papel                                                                 |
 | ----------------- | -------------------------------------- | --------------------------------------------------------------------- |
-| [`api/`](api)             | Node 24 · Fastify · ESM         | **Gateway** — recebe a imagem, delega ao OCR, arquiva no R2, persiste |
+| [`web/`](web)               | HTML · Bootstrap 5 · JS puro    | **Front-end** — cadastro de ativos, envio de placas, histórico        |
+| [`api/`](api)             | Node 24 · Fastify · ESM         | **Gateway** — cadastro de ativos, delega ao OCR, arquiva no R2, persiste |
 | [`ocr-processor/`](ocr-processor) | Python · FastAPI · pytesseract  | **Worker** — pré-processa e lê a placa, devolve texto/campos          |
 | [`storage/`](storage)       | Node · `@aws-sdk/client-s3`     | **Camada de armazenamento** — Cloudflare R2                           |
 
 ## Fluxo
 
 ```
-cliente ──POST /v1/ocr──▶ api ──┬──▶ storage (upload original → R2)
-                                ├──▶ ocr-processor (POST /ocr) ─▶ texto + campos + imagem processada
-                                ├──▶ storage (upload processada → R2)
-                                └──▶ mongo (persiste o job)
-                         ◀── { id, fields, text, urls }
+web (Bootstrap) ──fetch──▶ api ──┬──▶ storage (upload original → R2)
+                                 ├──▶ ocr-processor (POST /ocr) ─▶ texto + campos + imagem processada
+                                 ├──▶ storage (upload processada → R2)
+                                 └──▶ mongo (persiste job e ativo)
+                          ◀── { id, fields, text, urls }
 ```
 
 ## Subir tudo
@@ -30,7 +31,8 @@ cp .env.example .env   # preencha as credenciais do R2
 docker compose up --build
 ```
 
-A API sobe em `http://localhost:3300`, o worker de OCR em `http://localhost:8000`.
+O front-end sobe em `http://localhost:8080`, a API em
+`http://localhost:3300`, o worker de OCR em `http://localhost:8000`.
 
 > **Pré-requisito de R2:** o bucket precisa existir na conta R2 **antes** do
 > primeiro upload (um token escopado a operações de objeto lê/grava, mas não
@@ -43,6 +45,11 @@ A API sobe em `http://localhost:3300`, o worker de OCR em `http://localhost:8000
 ### Testar o fluxo
 
 ```bash
+# cadastra um ativo
+curl -s -X POST http://localhost:3300/v1/assets \
+  -H 'content-type: application/json' \
+  -d '{"code":"M-01","type":"Motor elétrico","sector":"Linha 1","manufacturer":"WEG","model":"W22"}'
+
 # leitura pura (sem R2), com uma placa real da sprint-challenge
 B64=$(base64 -i ../../sprint-challenge-2-2026/placas/originais/M-01.png)
 curl -s -X POST http://localhost:8000/ocr \
