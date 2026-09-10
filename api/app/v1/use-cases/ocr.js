@@ -62,6 +62,30 @@ export const Ocr = (dependencies) => {
     }
   };
 
+  const listJobs = async ({ data, onFinish }) => {
+    const { assetCode } = data;
+
+    try {
+      const hasFilter = Boolean(assetCode);
+      const query = hasFilter ? { assetCode } : {};
+
+      const jobs = await OcrJobsRepository.find(query);
+
+      return onFinish.OK(
+        jobs.map((job) => ({
+          id: job._id,
+          assetCode: job.assetCode,
+          status: job.status,
+          fields: job.fields,
+          createdAt: job.createdAt,
+        })),
+      );
+    } catch (err) {
+      logger.error(err.stack);
+      return onFinish.SERVICE_UNAVAILABLE('Could not list jobs');
+    }
+  };
+
   const getJob = async ({ data, onFinish }) => {
     const { id } = data;
 
@@ -97,5 +121,6 @@ export const Ocr = (dependencies) => {
   return {
     processPlate,
     getJob,
+    listJobs,
   };
 };

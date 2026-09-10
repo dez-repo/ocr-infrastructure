@@ -11,6 +11,7 @@ const {
   MONGO_PORT,
   MONGO_DB,
   OCR_JOBS_COLLECTION,
+  ASSETS_COLLECTION,
   OCR_PROCESSOR_URL,
 } = process.env;
 
@@ -31,6 +32,7 @@ const config = {
       MONGO_DB}?authSource=admin`,
     collections: {
       ocrJobs: OCR_JOBS_COLLECTION,
+      assets: ASSETS_COLLECTION,
     },
   },
 };

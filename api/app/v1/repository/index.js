@@ -1,6 +1,7 @@
 'use strict';
 
 import { OcrJobs } from './ocr-jobs.repository.js';
+import { Assets } from './assets.repository.js';
 
 export const Repository = (deps) => {
   const {
@@ -13,5 +14,6 @@ export const Repository = (deps) => {
 
   return {
     ocrJobs: OcrJobs({ db, collections, logger }),
+    assets: Assets({ db, collections, logger }),
   };
 };
