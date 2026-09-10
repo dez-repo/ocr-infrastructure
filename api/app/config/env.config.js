@@ -4,6 +4,9 @@ const {
   APP_SECRET,
   LOG_LEVEL,
   PORT,
+  AUTH_USERNAME,
+  AUTH_PASSWORD,
+  AUTH_TOKEN_TTL,
   MONGO_CONNECTION_TYPE,
   MONGO_USER,
   MONGO_PASS,
@@ -15,12 +18,19 @@ const {
   OCR_PROCESSOR_URL,
 } = process.env;
 
+const EIGHT_HOURS = 8 * 60 * 60;
+
 const config = {
   app: {
     port: PORT,
     logLevel: LOG_LEVEL,
     secret: APP_SECRET,
     ocrProcessorUrl: OCR_PROCESSOR_URL,
+  },
+  auth: {
+    username: AUTH_USERNAME,
+    password: AUTH_PASSWORD,
+    tokenTtlSeconds: Number(AUTH_TOKEN_TTL) || EIGHT_HOURS,
   },
   db: {
     databaseURL: `${

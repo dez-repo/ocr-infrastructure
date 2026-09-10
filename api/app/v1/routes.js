@@ -1,3 +1,5 @@
+import { AuthGuard } from '../lib/index.js';
+
 export const Routes = (deps) => {
   const {
     db,
@@ -5,6 +7,7 @@ export const Routes = (deps) => {
     fastify,
     logger,
     storage,
+    token,
     Controllers,
     Repository,
     Services,
@@ -25,35 +28,43 @@ export const Routes = (deps) => {
       logger,
       repositories,
       services,
+      token,
     }),
     logger,
   });
 
+  // Rotas protegidas exigem `Authorization: Bearer <token>` emitido por POST /auth/login.
+  const authenticated = { onRequest: AuthGuard({ token }) };
+  fastify.decorateRequest('user', null);
+
   logger.info('Start Routes');
 
+  logger.info('POST /auth/login');
+  fastify.post('/auth/login', { schema: Schemas.postLoginSchema }, controller.postLogin);
+
   logger.info('POST /ocr');
-  fastify.post('/ocr', { schema: Schemas.postOcrSchema }, controller.postOcr);
+  fastify.post('/ocr', { ...authenticated, schema: Schemas.postOcrSchema }, controller.postOcr);
 
   logger.info('GET /ocr');
-  fastify.get('/ocr', { schema: Schemas.getOcrListSchema }, controller.getOcrList);
+  fastify.get('/ocr', { ...authenticated, schema: Schemas.getOcrListSchema }, controller.getOcrList);
 
   logger.info('GET /ocr/:id');
-  fastify.get('/ocr/:id', { schema: Schemas.getOcrSchema }, controller.getOcr);
+  fastify.get('/ocr/:id', { ...authenticated, schema: Schemas.getOcrSchema }, controller.getOcr);
 
   logger.info('POST /assets');
-  fastify.post('/assets', { schema: Schemas.postAssetSchema }, controller.postAsset);
+  fastify.post('/assets', { ...authenticated, schema: Schemas.postAssetSchema }, controller.postAsset);
 
   logger.info('GET /assets');
-  fastify.get('/assets', controller.getAssets);
+  fastify.get('/assets', { ...authenticated }, controller.getAssets);
 
   logger.info('GET /assets/:code');
-  fastify.get('/assets/:code', { schema: Schemas.getAssetSchema }, controller.getAsset);
+  fastify.get('/assets/:code', { ...authenticated, schema: Schemas.getAssetSchema }, controller.getAsset);
 
   logger.info('PUT /assets/:code');
-  fastify.put('/assets/:code', { schema: Schemas.putAssetSchema }, controller.putAsset);
+  fastify.put('/assets/:code', { ...authenticated, schema: Schemas.putAssetSchema }, controller.putAsset);
 
   logger.info('DELETE /assets/:code');
-  fastify.delete('/assets/:code', { schema: Schemas.deleteAssetSchema }, controller.deleteAsset);
+  fastify.delete('/assets/:code', { ...authenticated, schema: Schemas.deleteAssetSchema }, controller.deleteAsset);
 
   fastify.all('/', (request, reply) => {
     reply.code(200).send({ message: 'working' });

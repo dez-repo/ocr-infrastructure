@@ -6,6 +6,7 @@ import { GetAsset } from './get-asset.controller.js';
 import { GetAssets } from './get-assets.controller.js';
 import { PutAsset } from './put-asset.controller.js';
 import { DeleteAsset } from './delete-asset.controller.js';
+import { PostLogin } from './post-login.controller.js';
 
 export const Controllers = (dependencies) => ({
   postOcr: PostOcr(dependencies),
@@ -16,4 +17,5 @@ export const Controllers = (dependencies) => ({
   getAssets: GetAssets(dependencies),
   putAsset: PutAsset(dependencies),
   deleteAsset: DeleteAsset(dependencies),
+  postLogin: PostLogin(dependencies),
 });

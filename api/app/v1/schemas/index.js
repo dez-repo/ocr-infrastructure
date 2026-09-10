@@ -5,6 +5,7 @@ import { postAssetSchema } from './post-asset.schema.js';
 import { getAssetSchema } from './get-asset.schema.js';
 import { putAssetSchema } from './put-asset.schema.js';
 import { deleteAssetSchema } from './delete-asset.schema.js';
+import { postLoginSchema } from './post-login.schema.js';
 
 export const Schemas = {
   postOcrSchema,
@@ -14,4 +15,5 @@ export const Schemas = {
   getAssetSchema,
   putAssetSchema,
   deleteAssetSchema,
+  postLoginSchema,
 };
