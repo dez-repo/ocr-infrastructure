@@ -1,7 +1,10 @@
+import { evaluate, hasAnyReading, readingsFrom } from './telemetry-rules.js';
+
 export const Assets = (dependencies) => {
   const {
     logger,
     repositories: { assets: AssetsRepository },
+    services: { twin },
   } = dependencies;
 
   logger.trace('UseCase::Assets - start');
@@ -13,12 +16,13 @@ export const Assets = (dependencies) => {
     manufacturer: doc.manufacturer,
     model: doc.model,
     expectedPlateFields: doc.expectedPlateFields,
+    digitalTwin: Boolean(doc.digitalTwin),
     createdAt: doc.createdAt,
     updatedAt: doc.updatedAt,
   });
 
   const createAsset = async ({ data, onFinish }) => {
-    const { code, type, sector, manufacturer, model, expectedPlateFields } = data;
+    const { code, type, sector, manufacturer, model, expectedPlateFields, digitalTwin } = data;
 
     try {
       const existing = await AssetsRepository.findOne({ _id: code });
@@ -37,6 +41,7 @@ export const Assets = (dependencies) => {
         manufacturer,
         model,
         expectedPlateFields: expectedPlateFields || [],
+        digitalTwin: Boolean(digitalTwin),
         createdAt: now,
         updatedAt: now,
       };
@@ -79,7 +84,7 @@ export const Assets = (dependencies) => {
   };
 
   const updateAsset = async ({ data, onFinish }) => {
-    const { code, type, sector, manufacturer, model, expectedPlateFields } = data;
+    const { code, type, sector, manufacturer, model, expectedPlateFields, digitalTwin } = data;
 
     try {
       const existing = await AssetsRepository.findOne({ _id: code });
@@ -95,6 +100,7 @@ export const Assets = (dependencies) => {
         manufacturer,
         model,
         expectedPlateFields: expectedPlateFields || [],
+        digitalTwin: Boolean(digitalTwin),
         updatedAt: new Date().toISOString(),
       };
 
@@ -127,11 +133,49 @@ export const Assets = (dependencies) => {
     }
   };
 
+  // Ponte com o gêmeo digital Forzy: leitura ao vivo do sensor do ativo simulado.
+  const getAssetTelemetry = async ({ data, onFinish }) => {
+    const { code } = data;
+
+    try {
+      const asset = await AssetsRepository.findOne({ _id: code });
+
+      const isMissing = !asset;
+      if (isMissing) {
+        return onFinish.NOT_FOUND('Asset not found');
+      }
+
+      const isConnected = Boolean(asset.digitalTwin);
+      if (!isConnected) {
+        return onFinish.NOT_FOUND('Asset is not connected to a digital twin');
+      }
+
+      const readings = readingsFrom(await twin.readTelemetry());
+
+      const isEmpty = !hasAnyReading(readings);
+      if (isEmpty) {
+        return onFinish.FAILED_DEPENDENCY('Digital twin returned no readings');
+      }
+
+      return onFinish.OK({
+        assetCode: code,
+        source: 'forzy',
+        receivedAt: new Date().toISOString(),
+        readings,
+        ...evaluate(readings),
+      });
+    } catch (err) {
+      logger.error(err.stack);
+      return onFinish.FAILED_DEPENDENCY('Digital twin telemetry unavailable');
+    }
+  };
+
   return {
     createAsset,
     listAssets,
     getAsset,
     updateAsset,
     deleteAsset,
+    getAssetTelemetry,
   };
 };

@@ -17,6 +17,7 @@ export const putAssetSchema = {
         type: 'array',
         items: { type: 'string' },
       },
+      digitalTwin: { type: 'boolean' },
     },
     required: ['type'],
   },

@@ -16,6 +16,8 @@ const {
   OCR_JOBS_COLLECTION,
   ASSETS_COLLECTION,
   OCR_PROCESSOR_URL,
+  TWIN_TELEMETRY_URL,
+  SEED_DEMO_DATA,
 } = process.env;
 
 const EIGHT_HOURS = 8 * 60 * 60;
@@ -26,11 +28,15 @@ const config = {
     logLevel: LOG_LEVEL,
     secret: APP_SECRET,
     ocrProcessorUrl: OCR_PROCESSOR_URL,
+    twinTelemetryUrl: TWIN_TELEMETRY_URL,
   },
   auth: {
     username: AUTH_USERNAME,
     password: AUTH_PASSWORD,
     tokenTtlSeconds: Number(AUTH_TOKEN_TTL) || EIGHT_HOURS,
+  },
+  seed: {
+    demoData: SEED_DEMO_DATA === 'true',
   },
   db: {
     databaseURL: `${

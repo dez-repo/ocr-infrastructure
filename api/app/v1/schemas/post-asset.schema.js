@@ -11,6 +11,8 @@ export const postAssetSchema = {
         type: 'array',
         items: { type: 'string' },
       },
+      // Ativo conectado ao gêmeo digital Forzy (telemetria ao vivo + dashboard).
+      digitalTwin: { type: 'boolean' },
     },
     required: ['code', 'type'],
   },

@@ -11,6 +11,7 @@ export const PutAsset =
         manufacturer: req.body.manufacturer,
         model: req.body.model,
         expectedPlateFields: req.body.expectedPlateFields,
+        digitalTwin: req.body.digitalTwin,
       },
       onFinish: responseHandler(req, reply),
     });

@@ -1,4 +1,5 @@
 import { AuthGuard } from '../lib/index.js';
+import { SeedDemoData } from './seed.js';
 
 export const Routes = (deps) => {
   const {
@@ -17,6 +18,11 @@ export const Routes = (deps) => {
   } = deps;
 
   const repositories = Repository({ db, env, logger });
+
+  const shouldSeedDemo = env.seed.demoData;
+  if (shouldSeedDemo) {
+    SeedDemoData({ repositories, logger })().catch((err) => logger.error(err.stack));
+  }
 
   const services = Services({ env, storage, logger });
 
@@ -59,6 +65,13 @@ export const Routes = (deps) => {
 
   logger.info('GET /assets/:code');
   fastify.get('/assets/:code', { ...authenticated, schema: Schemas.getAssetSchema }, controller.getAsset);
+
+  logger.info('GET /assets/:code/telemetry');
+  fastify.get(
+    '/assets/:code/telemetry',
+    { ...authenticated, schema: Schemas.getAssetSchema },
+    controller.getAssetTelemetry,
+  );
 
   logger.info('PUT /assets/:code');
   fastify.put('/assets/:code', { ...authenticated, schema: Schemas.putAssetSchema }, controller.putAsset);
