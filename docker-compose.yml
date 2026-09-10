@@ -111,9 +111,10 @@ services:
       - '8080:80'
     environment:
       # Roda no navegador do host, não na rede interna do Docker — por isso
-      # aponta para a porta publicada da API (3300), não para o hostname
-      # interno "api".
+      # aponta para as portas publicadas (API e dashboard Forzy), não para
+      # os hostnames internos.
       API_BASE_URL: ${WEB_API_BASE_URL:-http://localhost:3300}
+      TWIN_DASHBOARD_URL: ${TWIN_DASHBOARD_URL:-http://localhost:8501}
     depends_on:
       api:
         condition: service_healthy
@@ -122,6 +123,56 @@ services:
         limits:
           cpus: '0.5'
           memory: '128MB'
+
+  # ── Gêmeo digital Forzy (ativo simulado) ──────────────────────────────
+  twin-sensor:
+    container_name: intelligent-machine-twin-sensor
+    restart: always
+    build:
+      context: ./twin-sensor
+      dockerfile: Dockerfile
+    networks:
+      - intelligent-machine-network
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      HOST: 0.0.0.0
+      PORT: 3001
+      LOG_LEVEL: ${LOG_LEVEL}
+      # Faixas alargadas para a demonstração passar por atenção/alarme
+      # (limites do fluxo Node-RED: temperatura 75/85 °C, velocidade 0.5/1.0,
+      # aceleração 0.3/0.6).
+      SENSOR_TEMPERATURA_MIN: ${SENSOR_TEMPERATURA_MIN:-55}
+      SENSOR_TEMPERATURA_MAX: ${SENSOR_TEMPERATURA_MAX:-88}
+      SENSOR_VELOCIDADE_MIN: ${SENSOR_VELOCIDADE_MIN:-0.05}
+      SENSOR_VELOCIDADE_MAX: ${SENSOR_VELOCIDADE_MAX:-0.8}
+      SENSOR_ACELERACAO_MIN: ${SENSOR_ACELERACAO_MIN:-0}
+      SENSOR_ACELERACAO_MAX: ${SENSOR_ACELERACAO_MAX:-0.45}
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: '256MB'
+
+  twin-dashboard:
+    container_name: intelligent-machine-twin-dashboard
+    restart: always
+    # Dashboard Streamlit do Forzy, buildado direto do repositório público do
+    # time (sem copiar o código para cá). API_URL aponta para o sensor simulado.
+    build:
+      context: https://github.com/Nikkas1/forzy-digital-twin-core.git#main
+    networks:
+      - intelligent-machine-network
+    ports:
+      - '${TWIN_DASHBOARD_PORT:-8501}:8501'
+    environment:
+      API_URL: http://twin-sensor:3001/get_s1
+    depends_on:
+      - twin-sensor
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: '512MB'
 
 networks:
   intelligent-machine-network:
