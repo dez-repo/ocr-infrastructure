@@ -27,15 +27,28 @@ export const R2Storage = (deps) => {
   const { PutObjectCommand: Put, GetObjectCommand: Get, DeleteObjectCommand: Del } =
     commands;
 
-  const upload = ({ bucket, key, body, contentType }) =>
-    client.send(
-      new Put({
-        Bucket: bucket,
-        Key: key,
-        Body: toBuffer(body),
-        ContentType: contentType,
-      }),
-    );
+  const upload = async ({ bucket, key, body, contentType }) => {
+    const buffer = toBuffer(body);
+    const attempts = 8;
+    let lastError;
+    for (let attempt = 1; attempt <= attempts; attempt += 1) {
+      try {
+        return await client.send(
+          new Put({
+            Bucket: bucket,
+            Key: key,
+            Body: buffer,
+            ContentType: contentType,
+          }),
+        );
+      } catch (err) {
+        lastError = err;
+        // rede instável derruba conexões aleatoriamente (socket hang up); tenta de novo rápido
+        if (attempt < attempts) await new Promise((r) => setTimeout(r, 150 * attempt));
+      }
+    }
+    throw lastError;
+  };
 
   const getSignedURL = ({ bucket, key, expiresIn = 3600 }) =>
     sign(client, new Get({ Bucket: bucket, Key: key }), { expiresIn });
