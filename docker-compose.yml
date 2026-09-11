@@ -31,8 +31,9 @@ services:
       dockerfile: Dockerfile
     networks:
       - intelligent-machine-network
+    # Só a API chama o worker: publicado apenas no loopback (debug local / túnel SSH).
     ports:
-      - '8000:8000'
+      - '127.0.0.1:8000:8000'
     deploy:
       resources:
         limits:
@@ -72,8 +73,10 @@ services:
       MONGO_DB: ${MONGO_DB}
       OCR_JOBS_COLLECTION: ${OCR_JOBS_COLLECTION}
       ASSETS_COLLECTION: ${ASSETS_COLLECTION}
+      MOTOR_FORZY_COLLECTION: ${MOTOR_FORZY_COLLECTION:-Motor_Forzy}
       OCR_PROCESSOR_URL: ${OCR_PROCESSOR_URL}
       TWIN_TELEMETRY_URL: ${TWIN_TELEMETRY_URL}
+      ANOMALY_DETECTOR_URL: ${ANOMALY_DETECTOR_URL:-http://anomaly-detector:8100/anomaly}
       SEED_DEMO_DATA: ${SEED_DEMO_DATA}
       R2_ACCOUNT_ID: ${R2_ACCOUNT_ID}
       R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID}
@@ -143,8 +146,10 @@ services:
       # aceleração 0.3/0.6).
       SENSOR_TEMPERATURA_MIN: ${SENSOR_TEMPERATURA_MIN:-55}
       SENSOR_TEMPERATURA_MAX: ${SENSOR_TEMPERATURA_MAX:-88}
-      SENSOR_VELOCIDADE_MIN: ${SENSOR_VELOCIDADE_MIN:-0.05}
-      SENSOR_VELOCIDADE_MAX: ${SENSOR_VELOCIDADE_MAX:-0.8}
+      # Velocidade: série contínua (passo máx. 0.005 por leitura) entre 0.30 e 0.40.
+      SENSOR_VELOCIDADE_MIN: ${SENSOR_VELOCIDADE_MIN:-0.30}
+      SENSOR_VELOCIDADE_MAX: ${SENSOR_VELOCIDADE_MAX:-0.40}
+      SENSOR_VELOCIDADE_PASSO: ${SENSOR_VELOCIDADE_PASSO:-0.005}
       SENSOR_ACELERACAO_MIN: ${SENSOR_ACELERACAO_MIN:-0}
       SENSOR_ACELERACAO_MAX: ${SENSOR_ACELERACAO_MAX:-0.45}
     deploy:
@@ -153,11 +158,64 @@ services:
           cpus: '0.5'
           memory: '256MB'
 
+  # Fluxo "API Forzy Coleta": lê o sensor a cada 5 s e grava em Motor_Forzy.
+  # Padrão: twin-sensor + Mongo local (o mesmo que a API lê). Para o sensor real
+  # (ngrok) ou o Mongo da VPS, defina FORZY_S*_URL / MOTOR_FORZY_MONGO_URI no .env.
+  node-red:
+    container_name: intelligent-machine-node-red
+    restart: always
+    build:
+      context: ./node-red
+      dockerfile: Dockerfile
+    networks:
+      - intelligent-machine-network
+    ports:
+      # Editor sem senha: só no loopback (no servidor, acesse via túnel SSH).
+      - '127.0.0.1:${NODE_RED_PORT:-1880}:1880'
+    environment:
+      FORZY_S1_URL: ${FORZY_S1_URL:-http://twin-sensor:3001/get_s1}
+      FORZY_S2_URL: ${FORZY_S2_URL:-http://twin-sensor:3001/get_s2}
+      MOTOR_FORZY_DB: ${MONGO_DB}
+      MOTOR_FORZY_MONGO_URI: ${MOTOR_FORZY_MONGO_URI:-mongodb://${MONGO_USER}:${MONGO_PASS}@mongodb:27017/${MONGO_DB}?authSource=admin}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      twin-sensor:
+        condition: service_started
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: '256MB'
+
+  # XGBoost sobre Motor_Forzy: S1 e S2 são o mesmo motor; um prevê o outro.
+  anomaly-detector:
+    container_name: intelligent-machine-anomaly-detector
+    restart: always
+    build:
+      context: ./anomaly-detector
+      dockerfile: Dockerfile
+    networks:
+      - intelligent-machine-network
+    environment:
+      MONGO_URI: mongodb://${MONGO_USER}:${MONGO_PASS}@mongodb:27017/?authSource=admin
+      MONGO_DB: ${MONGO_DB}
+      MOTOR_FORZY_COLLECTION: ${MOTOR_FORZY_COLLECTION:-Motor_Forzy}
+      ANOMALY_THRESHOLD: ${ANOMALY_THRESHOLD:-4}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: '512MB'
+
   twin-dashboard:
     container_name: intelligent-machine-twin-dashboard
     restart: always
     # Dashboard Streamlit do Forzy (código do forzy-digital-twin-core, ver
-    # twin-dashboard/README.md). API_URL aponta para o sensor simulado.
+    # twin-dashboard/README.md). Consulta a telemetria pela API (Motor_Forzy no Mongo).
     build:
       context: ./twin-dashboard
       dockerfile: Dockerfile
@@ -166,9 +224,13 @@ services:
     ports:
       - '${TWIN_DASHBOARD_PORT:-8501}:8501'
     environment:
-      API_URL: http://twin-sensor:3001/get_s1
+      API_BASE_URL: http://api:3000/v1
+      AUTH_USERNAME: ${AUTH_USERNAME}
+      AUTH_PASSWORD: ${AUTH_PASSWORD}
+      ASSET_CODE: ${TWIN_DASHBOARD_ASSET_CODE:-M-01}
     depends_on:
-      - twin-sensor
+      api:
+        condition: service_healthy
     deploy:
       resources:
         limits:

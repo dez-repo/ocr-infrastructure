@@ -41,6 +41,10 @@ jobs:
         TWIN_DASHBOARD_URL: ${{ vars.TWIN_DASHBOARD_URL }}
         TWIN_DASHBOARD_PORT: ${{ vars.TWIN_DASHBOARD_PORT || '8501' }}
         SEED_DEMO_DATA: ${{ vars.SEED_DEMO_DATA || 'true' }}
+
+        FORZY_S1_URL: ${{ vars.FORZY_S1_URL }}
+        FORZY_S2_URL: ${{ vars.FORZY_S2_URL }}
+        ANOMALY_THRESHOLD: ${{ vars.ANOMALY_THRESHOLD || '4' }}
       run: |
         {
           echo "# Internals"
@@ -62,10 +66,15 @@ jobs:
           echo "MONGO_DB=$MONGO_DB"
           echo "OCR_JOBS_COLLECTION=ocr_jobs"
           echo "ASSETS_COLLECTION=assets"
+          echo "MOTOR_FORZY_COLLECTION=Motor_Forzy"
           echo "## Serviços internos"
           echo "OCR_PROCESSOR_URL=http://ocr-processor:8000"
           echo "TWIN_TELEMETRY_URL=http://twin-sensor:3001/get_s1"
           echo "SEED_DEMO_DATA=$SEED_DEMO_DATA"
+          echo "## Coleta Forzy (Node-RED) e detector de anomalias"
+          echo "FORZY_S1_URL=$FORZY_S1_URL"
+          echo "FORZY_S2_URL=$FORZY_S2_URL"
+          echo "ANOMALY_THRESHOLD=$ANOMALY_THRESHOLD"
           echo "## Storage (Cloudflare R2)"
           echo "R2_ACCOUNT_ID=$R2_ACCOUNT_ID"
           echo "R2_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID"

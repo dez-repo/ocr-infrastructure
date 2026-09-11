@@ -18,19 +18,24 @@ placa de um ativo e o sistema:
 | [`ocr-processor/`](ocr-processor) | Python · FastAPI · pytesseract | **Worker** — pré-processa e lê a placa |
 | [`storage/`](storage) | Node · `@aws-sdk/client-s3` | **Armazenamento** — Cloudflare R2 |
 | [`twin-sensor/`](twin-sensor) | Node · Fastify | **Sensor simulado** do Forzy (contrato `/get_s1`) |
-| [`twin-dashboard/`](twin-dashboard) | Python · Streamlit | **Dashboard Forzy** — código do [repositório do time](https://github.com/Nikkas1/forzy-digital-twin-core) com `API_URL` configurável |
+| [`twin-dashboard/`](twin-dashboard) | Python · Streamlit | **Dashboard Forzy** — código do [repositório do time](https://github.com/Nikkas1/forzy-digital-twin-core), lendo a telemetria pela API |
+| [`node-red/`](node-red) | Node-RED | **Coleta** — fluxo "API Forzy Coleta": lê S1 e S2 a cada 5 s e grava em `Motor_Forzy` |
+| [`anomaly-detector/`](anomaly-detector) | Python · XGBoost | **Anomalias** — prevê cada sensor a partir do outro e sinaliza leituras fora do padrão |
 
 ## Arquitetura
 
 ```
-navegador ── web (login · ativos · ler placa + GPS · dashboard do ativo · histórico)
-   │ fetch + Bearer token                                        │ iframe / link
-   ▼                                                             ▼
-api (Fastify) ─┬─▶ ocr-processor   lê a placa           twin-dashboard (Streamlit Forzy)
-               ├─▶ storage ──────▶ Cloudflare R2                 │ API_URL
-               ├─▶ mongodb         assets · ocr_jobs             │
-               └─▶ twin-sensor ◀─────────────────────────────────┘
-                   GET /get_s1 (sensor simulado do Forzy)
+sensores Forzy S1/S2 (ngrok) ──▶ node-red (a cada 5 s) ──▶ mongodb · Motor_Forzy
+                                                              │            │
+navegador ── web (login · ativos · ler placa + GPS ·          │            ▼
+   │          dashboard do ativo · histórico)                 │   anomaly-detector (XGBoost)
+   │ fetch + Bearer token                                     ▼            │
+   ▼                                                                       │
+api (Fastify) ─┬─▶ mongodb     assets · ocr_jobs · Motor_Forzy (S1 + S2)   │
+               ├─▶ anomaly-detector ◀──────────────────────────────────────┘
+               ├─▶ ocr-processor   lê a placa
+               └─▶ storage ──────▶ Cloudflare R2
+twin-dashboard (Streamlit Forzy) ──▶ api (telemetria do M-01)
 ```
 
 ## Ponte com o gêmeo digital Forzy
@@ -113,10 +118,16 @@ Mesmo modelo do cardonium-api:
 `R2_SECRET_ACCESS_KEY`.
 
 **Variables:** `WEB_API_BASE_URL` e `TWIN_DASHBOARD_URL` (URLs públicas, vistas
-pelo navegador), `R2_ORIGINALS_BUCKET`, `R2_PROCESSED_BUCKET`. Opcionais, com
-padrão: `DEPLOY_PATH` (`/home/deploy/apps/inteligent-machine`), `MONGO_DB`,
-`NODE_ENV`, `LOG_LEVEL`, `AUTH_TOKEN_TTL`, `SEED_DEMO_DATA`,
-`TWIN_DASHBOARD_PORT`.
+pelo navegador), `R2_ORIGINALS_BUCKET`, `R2_PROCESSED_BUCKET`, `FORZY_S1_URL` e
+`FORZY_S2_URL` (endpoints reais dos sensores). Opcionais, com padrão:
+`DEPLOY_PATH` (`/home/deploy/apps/inteligent-machine`), `MONGO_DB`, `NODE_ENV`,
+`LOG_LEVEL`, `AUTH_TOKEN_TTL`, `SEED_DEMO_DATA`, `TWIN_DASHBOARD_PORT`,
+`ANOMALY_THRESHOLD`.
+
+**Portas no servidor:** públicas só `8080` (front), `3300` (API) e
+`TWIN_DASHBOARD_PORT` (dashboard Forzy) — ponha o proxy TLS na frente delas.
+Worker de OCR (`8000`) e editor do Node-RED (`1880`) ficam em `127.0.0.1`; o
+Node-RED se acessa por túnel: `ssh -L 1880:127.0.0.1:1880 <servidor>`.
 
 **Servidor:** Docker com o plugin compose, `git` e acesso de leitura ao
 repositório (deploy key) — o primeiro deploy clona o projeto em `DEPLOY_PATH`.
