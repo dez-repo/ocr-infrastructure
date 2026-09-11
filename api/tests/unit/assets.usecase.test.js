@@ -34,11 +34,15 @@ const baseDeps = (overrides = {}) => ({
       deleteOne: async () => ({}),
       ...overrides.repository,
     },
+    motorForzy: {
+      findLatestBySensor: async () => ({ temperatura: 40, velocidade: 0.1, aceleracao: 0.02 }),
+      ...overrides.motorForzy,
+    },
   },
   services: {
-    twin: {
-      readTelemetry: async () => ({ dados1: { Temperatura: 40, Velocidade: 0.1, 'Aceleração': 0.02 } }),
-      ...overrides.twin,
+    anomaly: {
+      detect: async () => ({ model: 'xgboost', ready: true, isAnomaly: false, anomalies: [] }),
+      ...overrides.anomaly,
     },
   },
 });
@@ -158,11 +162,66 @@ test('getAssetTelemetry returns NOT_FOUND when the asset has no digital twin', a
   assert.equal(calls[0].status, 'NOT_FOUND');
 });
 
-test('getAssetTelemetry evaluates live readings with the Node-RED limits', async () => {
+test('getAssetTelemetry combines both sensors of the motor with the Node-RED limits', async () => {
+  const readingsBySensor = {
+    1: { temperatura: 88, velocidade: 0.6, aceleracao: 0.1 },
+    2: { temperatura: 80, velocidade: 0.2, aceleracao: 0.1 },
+  };
   const { getAssetTelemetry } = Assets(
     baseDeps({
       repository: { findOne: async () => ({ _id: 'M-01', digitalTwin: true }) },
-      twin: { readTelemetry: async () => ({ dados1: { Temperatura: 88, Velocidade: 0.6, 'Aceleração': 0.1 } }) },
+      motorForzy: { findLatestBySensor: async (sensor) => readingsBySensor[sensor] },
+    }),
+  );
+  const { calls, handler } = makeOnFinish();
+
+  await getAssetTelemetry({ data: { code: 'M-01' }, onFinish: handler });
+
+  const { payload } = calls[0];
+  assert.equal(calls[0].status, 'OK');
+  assert.equal(payload.status, 'alarme');
+  assert.equal(payload.readings.temperature, 84);
+  assert.equal(payload.levels.temperature, 'alarme');
+  assert.deepEqual(payload.sensors.map(({ sensor }) => sensor), [1, 2]);
+  assert.deepEqual(payload.alerts, [
+    'S1 · Temperatura ALTA: 88',
+    'S1 · Velocidade elevada: 0.6',
+    'S2 · Temperatura elevada: 80',
+  ]);
+});
+
+test('getAssetTelemetry raises the XGBoost anomalies as alerts', async () => {
+  const anomaly = {
+    model: 'xgboost',
+    ready: true,
+    isAnomaly: true,
+    anomalies: [{ sensor: 2, metric: 'temperatura', value: 60, expected: 33.1, score: 9.2 }],
+  };
+  const { getAssetTelemetry } = Assets(
+    baseDeps({
+      repository: { findOne: async () => ({ _id: 'M-01', digitalTwin: true }) },
+      anomaly: { detect: async () => anomaly },
+    }),
+  );
+  const { calls, handler } = makeOnFinish();
+
+  await getAssetTelemetry({ data: { code: 'M-01' }, onFinish: handler });
+
+  const { payload } = calls[0];
+  assert.equal(payload.status, 'atencao');
+  assert.deepEqual(payload.alerts, ['Anomalia (XGBoost) S2 · Temperatura: 60 (esperado 33.1)']);
+  assert.equal(payload.anomaly.isAnomaly, true);
+});
+
+test('getAssetTelemetry keeps working when the anomaly detector is down', async () => {
+  const { getAssetTelemetry } = Assets(
+    baseDeps({
+      repository: { findOne: async () => ({ _id: 'M-01', digitalTwin: true }) },
+      anomaly: {
+        detect: async () => {
+          throw new Error('connect ECONNREFUSED');
+        },
+      },
     }),
   );
   const { calls, handler } = makeOnFinish();
@@ -170,18 +229,16 @@ test('getAssetTelemetry evaluates live readings with the Node-RED limits', async
   await getAssetTelemetry({ data: { code: 'M-01' }, onFinish: handler });
 
   assert.equal(calls[0].status, 'OK');
-  assert.equal(calls[0].payload.status, 'alarme');
-  assert.equal(calls[0].payload.readings.temperature, 88);
-  assert.equal(calls[0].payload.alerts.length, 2);
+  assert.equal(calls[0].payload.anomaly, null);
 });
 
 test('getAssetTelemetry maps an unreachable twin to FAILED_DEPENDENCY', async () => {
   const { getAssetTelemetry } = Assets(
     baseDeps({
       repository: { findOne: async () => ({ _id: 'M-01', digitalTwin: true }) },
-      twin: {
-        readTelemetry: async () => {
-          throw new Error('twin telemetry 502');
+      motorForzy: {
+        findLatestBySensor: async () => {
+          throw new Error('connection closed');
         },
       },
     }),

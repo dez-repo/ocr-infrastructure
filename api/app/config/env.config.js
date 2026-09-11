@@ -15,8 +15,11 @@ const {
   MONGO_DB,
   OCR_JOBS_COLLECTION,
   ASSETS_COLLECTION,
+  MOTOR_FORZY_COLLECTION,
+  MOTOR_FORZY_DB,
   OCR_PROCESSOR_URL,
   TWIN_TELEMETRY_URL,
+  ANOMALY_DETECTOR_URL,
   SEED_DEMO_DATA,
 } = process.env;
 
@@ -29,6 +32,7 @@ const config = {
     secret: APP_SECRET,
     ocrProcessorUrl: OCR_PROCESSOR_URL,
     twinTelemetryUrl: TWIN_TELEMETRY_URL,
+    anomalyDetectorUrl: ANOMALY_DETECTOR_URL,
   },
   auth: {
     username: AUTH_USERNAME,
@@ -49,6 +53,9 @@ const config = {
     collections: {
       ocrJobs: OCR_JOBS_COLLECTION,
       assets: ASSETS_COLLECTION,
+      motorForzy: MOTOR_FORZY_COLLECTION,
+      // Banco onde o Node-RED grava Motor_Forzy (padrão: o mesmo MONGO_DB).
+      motorForzyDatabase: MOTOR_FORZY_DB || MONGO_DB,
     },
   },
 };

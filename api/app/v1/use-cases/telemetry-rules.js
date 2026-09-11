@@ -47,6 +47,28 @@ const levelOf = (value, limits) => {
   return 'normal';
 };
 
+export const worstLevel = (levels) =>
+  levels.reduce((worst, level) => (SEVERITY[level] > SEVERITY[worst] ? level : worst), 'normal');
+
+const average = (values) => {
+  const known = values.filter((value) => value !== null);
+  const hasKnown = known.length > 0;
+  if (!hasKnown) return null;
+
+  return Number((known.reduce((sum, value) => sum + value, 0) / known.length).toFixed(3));
+};
+
+// S1 e S2 medem o mesmo motor: valor do motor = média; nível e estado = o pior dos sensores.
+export const combineSensors = (sensors) => {
+  const metrics = Object.keys(METRIC_LIMITS);
+  return {
+    readings: Object.fromEntries(metrics.map((metric) => [metric, average(sensors.map((sensor) => sensor.readings[metric]))])),
+    levels: Object.fromEntries(metrics.map((metric) => [metric, worstLevel(sensors.map((sensor) => sensor.levels[metric]))])),
+    status: worstLevel(sensors.map((sensor) => sensor.status)),
+    alerts: sensors.flatMap((sensor) => sensor.alerts.map((alert) => `S${sensor.sensor} · ${alert}`)),
+  };
+};
+
 export const evaluate = (readings) => {
   const levels = Object.fromEntries(
     Object.entries(METRIC_LIMITS).map(([metric, limits]) => [metric, levelOf(readings[metric], limits)]),

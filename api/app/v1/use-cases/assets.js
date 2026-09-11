@@ -1,11 +1,34 @@
-import { evaluate, hasAnyReading, readingsFrom } from './telemetry-rules.js';
+import { combineSensors, evaluate, hasAnyReading, readingsFrom, worstLevel } from './telemetry-rules.js';
+
+// Os dois sensores do Forzy (S1 e S2) medem o mesmo motor (ativo demo M-01).
+const SENSOR_IDS = [1, 2];
+
+const ANOMALY_LABELS = { temperatura: 'Temperatura', velocidade: 'Velocidade', aceleracao: 'Aceleração' };
+
+const anomalyAlert = ({ sensor, metric, value, expected }) =>
+  `Anomalia (XGBoost) S${sensor} · ${ANOMALY_LABELS[metric] ?? metric}: ${value} (esperado ${expected})`;
+
+const toSensor = (sensor, reading) => {
+  const readings = readingsFrom(reading);
+  return { sensor, receivedAt: reading.timestamp, readings, ...evaluate(readings) };
+};
+
+const latestTimestamp = (sensors) =>
+  new Date(Math.max(...sensors.map(({ receivedAt }) => new Date(receivedAt ?? Date.now()).getTime()))).toISOString();
 
 export const Assets = (dependencies) => {
   const {
     logger,
-    repositories: { assets: AssetsRepository },
-    services: { twin },
+    repositories: { assets: AssetsRepository, motorForzy: MotorForzyRepository },
+    services: { anomaly: AnomalyService },
   } = dependencies;
+
+  // Detector indisponível não derruba a telemetria: só não há análise de anomalia.
+  const detectAnomaly = () =>
+    AnomalyService.detect().catch((err) => {
+      logger.warn(`anomaly detector unavailable: ${err.message}`);
+      return null;
+    });
 
   logger.trace('UseCase::Assets - start');
 
@@ -133,7 +156,7 @@ export const Assets = (dependencies) => {
     }
   };
 
-  // Ponte com o gêmeo digital Forzy: leitura ao vivo do sensor do ativo simulado.
+  // Ponte com o gêmeo digital Forzy: última leitura gravada pelo Node-RED na coleção Motor_Forzy.
   const getAssetTelemetry = async ({ data, onFinish }) => {
     const { code } = data;
 
@@ -150,19 +173,34 @@ export const Assets = (dependencies) => {
         return onFinish.NOT_FOUND('Asset is not connected to a digital twin');
       }
 
-      const readings = readingsFrom(await twin.readTelemetry());
+      const [latest, anomaly] = await Promise.all([
+        Promise.all(SENSOR_IDS.map((id) => MotorForzyRepository.findLatestBySensor(id))),
+        detectAnomaly(),
+      ]);
 
-      const isEmpty = !hasAnyReading(readings);
+      const sensors = SENSOR_IDS.map((id, index) => ({ id, reading: latest[index] }))
+        .filter(({ reading }) => Boolean(reading) && hasAnyReading(readingsFrom(reading)))
+        .map(({ id, reading }) => toSensor(id, reading));
+
+      const isEmpty = sensors.length === 0;
       if (isEmpty) {
         return onFinish.FAILED_DEPENDENCY('Digital twin returned no readings');
       }
 
+      const motor = combineSensors(sensors);
+      const anomalies = anomaly?.anomalies ?? [];
+      const hasAnomaly = anomalies.length > 0;
+
       return onFinish.OK({
         assetCode: code,
-        source: 'forzy',
-        receivedAt: new Date().toISOString(),
-        readings,
-        ...evaluate(readings),
+        source: 'motor_forzy',
+        receivedAt: latestTimestamp(sensors),
+        readings: motor.readings,
+        levels: motor.levels,
+        status: hasAnomaly ? worstLevel([motor.status, 'atencao']) : motor.status,
+        alerts: [...motor.alerts, ...anomalies.map(anomalyAlert)],
+        sensors,
+        anomaly,
       });
     } catch (err) {
       logger.error(err.stack);
