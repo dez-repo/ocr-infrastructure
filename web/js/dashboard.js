@@ -3,6 +3,7 @@
 (() => {
   const POLL_INTERVAL_MS = 2000;
   const MAX_POINTS = 40;
+  const TOAST_DURATION_MS = 8000;
 
   // Métricas do contrato /get_s1 do Forzy: rótulo, unidade e eixo do gráfico.
   const METRICS = {
@@ -10,6 +11,14 @@
     velocity: { label: 'Velocidade', unit: 'mm/s', icon: 'bi-activity', color: '#0d9488', axis: 'yMotion', digits: 2 },
     acceleration: { label: 'Aceleração', unit: '', icon: 'bi-speedometer2', color: '#f59e0b', axis: 'yMotion', digits: 2 },
   };
+
+  // S1 e S2 medem o mesmo motor: mesma cor por métrica, S2 tracejado.
+  const SENSORS = {
+    1: { label: 'S1', dash: [] },
+    2: { label: 'S2', dash: [6, 4] },
+  };
+
+  const ANOMALY_METRICS = { temperatura: 'Temperatura', velocidade: 'Velocidade', aceleracao: 'Aceleração' };
 
   const code = new URLSearchParams(location.search).get('code');
 
@@ -21,6 +30,8 @@
 
   const els = {
     alertBox: document.getElementById('alertBox'),
+    anomalyBox: document.getElementById('anomalyBox'),
+    toastArea: document.getElementById('toastArea'),
     title: document.getElementById('assetTitle'),
     subtitle: document.getElementById('assetSubtitle'),
     twinBadge: document.getElementById('twinBadge'),
@@ -36,10 +47,15 @@
 
   const twinDashboardUrl = String(window.TWIN_DASHBOARD_URL || '').replace(/\/$/, '');
 
-  // Estado da tela: janela de pontos do gráfico e trava contra polls sobrepostos.
+  // Estado da tela: janela de pontos do gráfico, última leitura plotada,
+  // última anomalia notificada e trava contra polls sobrepostos.
   let points = [];
+  let lastReadingKey = null;
+  let lastAnomalyKey = null;
   let chart = null;
   let pollInFlight = false;
+
+  const formatValue = (value, digits) => (Number.isFinite(value) ? value.toFixed(digits) : '—');
 
   // ── Ativo ──────────────────────────────────────────────────────────────
   const renderAsset = (asset) => {
@@ -55,11 +71,13 @@
   };
 
   // ── Telemetria ao vivo ─────────────────────────────────────────────────
+  const sensorValues = (key, telemetry) =>
+    (telemetry.sensors || [])
+      .map(({ sensor, readings }) => `${SENSORS[sensor]?.label ?? `S${sensor}`} ${formatValue(readings[key], METRICS[key].digits)}`)
+      .join(' · ');
+
   const metricCard = (key, telemetry) => {
     const metric = METRICS[key];
-    const value = telemetry.readings[key];
-    const hasValue = Number.isFinite(value);
-    const display = hasValue ? value.toFixed(metric.digits) : '—';
 
     return `
       <div class="col-md-6 col-xl-3">
@@ -71,7 +89,8 @@
               </span>
               ${levelBadge(telemetry.levels[key])}
             </div>
-            <div class="metric-value">${display}<span class="metric-unit">${metric.unit}</span></div>
+            <div class="metric-value">${formatValue(telemetry.readings[key], metric.digits)}<span class="metric-unit">${metric.unit}</span></div>
+            <div class="small text-im-muted">${sensorValues(key, telemetry)}</div>
           </div>
         </div>
       </div>`;
@@ -100,7 +119,7 @@
   const renderTelemetry = (telemetry) => {
     const cards = Object.keys(METRICS).map((key) => metricCard(key, telemetry)).join('');
     els.metricCards.innerHTML = `${cards}${statusCard(telemetry)}`;
-    els.telemetryUpdated.textContent = `atualizado às ${new Date(telemetry.receivedAt).toLocaleTimeString('pt-BR')}`;
+    els.telemetryUpdated.textContent = `motor = média de S1 e S2 · atualizado às ${new Date(telemetry.receivedAt).toLocaleTimeString('pt-BR')}`;
   };
 
   const renderSignalLost = (message) => {
@@ -110,21 +129,85 @@
       </div>`;
   };
 
+  // ── Anomalias (XGBoost) ────────────────────────────────────────────────
+  const notify = (message) => {
+    const toast = document.createElement('div');
+    toast.className = 'toast show align-items-center text-bg-danger border-0';
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `
+      <div class="d-flex">
+        <div class="toast-body"><i class="bi bi-exclamation-octagon"></i> ${escapeHtml(message)}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Fechar"></button>
+      </div>`;
+    toast.querySelector('button').addEventListener('click', () => toast.remove());
+    els.toastArea.appendChild(toast);
+    setTimeout(() => toast.remove(), TOAST_DURATION_MS);
+  };
+
+  const anomalyLine = ({ sensor, metric, value, expected, score }) =>
+    `S${sensor} · ${ANOMALY_METRICS[metric] ?? metric}: ${value} (esperado ${expected}, score ${score})`;
+
+  const ANOMALY_STATES = {
+    unavailable: () => '<i class="bi bi-cpu"></i> Detector de anomalias indisponível.',
+    learning: (anomaly) => `<i class="bi bi-hourglass-split"></i> XGBoost aprendendo o comportamento do motor (${anomaly.samples} leituras por sensor).`,
+    clear: (anomaly) => `<i class="bi bi-cpu text-im-teal"></i> XGBoost: sem anomalias · ${anomaly.samples} leituras por sensor analisadas.`,
+  };
+
+  const anomalyState = (anomaly) => {
+    const isUnavailable = !anomaly;
+    if (isUnavailable) return 'unavailable';
+
+    const isLearning = !anomaly.ready;
+    if (isLearning) return 'learning';
+
+    return anomaly.isAnomaly ? 'anomaly' : 'clear';
+  };
+
+  const renderAnomaly = (anomaly, readingKey) => {
+    const state = anomalyState(anomaly);
+
+    const isAnomaly = state === 'anomaly';
+    if (!isAnomaly) {
+      els.anomalyBox.innerHTML = `<p class="small text-im-muted mb-3">${ANOMALY_STATES[state](anomaly)}</p>`;
+      return;
+    }
+
+    const lines = anomaly.anomalies.map(anomalyLine);
+    els.anomalyBox.innerHTML = `
+      <div class="alert alert-danger mb-3">
+        <strong><i class="bi bi-exclamation-octagon"></i> Anomalia detectada (XGBoost)</strong>
+        <ul class="small mb-0 mt-1 ps-3">${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
+      </div>`;
+
+    const isNewAnomaly = readingKey !== lastAnomalyKey;
+    if (!isNewAnomaly) return;
+
+    lastAnomalyKey = readingKey;
+    notify(`Anomalia no motor ${code}: ${lines.join(' | ')}`);
+  };
+
+  // ── Gráfico ────────────────────────────────────────────────────────────
   const createChart = () =>
     new Chart(document.getElementById('telemetryChart'), {
       type: 'line',
       data: {
         labels: [],
-        datasets: Object.values(METRICS).map((metric) => ({
-          label: metric.unit ? `${metric.label} (${metric.unit})` : metric.label,
-          data: [],
-          borderColor: metric.color,
-          backgroundColor: metric.color,
-          yAxisID: metric.axis,
-          tension: 0.3,
-          pointRadius: 0,
-          borderWidth: 2,
-        })),
+        datasets: Object.entries(METRICS).flatMap(([metricKey, metric]) =>
+          Object.entries(SENSORS).map(([sensorId, sensor]) => ({
+            label: `${metric.label} ${sensor.label}${metric.unit ? ` (${metric.unit})` : ''}`,
+            metricKey,
+            sensorId,
+            data: [],
+            borderColor: metric.color,
+            backgroundColor: metric.color,
+            borderDash: sensor.dash,
+            yAxisID: metric.axis,
+            tension: 0.3,
+            pointRadius: 0,
+            borderWidth: 2,
+            spanGaps: true,
+          })),
+        ),
       },
       options: {
         animation: false,
@@ -147,11 +230,20 @@
 
   const updateChart = () => {
     chart.data.labels = points.map((point) => point.time);
-    Object.keys(METRICS).forEach((key, index) => {
-      chart.data.datasets[index].data = points.map((point) => point.readings[key]);
+    chart.data.datasets.forEach((dataset) => {
+      dataset.data = points.map((point) => point.sensors[dataset.sensorId]?.[dataset.metricKey] ?? null);
     });
     chart.update('none');
   };
+
+  // O sensor grava a cada 5 s e a tela consulta a cada 2 s: só entra no
+  // gráfico a leitura que ainda não foi plotada.
+  const readingKeyOf = (telemetry) => (telemetry.sensors || []).map(({ sensor, receivedAt }) => `${sensor}@${receivedAt}`).join('|');
+
+  const toPoint = (telemetry) => ({
+    time: new Date(telemetry.receivedAt).toLocaleTimeString('pt-BR'),
+    sensors: Object.fromEntries((telemetry.sensors || []).map(({ sensor, readings }) => [sensor, readings])),
+  });
 
   const pollTelemetry = async () => {
     const isBusy = pollInFlight;
@@ -161,13 +253,16 @@
 
     try {
       const telemetry = await Api.getTelemetry(code);
-      const point = {
-        time: new Date(telemetry.receivedAt).toLocaleTimeString('pt-BR'),
-        readings: telemetry.readings,
-      };
+      const readingKey = readingKeyOf(telemetry);
 
-      points = [...points, point].slice(-MAX_POINTS);
       renderTelemetry(telemetry);
+      renderAnomaly(telemetry.anomaly, readingKey);
+
+      const isNewReading = readingKey !== lastReadingKey;
+      if (!isNewReading) return;
+
+      lastReadingKey = readingKey;
+      points = [...points, toPoint(telemetry)].slice(-MAX_POINTS);
       updateChart();
     } catch (err) {
       renderSignalLost(friendlyErrorMessage(err));
