@@ -60,6 +60,21 @@ jobs:
         working-directory: ocr-processor
         run: python -m pytest -q
 
+  anomaly-detector:
+    name: anomaly-detector (Python 3.11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: install
+        working-directory: anomaly-detector
+        run: pip install -r requirements.txt pytest
+      - name: unit tests
+        working-directory: anomaly-detector
+        run: python -m pytest -q
+
   compose:
     name: docker compose config
     runs-on: ubuntu-latest
