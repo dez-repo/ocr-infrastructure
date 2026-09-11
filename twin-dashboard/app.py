@@ -10,13 +10,13 @@ st.markdown("""
         [data-testid="stAppViewContainer"] { background-color: #0e1117; color: #c9d1d9; font-family: 'Segoe UI', Tahoma, sans-serif; }
         [data-testid="stHeader"] { background: rgba(0,0,0,0); }
         [data-testid="stSidebar"] { background-color: #161b22 !important; border-right: 1px solid #30363d; }
-        
+
         h1, h2, h3 { color: #ffffff !important; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 2px 4px 8px rgba(0,0,0,0.5); }
-        
+
         [data-testid="stMetric"] { background: #1c2128; border: 1px solid #30363d; border-radius: 10px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
         [data-testid="stMetricValue"] { color: #58a6ff; font-size: 2.8rem; font-weight: bold; }
         [data-testid="stMetricLabel"] { color: #8b949e; letter-spacing: 1px; font-size: 0.95rem; font-weight: bold; }
-        
+
         .forzy-logo { font-size: clamp(30px, 4vw, 45px); font-weight: 200; color: #ffffff; letter-spacing: 8px; border-bottom: 2px solid #58a6ff; display: inline-block; margin-bottom: 20px; }
         .logo-highlight { color: #58a6ff; font-weight: 900; font-style: italic; }
 
@@ -30,27 +30,68 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-API_URL = os.getenv("API_URL", "http://localhost:1880/get_s1")
+API_BASE_URL = os.getenv("API_BASE_URL", "http://api:3000/v1")
+AUTH_USERNAME = os.getenv("AUTH_USERNAME", "")
+AUTH_PASSWORD = os.getenv("AUTH_PASSWORD", "")
+ASSET_CODE = os.getenv("ASSET_CODE", "M-01")
+
+def get_token():
+    token = st.session_state.get("api_token")
+    if token:
+        return token
+    try:
+        r = requests.post(
+            f"{API_BASE_URL}/auth/login",
+            json={"username": AUTH_USERNAME, "password": AUTH_PASSWORD},
+            timeout=2,
+        )
+        if r.status_code == 200:
+            token = r.json().get("token")
+            st.session_state["api_token"] = token
+            return token
+    except Exception:
+        pass
+    return None
 
 def get_telemetry():
+    token = get_token()
+    if not token:
+        return None
     try:
-        r = requests.get(API_URL, timeout=2)
-        if r.status_code == 200: return r.json()
-    except: pass
+        headers = {"Authorization": f"Bearer {token}"}
+        r = requests.get(f"{API_BASE_URL}/assets/{ASSET_CODE}/telemetry", headers=headers, timeout=2)
+        if r.status_code == 401:
+            # token expirado/rejeitado: descarta para forçar novo login na próxima leitura.
+            st.session_state.pop("api_token", None)
+            return None
+        if r.status_code == 200:
+            body = r.json()
+            readings = body.get("readings", {})
+            return {
+                "dados1": {
+                    "Temperatura": readings.get("temperature"),
+                    "Velocidade": readings.get("velocity"),
+                    "Aceleração": readings.get("acceleration"),
+                },
+                "status": body.get("status"),
+                "alerts": body.get("alerts", []),
+            }
+    except Exception:
+        pass
     return None
 
 data = get_telemetry()
 st.session_state['telemetria_global'] = data
 
 with st.sidebar:
-    st.markdown("### 🛠️ Diagnóstico do Node-RED")
+    st.markdown("### 🛠️ Diagnóstico da Telemetria")
     if data:
         st.success("Conexão Estabelecida!")
-        st.markdown("Dados recebidos do Docker:")
-        st.json(data) 
+        st.markdown("Dados recebidos da API (coleção Motor_Forzy):")
+        st.json(data)
     else:
         st.error("Sem resposta do servidor.")
-        st.info("Verifique se o container Docker na porta 1880 está ativo e respondendo na rota /get_s1.")
+        st.info(f"Verifique se a API está no ar em {API_BASE_URL} e se AUTH_USERNAME/AUTH_PASSWORD estão corretos.")
 
 if data and 'dados1' in data:
     motor = data['dados1']
@@ -81,7 +122,7 @@ with col_3d:
         @keyframes levitar1 {{ 0% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-10px); }} 100% {{ transform: translateY(0px); }} }}
         @keyframes levitar2 {{ 0% {{ transform: translateY(0px); }} 50% {{ transform: translateY(8px); }} 100% {{ transform: translateY(0px); }} }}
     </style>
-    
+
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
     <div class="container-3d">
         <div class="balao pos-temp balao-temp"><span class="balao-label">🔥 Temperatura</span>{temp}</div>
@@ -112,5 +153,5 @@ st.divider()
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Temperatura", temp, "Crítico", delta_color="inverse")
 c2.metric("Vibração", vib, "Anômalo", delta_color="inverse")
-c3.metric("Rotação", rot) 
+c3.metric("Rotação", rot)
 c4.metric("Desempenho", "2/3 Operantes", "-1 Falha", delta_color="inverse")

@@ -17,10 +17,10 @@ deploy é reproduzível e não depende do estado do repositório do time.
 `gerador_qr.py` e `qrcode_teste.png` (utilitário de QR de teste) ficaram de
 fora: o dashboard não os usa.
 
-No `docker-compose.yml` da raiz, `API_URL` aponta para o `twin-sensor`
-(contrato `/get_s1`). Assim o dashboard mostra as mesmas leituras que a API
-classifica em `GET /v1/assets/:code/telemetry`, e o front-end o embute no
-dashboard de cada ativo conectado ao gêmeo (`TWIN_DASHBOARD_URL`).
+O `app.py` lê a telemetria pela API (`GET /v1/assets/:code/telemetry`, com
+login por `AUTH_USERNAME` / `AUTH_PASSWORD`): as mesmas leituras de S1 e S2
+que o Node-RED grava em `Motor_Forzy`. O front-end o embute no dashboard de
+cada ativo conectado ao gêmeo (`TWIN_DASHBOARD_URL`).
 
 ## Rodar
 
