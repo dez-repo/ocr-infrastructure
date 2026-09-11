@@ -1,5 +1,5 @@
 import { expect } from 'chai'
-import { randomFloat, randomInt, buildSensorReading } from '../../app/utils/random.js'
+import { randomFloat, randomInt, buildSensorReading, createVelocitySeries } from '../../app/utils/random.js'
 
 describe('random utils', () => {
   it('keeps randomFloat within range and decimal precision', () => {
@@ -17,6 +17,18 @@ describe('random utils', () => {
       expect(value).to.be.at.least(20)
       expect(value).to.be.at.most(45)
       expect(Number.isInteger(value)).to.equal(true)
+    }
+  })
+
+  it('keeps the velocity series in range with small steps', () => {
+    const options = { min: 0.3, max: 0.4, step: 0.005 }
+    const next = createVelocitySeries(options)
+    let previous = (options.min + options.max) / 2
+    for (let i = 0; i < 200; i += 1) {
+      const value = next()
+      expect(value).to.be.within(options.min, options.max)
+      expect(Math.abs(value - previous)).to.be.at.most(options.step + 0.001)
+      previous = value
     }
   })
 

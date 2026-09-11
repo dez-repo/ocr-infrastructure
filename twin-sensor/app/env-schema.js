@@ -9,6 +9,7 @@ export const envSchema = {
     LOG_PATH: { type: 'string', default: '' },
     SENSOR_VELOCIDADE_MIN: { type: 'number', default: 0 },
     SENSOR_VELOCIDADE_MAX: { type: 'number', default: 0.2 },
+    SENSOR_VELOCIDADE_PASSO: { type: 'number', default: 0.005 },
     SENSOR_ACELERACAO_MIN: { type: 'number', default: -0.05 },
     SENSOR_ACELERACAO_MAX: { type: 'number', default: 0.05 },
     SENSOR_TEMPERATURA_MIN: { type: 'number', default: 20 },
