@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+streamlit
+joblib
+pandas
+numpy
+scikit-learn
+qiskit
+qiskit-machine-learning
+qiskit-algorithms
+qiskit-aer

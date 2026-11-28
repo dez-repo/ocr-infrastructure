@@ -1,0 +1,484 @@
+{
+  "score_minimo": 0.08,
+  "perguntas_com_resposta": 19,
+  "hit@1": 0.842,
+  "hit@3": 1.0,
+  "mrr": 0.904,
+  "negativas_barradas": "1/2",
+  "detalhe": [
+    {
+      "pergunta": "motor 1 superaquecendo, o que verificar?",
+      "motor": 1,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "PROC-SUPERAQ"
+      ],
+      "recuperado": [
+        [
+          "OS-M01-01",
+          0.209
+        ],
+        [
+          "OS-M01-02",
+          0.208
+        ],
+        [
+          "PROC-SUPERAQ",
+          0.192
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "vibracao alta e rotacao instavel, qual o procedimento",
+      "motor": null,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "PROC-DESBAL"
+      ],
+      "recuperado": [
+        [
+          "PROC-DESBAL",
+          0.43
+        ],
+        [
+          "MAN-EQP-Global",
+          0.203
+        ],
+        [
+          "PROC-MECANICA",
+          0.176
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "queda de rotacao com corrente alta",
+      "motor": null,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "PROC-MECANICA"
+      ],
+      "recuperado": [
+        [
+          "PROC-MECANICA",
+          0.217
+        ],
+        [
+          "MAN-1LE0",
+          0.153
+        ],
+        [
+          "PROC-DESBAL",
+          0.131
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "qual graxa usar no motor 4",
+      "motor": 4,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "MAN-W22"
+      ],
+      "recuperado": [
+        [
+          "MAN-W22",
+          0.124
+        ],
+        [
+          "PROC-ANOMALIA",
+          0.121
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "intervalo de relubrificacao do motor 3",
+      "motor": 3,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "MAN-EQP-Global"
+      ],
+      "recuperado": [
+        [
+          "MAN-EQP-Global",
+          0.254
+        ],
+        [
+          "OS-M03-PREV",
+          0.107
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "limite de temperatura para parar o motor 5",
+      "motor": 5,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "MAN-1LE0"
+      ],
+      "recuperado": [
+        [
+          "PROC-SUPERAQ",
+          0.175
+        ],
+        [
+          "MAN-1LE0",
+          0.117
+        ],
+        [
+          "PROC-MECANICA",
+          0.112
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "em que zona de severidade fica uma vibracao de 5 mm/s",
+      "motor": null,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "NORM-VIB"
+      ],
+      "recuperado": [
+        [
+          "NORM-VIB",
+          0.322
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "posso abrir a caixa de ligacao com o motor ligado",
+      "motor": null,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "PROC-SEGURANCA"
+      ],
+      "recuperado": [
+        [
+          "PROC-SEGURANCA",
+          0.375
+        ],
+        [
+          "MAN-M3BP",
+          0.1
+        ],
+        [
+          "MAN-W22",
+          0.097
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "score de anomalia alto mas o classificador nao aponta falha",
+      "motor": null,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "PROC-ANOMALIA"
+      ],
+      "recuperado": [
+        [
+          "PROC-ANOMALIA",
+          0.478
+        ],
+        [
+          "PROC-SUPERAQ",
+          0.12
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "o que foi feito no motor 2 no superaquecimento da tarde",
+      "motor": 2,
+      "periodo": [
+        "2026-01-01 15:00",
+        "2026-01-01 17:00"
+      ],
+      "esperado": [
+        "OS-M02-03"
+      ],
+      "recuperado": [
+        [
+          "OS-M02-03",
+          0.251
+        ],
+        [
+          "PROC-SUPERAQ",
+          0.194
+        ],
+        [
+          "MAN-M3BP",
+          0.082
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "ultima manutencao preventiva do motor 7",
+      "motor": 7,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "OS-M07-PREV"
+      ],
+      "recuperado": [
+        [
+          "OS-M07-PREV",
+          0.311
+        ],
+        [
+          "PROC-ANOMALIA",
+          0.148
+        ],
+        [
+          "OS-M07-02",
+          0.089
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "falha mecanica no motor 14, o que foi trocado",
+      "motor": 14,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "OS-M14-01"
+      ],
+      "recuperado": [
+        [
+          "OS-M14-01",
+          0.34
+        ],
+        [
+          "PROC-MECANICA",
+          0.216
+        ],
+        [
+          "OS-M14-PREV",
+          0.155
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "por que o motor 6 superaquece",
+      "motor": 6,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "MAN-M3BP",
+        "PROC-SUPERAQ"
+      ],
+      "recuperado": [
+        [
+          "OS-M06-03",
+          0.244
+        ],
+        [
+          "OS-M06-01",
+          0.244
+        ],
+        [
+          "PROC-SUPERAQ",
+          0.203
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "base afrouxada no motor 11",
+      "motor": 11,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "MAN-EQP-Global"
+      ],
+      "recuperado": [
+        [
+          "MAN-EQP-Global",
+          0.201
+        ],
+        [
+          "OS-M11-01",
+          0.194
+        ],
+        [
+          "OS-M11-PREV",
+          0.161
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "pontos de medicao de vibracao do motor 8",
+      "motor": 8,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "MAN-W22"
+      ],
+      "recuperado": [
+        [
+          "MAN-W22",
+          0.341
+        ],
+        [
+          "PROC-SEGURANCA",
+          0.198
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "desequilibrio de tensao entre fases",
+      "motor": null,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "PROC-SUPERAQ"
+      ],
+      "recuperado": [
+        [
+          "PROC-SUPERAQ",
+          0.226
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "bloqueio e etiquetagem NR-10",
+      "motor": null,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "PROC-SEGURANCA"
+      ],
+      "recuperado": [
+        [
+          "PROC-SEGURANCA",
+          0.373
+        ],
+        [
+          "PROC-MECANICA",
+          0.29
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "megometro resistencia de isolamento do motor 9",
+      "motor": 9,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [
+        "MAN-1LE0"
+      ],
+      "recuperado": [
+        [
+          "MAN-1LE0",
+          0.304
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "desbalanceamento no motor 12 entre 10h e 12h",
+      "motor": 12,
+      "periodo": [
+        "2026-01-01 10:00",
+        "2026-01-01 12:00"
+      ],
+      "esperado": [
+        "OS-M12-01"
+      ],
+      "recuperado": [
+        [
+          "OS-M12-01",
+          0.382
+        ],
+        [
+          "PROC-DESBAL",
+          0.151
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "pergunta": "qual a pressao do oleo do compressor de ar",
+      "motor": null,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [],
+      "recuperado": [],
+      "ok": true
+    },
+    {
+      "pergunta": "qual o preco de um motor novo e o prazo de entrega do fornecedor",
+      "motor": null,
+      "periodo": [
+        null,
+        null
+      ],
+      "esperado": [],
+      "recuperado": [
+        [
+          "NORM-VIB",
+          0.119
+        ]
+      ],
+      "ok": false
+    }
+  ]
+}

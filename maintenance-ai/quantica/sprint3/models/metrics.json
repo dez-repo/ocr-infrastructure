@@ -1,0 +1,30 @@
+{
+  "rf_anomalia": {
+    "acuracia": 1.0,
+    "f1_macro": 1.0,
+    "auc_roc": 1.0,
+    "tempo_treino_s": 0.25,
+    "n_treino": 840
+  },
+  "qsvc_anomalia": {
+    "acuracia": 0.9333,
+    "f1_macro": 0.8887,
+    "auc_roc": 1.0,
+    "tempo_treino_s": 5.441,
+    "n_treino": 60,
+    "n_qubits": 3
+  },
+  "rf_manutencao": {
+    "acuracia": 1.0,
+    "f1_macro": 1.0,
+    "tempo_treino_s": 0.258,
+    "n_treino": 840
+  },
+  "vqc_manutencao": {
+    "acuracia": 0.7,
+    "f1_macro": 0.4436,
+    "tempo_treino_s": 16.575,
+    "n_treino": 60,
+    "n_qubits": 5
+  }
+}

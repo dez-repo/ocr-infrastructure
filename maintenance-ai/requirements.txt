@@ -1,0 +1,13 @@
+# Versoes usadas na geracao dos numeros documentados (python verificar.py).
+# scikit-learn fixo: os modelos .joblib foram serializados com ele.
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+joblib==1.6.0
+fastapi==0.162.5
+uvicorn[standard]
+httpx==0.29.0
+pydantic>=2
+matplotlib==3.10.9          # importado pela avaliacao da trilha de visao
+# opcionais
+anthropic            # so para gerar respostas no modo API (ANTHROPIC_API_KEY)
