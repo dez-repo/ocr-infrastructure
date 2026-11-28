@@ -6,11 +6,14 @@ import binascii
 
 from fastapi import FastAPI, HTTPException
 
-from .extraction import extract
-from .preprocess import encode_png, preprocess
+from .pipelines import select
+from .preprocess import encode_png
 from .schemas import OcrRequest, OcrResponse
 
-app = FastAPI(title="Intelligent Machine OCR Processor", version="0.1.0")
+app = FastAPI(title="Intelligent Machine OCR Processor", version="0.2.0")
+
+# Falha na subida se OCR_PIPELINE for inválido, não na primeira leitura.
+PIPELINE_NAME, run_pipeline = select()
 
 
 def _decode_base64(value: str) -> bytes:
@@ -22,7 +25,7 @@ def _decode_base64(value: str) -> bytes:
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "pipeline": PIPELINE_NAME}
 
 
 @app.post("/ocr", response_model=OcrResponse)
@@ -34,15 +37,16 @@ def run_ocr(request: OcrRequest):
         raise HTTPException(status_code=422, detail="imagem vazia")
 
     try:
-        binarized = preprocess(image_bytes, rotation=request.rotation)
+        result = run_pipeline(image_bytes, request.rotation)
     except ValueError as err:
         raise HTTPException(status_code=422, detail=str(err))
 
-    result = extract(binarized)
-    processed_png = encode_png(binarized)
+    processed_png = encode_png(result["image"])
 
     return OcrResponse(
         text=result["text"],
         fields=result["fields"],
         processed_image_base64=base64.b64encode(processed_png).decode("ascii"),
+        pipeline=PIPELINE_NAME,
+        review=result["review"],
     )

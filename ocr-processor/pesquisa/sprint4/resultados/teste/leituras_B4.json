@@ -1,0 +1,1211 @@
+{
+  "B-01_perspectiva.png": {
+    "campos": {
+      "codigo": "B-01",
+      "fabricante": "KSB",
+      "modelo": "MEGANORM",
+      "serie": "KS2021330471",
+      "campo_1": "120.6",
+      "campo_2": "6.5",
+      "campo_3": "1750"
+    },
+    "texto_bruto": "### otsu psm6 (conf 79.2)\nKSB\nBOMBA CENTRIFUGA\nMODELO: MEGANORM\nCOD ATIVO: B-61\nVAZAO: 126.0 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1758 rpm\nN SERIE: KS2021336471\n### otsu psm4 (conf 81.1)\nKSB\nBOMBA CENTRIFUGA\nMODELO: MEGANORM\nCOD ATIVO: B-01\nVAZAO: 126.0 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1758 rpm\nN SERIE: KS2021336471\n### otsu psm3 (conf 81.1)\nKSB\nBOMBA CENTRIFUGA\nMODELO: MEGANORM\nCOD ATIVO: B-01\nVAZAO: 126.0 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1758 rpm\nN SERIE: KS2021336471\n### adapt psm6 (conf 85.7)\nKSB\nBOMBA CENTRIFUGA\nMODELO: MEGANORM\nCOD ATIVO: B-01\nVAZA0: 120.6 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1750 rpm\nN SERTE: KS$2021330471\n### adapt psm4 (conf 81.5)\nKSB\nBOMBA CENTRIFUGA\nMODELO: NEGANORM\nCOD ATIVO: B-01\nVAZA0: 120.6 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1750 rpm\nN SERTE: KS$2021330471\n### adapt psm3 (conf 81.5)\nKSB\nBOMBA CENTRIFUGA\nMODELO: NEGANORM\nCOD ATIVO: B-01\nVAZA0: 120.6 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1750 rpm\nN SERTE: KS$2021330471\n### cinza_norm psm6 (conf 86.5)\nKSB\nBOMBA CENTRIFUGA\nMODELO: MEGANORM\nCOD ATIVO: B-01\nVAZAO: 120.6 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1750 rpm\nN SERIE: KS2021330471\n### cinza_norm psm4 (conf 85.3)\nKSB\nBOMBA CENTRIFUGA\nMODELO: MEGANORM\nCOD ATIVO: B-01\nVAZAO: 120.6 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1750 rpm\nN SERIE: KS2021330471\n### cinza_norm psm3 (conf 85.3)\nKSB\nBOMBA CENTRIFUGA\nMODELO: MEGANORM\nCOD ATIVO: B-01\nVAZAO: 120.6 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1750 rpm\nN SERIE: KS2021330471\n### blackhat psm6 (conf 88.5)\nKSB\nBOMBA CENTRIFUGA\nMODELO: MEGANORM\nCOD ATIVO: B-61\nVAZAO: 120.0 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1750 rpm\nN SERIE: KS2021330471\n### blackhat psm4 (conf 87.0)\nKSB\nBOMBA CENTRIFUGA\nMODELO: MEGANORM\nCOD ATIVO: B-01\nVAZAO; 120.0 m3/h\nPRESSAO: 6.5 bar\nROTACAO: 1750 rpm\nN SERIE: KS2021330471",
+    "tempo_s": 2.089,
+    "suporte": {
+      "codigo": 0.818,
+      "fabricante": 1.0,
+      "modelo": 0.829,
+      "serie": 0.749,
+      "campo_1": 0.55,
+      "campo_2": 1.0,
+      "campo_3": 0.749
+    },
+    "fusao_bruta": {
+      "codigo": "B-01",
+      "fabricante": "KSB",
+      "modelo": "MEGANORM",
+      "serie": "KS2021330471",
+      "campo_1": "120.6",
+      "campo_2": "6.5",
+      "campo_3": "1750"
+    },
+    "dica_tipo": "B",
+    "diagnostico": {
+      "nitidez": 3280.7,
+      "saturacao": 0.0175,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "B-02_iluminacao_desigual.png": {
+    "campos": {
+      "codigo": "B-02",
+      "fabricante": "KSB",
+      "modelo": "ETANORM",
+      "serie": "KS2023118820",
+      "campo_1": "85.0",
+      "campo_2": "4.2",
+      "campo_3": "1450"
+    },
+    "texto_bruto": "### otsu psm6 (conf 88.3)\n| KSB\n|| BOMBA CENTRIFUGA\n| MODELO: ETANORM\nCOD ATIVO: B-02\nVAZAO: 85.06 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### otsu psm4 (conf 91.5)\nKSB\nBOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-62\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### otsu psm3 (conf 91.5)\nKSB\nBOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-62\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### adapt psm6 (conf 90.6)\nKSB\nBOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-02\nVAZAO: 85.0 m3/h\n| PRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### adapt psm4 (conf 91.7)\nBOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-02\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### adapt psm3 (conf 92.0)\nKSB\nBOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-02\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### cinza_norm psm6 (conf 92.3)\n| KSB\n| BOMBA CENTRIFUGA\n| MODELO: ETANORM\nCOD ATIVO: B-02\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### cinza_norm psm4 (conf 86.8)\n| KSB\nBOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-02\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### cinza_norm psm3 (conf 92.2)\n| KSB\n|\nBOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-02\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### blackhat psm6 (conf 91.5)\nKSB |\nBOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-02\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820\n### blackhat psm4 (conf 91.4)\nKSB\nBOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-02\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 1450 rpm\nN SERIE: KS2023118820",
+    "tempo_s": 1.945,
+    "suporte": {
+      "codigo": 0.816,
+      "fabricante": 0.907,
+      "modelo": 1.0,
+      "serie": 1.0,
+      "campo_1": 0.914,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "B-02",
+      "fabricante": "KSB",
+      "modelo": "ETANORM",
+      "serie": "KS2023118820",
+      "campo_1": "85.0",
+      "campo_2": "4.2",
+      "campo_3": "1450"
+    },
+    "dica_tipo": "B",
+    "diagnostico": {
+      "nitidez": 1399.8,
+      "saturacao": 0.289,
+      "sem_nitidez": false,
+      "reflexo": true
+    },
+    "rejeitados": []
+  },
+  "B-03_rotacao.png": {
+    "campos": {
+      "codigo": "B-03",
+      "fabricante": "GRUNDFOS",
+      "modelo": "NB65",
+      "serie": "GF2022905513",
+      "campo_1": "210.0",
+      "campo_2": "8.0",
+      "campo_3": "2900"
+    },
+    "texto_bruto": "### otsu psm6 (conf 91.2)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### otsu psm4 (conf 89.6)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### otsu psm3 (conf 89.6)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### adapt psm6 (conf 91.5)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### adapt psm4 (conf 92.2)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### adapt psm3 (conf 92.2)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### cinza_norm psm6 (conf 92.1)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### cinza_norm psm4 (conf 91.0)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### cinza_norm psm3 (conf 91.0)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### blackhat psm6 (conf 91.0)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513\n### blackhat psm4 (conf 91.5)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NB65\nCOD ATIVO: B-03\nVAZAO: 210.0 m3/h\nPRESSAO: 8.0 bar\nROTACAO: 2900 rpm\nN SERIE: GF2022905513",
+    "tempo_s": 2.014,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 1.0,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "B-03",
+      "fabricante": "GRUNDFOS",
+      "modelo": "NB65",
+      "serie": "GF2022905513",
+      "campo_1": "210.0",
+      "campo_2": "8.0",
+      "campo_3": "2900"
+    },
+    "dica_tipo": "B",
+    "diagnostico": {
+      "nitidez": 2893.2,
+      "saturacao": 0.0198,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "B-04_desfoque.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SCHNEIDER",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "### otsu psm6 (conf 39.2)\nSCHNEIDER\nGases «( o@tawuaA\nqaeme wees\nCad erTTD © 08\nme «8 0 che\ncesmes 8 1 te\nGnteta® 2600 oye\n@ canes ezecceertes\n### otsu psm4 (conf 1.0)\n\n### otsu psm3 (conf 1.0)\n\n### adapt psm6 (conf 28.1)\nnn eee,\nSCHREIOER\n© woacemso ra 8\nM2110 (739\nCCD aTSs2 8 06\nvisad 63 @ 0) 0\npe3.28> 93 Bes\nOc°arkd 26°80 eee\nWtcelre Cloeeaerse?\ner\n### adapt psm4 (conf 30.8)\nSCHREIOER\n@ wsaCtate sua\nM2110 (739\nCCD aTSs2 8 06\nvisad 63 @ 0) 0\npe3.28> 93 Bes\nOl°arad 8650 ego\nWtcelre Cloeeaerse?\nCe\n### adapt psm3 (conf 30.2)\nSCHREIOER\n@ wsaCtate sua\nPl21,0 tree\nCCD Ot3ed 8B 06\nvisad 63 @ 0) 0\npe3.°4> 9 2 Be»\n05°arad 2650 ogo\nWtcelre Cloeeaerse?\nee\n### cinza_norm psm6 (conf 32.2)\nSCHNEIDER\neee 12 Ow we 4\n=e wees\n(ae artes 0-00\n“ie O48 oe\nrenee 5.5 ter\ncore ne L688 ope\n© Sent, SCpeNSeerDED\n### cinza_norm psm4 (conf 1.0)\n\n### cinza_norm psm3 (conf 1.0)\n\n### wiener3.2 psm6 (conf 42.6)\nSCHNEIDER\nBOMBA CENTRE UGA\nMOOELO: S7748\nCOO ATIVO: 8-64\nVAIAO;: 43.0 a3/h\nPRESSAO: 3.1 ber\nROTACAO: 1448 rope\nM SERIE: 12019447102\n### wiener3.2 psm4 (conf 46.2)\nSCHNEIDER\nBOMBA CENTRE UGA\nMOOELO: S7748\nCOO ATIVO: 8-04\nVAIAO: 45.0 a3/h\nPRESSAO: 3.1 ber\nMOTACAO: 1498 rope\nM SERIE: 12019447102\n### wiener2.0 psm6 (conf 34.4)\nSCHNEIDER\neee TR me\n(oe ative 6.04\nvale 665 6 oe\nrensiee,: 3.1 ber\nfotacee 1400 cpm\n© 8RIt M281 SEE LO?\n### wiener2.0 psm4 (conf 1.0)\n\n### blackhat psm6 (conf 27.7)\nSCHNCIOLS\nCavum\nSeeds, Wee\nCoe OTTve: 06204\neelad, 64.0 of/%\nPeevied, B.D ber\neotelet, 5404 rye\n@ beetle, Mpeleeerzer\n### blackhat psm4 (conf 29.9)\nSCHNCIOLS\nee Oe Re |\nSeeds, Wee\nCoe OTTve: 06204\neelad, 64.0 of/%\nPeevied, B.D ber\neotelet, 5404 rye\n@ beetle, Mpeleeerzer",
+    "tempo_s": 3.011,
+    "suporte": {
+      "codigo": 0.178,
+      "fabricante": 0.862,
+      "modelo": 0.329,
+      "serie": 0.329,
+      "campo_1": 0.178,
+      "campo_2": 0.329,
+      "campo_3": 0.178
+    },
+    "fusao_bruta": {
+      "codigo": "B-04",
+      "fabricante": "SCHNEIDER",
+      "modelo": "S7748",
+      "serie": "SC2019447102",
+      "campo_1": "45.0",
+      "campo_2": "3.1",
+      "campo_3": "1498"
+    },
+    "dica_tipo": "B",
+    "diagnostico": {
+      "nitidez": 52.3,
+      "saturacao": 0.0,
+      "sem_nitidez": true,
+      "reflexo": false
+    },
+    "rejeitados": [
+      "codigo='B-04': suporte 0.18 < 0.4",
+      "modelo='S7748': suporte 0.33 < 0.4",
+      "serie='SC2019447102': suporte 0.33 < 0.4",
+      "campo_1='45.0': suporte 0.18 < 0.4",
+      "campo_2='3.1': suporte 0.33 < 0.4",
+      "campo_3='1498': suporte 0.18 < 0.4"
+    ]
+  },
+  "B-05_reflexo_especular.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "GRUNDFOS",
+      "modelo": "CR1",
+      "serie": "GF2025660348",
+      "campo_1": "17",
+      "campo_2": "10",
+      "campo_3": "3500"
+    },
+    "texto_bruto": "### otsu psm6 (conf 88.4)\nGRUNDFOS\nBOMBA CENTR'\nMODELO: CR1\nCOD ATIVO:\nVAZAO: 17.\nPRESSAO: 10.\nROTACAO: 3500 rj.\nN SERIE: GF2025660348\n### otsu psm4 (conf 89.5)\nGRUNDFOS\nBOMBA CENTRi\nMODELO: CR1\nCOD ATIVO:\nVAZAO: 17.\nPRESSAO: 10.\nROTACAO: 3500 rj.\nN SERIE: GF2025660348\n### otsu psm3 (conf 89.5)\nGRUNDFOS\nBOMBA CENTRi\nMODELO: CR1\nCOD ATIVO:\nVAZAO: 17.\nPRESSAO: 10.\nROTACAO: 3500 rj.\nN SERIE: GF2025660348\n### adapt psm6 (conf 87.5)\nGRUNDFOS\nBOMBA CENTRIFUC ~\nMODELO: CR15\nCOD ATIVO: Cc\nVAZAO: 17.5\nPRESSAO: 10.4\nROTACAO: 3500 rpm\nN SERIE: GF2025660348\n### adapt psm4 (conf 86.7)\nGRUNDFOS\nBOMBA CENTRIFUC ~\nMODELO: CR15\nCOD ATIVO: ¢\nVAZAO: 17.5\nPRESSAO: 10.4\nROTACAO: 3500 rpm\nN SERIE: GF2025660348\n### adapt psm3 (conf 86.7)\nGRUNDFOS\nBOMBA CENTRIFUC ~\nMODELO: CR15\nCOD ATIVO: ¢\nVAZAO: 17.5\nPRESSAO: 10.4\nROTACAO: 3500 rpm\nN SERIE: GF2025660348\n### cinza_norm psm6 (conf 86.2)\nGRUNDFOS\nBOMBA CENTRIF\nMODELO: CR15\nCOD ATIVO:\nVAZAO: 17.!\nPRESSAO: 10.\nROTACAO: 3500 rpr\nN SERIE: GF2025660348\n### cinza_norm psm4 (conf 84.4)\nGRUNDFOS\nBOMBA CENTRIF\nMODELO: CR1!\nCOD ATIVO:\nVAZAO: 17.!\nPRESSAO: 10.\nROTACAO: 3500 rpr\nN SERIE: GF2025660348\n### cinza_norm psm3 (conf 84.4)\nGRUNDFOS\nBOMBA CENTRIF\nMODELO: CR1!\nCOD ATIVO:\nVAZAO: 17.!\nPRESSAO: 10.\nROTACAO: 3500 rpr\nN SERIE: GF2025660348\n### blackhat psm6 (conf 79.8)\nGRUNDFOS\nBOMBA CENTRIFUG/\nMODELO: CRi5\nCOD ATIVO: &\nVAZAO: 17.5\nPRESSAO: 10.4\nROTACAO: 3500 rpin\nN SERIE: GF2025660348\n### blackhat psm4 (conf 83.6)\nGRUNDFOS\nBOMBA CENTRIFUG/\nMODELO: CR15\nCOD ATIVO: £\nVAZAO: 17.5\nPRESSAO: 10.4\nROTACAO: 3500 rpm\nN SERIE: GF2025660348",
+    "tempo_s": 1.866,
+    "suporte": {
+      "codigo": 0.0,
+      "fabricante": 1.0,
+      "modelo": 0.467,
+      "serie": 1.0,
+      "campo_1": 0.558,
+      "campo_2": 0.558,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "",
+      "fabricante": "GRUNDFOS",
+      "modelo": "CR1",
+      "serie": "GF2025660348",
+      "campo_1": "17",
+      "campo_2": "10",
+      "campo_3": "3500"
+    },
+    "dica_tipo": "B",
+    "diagnostico": {
+      "nitidez": 2172.4,
+      "saturacao": 0.3961,
+      "sem_nitidez": false,
+      "reflexo": true
+    },
+    "rejeitados": []
+  },
+  "B-06_desfoque.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "KSB",
+      "modelo": "",
+      "serie": "KS2018229067",
+      "campo_1": "64.0",
+      "campo_2": "12.0",
+      "campo_3": "2900"
+    },
+    "texto_bruto": "### otsu psm6 (conf 34.6)\nKS8\nGusGhe «( ower uns\nems Ga rites\nCD orrUe 6 68\nosmp 68 6 oh?\nCaswaed 12 0\nGptete® 5880 opp\n@ CORN 4 Gh7008! 7908)\n### otsu psm4 (conf 1.0)\n\n### otsu psm3 (conf 1.0)\n\n### adapt psm6 (conf 31.9)\nKSB\n€ 7a ¢tm’c or. @\nPllt.0  MATEES\nC23 888s 8 C8\nverted 69 @ 0) 8\n991.24) 22 © ter\nOl°alkd Stl ge\nWCCO Oro e lcs taP\n### adapt psm4 (conf 31.9)\nKSB\n€ 7a ¢tm’c or. @\nPllt.0  MATEES\nC23 888s 8 C8\nverted 69 @ 0) 8\n991.24) 22 © ter\nOl°alkd Stl ge\nWCCO Oro e lcs taP\n### adapt psm3 (conf 31.9)\nKSB\n€ 7a ¢tm’c or. @\nPllt.0  MATEES\nC23 888s 8 C8\nverted 69 @ 0) 8\n991.24) 22 © ter\nOl°alkd Stl ge\nWCCO Oro e lcs taP\n### cinza_norm psm6 (conf 31.8)\nxSs8\neee (8 tw 4\nmene Garin\n(= othe 8\n“le te oe\nrome WU 6 ter\neee 88 ope\nee\n### cinza_norm psm4 (conf 1.0)\n\n### cinza_norm psm3 (conf 1.0)\n\n### wiener3.2 psm6 (conf 48.5)\nKSB\nBOMBA CENTRIFUGA |\nMOCELO: MATITIC\nCOO ATIVO: 8-66\nVAIAO: 64.0 a3/h\nPRESSAC: 12.0 ber\nROTACAO: 2900 rpe\n™ SERIE: KS2018229067)\n### wiener3.2 psm4 (conf 52.8)\nKSB\nBOMBA CEMTRI UGA\nMOOELO: MATITEC\nCOO ATIVO: 8-06\nVAIAO: 64.0 a3/h\nPRESSAC: 12.0 ber\nROTACAO: 2900 rpe\n™ SERIE: KS2018229067)\n### wiener2.0 psm6 (conf 28.2)\neoeene CENTER UGA 3\nmeee MA TITE\nCoo ative 6-06\n“ie 4 oe\nreessee: 12. ter\neotece® 2908 roe\n| * SORES. ebpelerreee?\n### wiener2.0 psm4 (conf 1.0)\n\n### blackhat psm6 (conf 20.8)\nSh\nSS\newod.e, ma Perec\nCoe OTTve) Oe 06\nvelae, 64.6 ef /®\nPeeves, 12.6 ber\ncet ated, Peed rye\n@ beetd) SLpeLezz yee?\n### blackhat psm4 (conf 21.5)\nSh\novsene4 C6 et Or wne\newod.e, ma Perec\nCoe OTT we) Ooo\nvelae, 64.6 ef /®\nPeevies, 12,6 bor\neeteled, Jeet ree\n@ beetd) SLpeLezz yee?",
+    "tempo_s": 2.812,
+    "suporte": {
+      "codigo": 0.23,
+      "fabricante": 0.677,
+      "modelo": 0.23,
+      "serie": 0.425,
+      "campo_1": 0.425,
+      "campo_2": 0.425,
+      "campo_3": 0.425
+    },
+    "fusao_bruta": {
+      "codigo": "B-06",
+      "fabricante": "KSB",
+      "modelo": "MATITEC",
+      "serie": "KS2018229067",
+      "campo_1": "64.0",
+      "campo_2": "12.0",
+      "campo_3": "2900"
+    },
+    "dica_tipo": "B",
+    "diagnostico": {
+      "nitidez": 55.7,
+      "saturacao": 0.0,
+      "sem_nitidez": true,
+      "reflexo": false
+    },
+    "rejeitados": [
+      "codigo='B-06': suporte 0.23 < 0.4",
+      "modelo='MATITEC': suporte 0.23 < 0.4"
+    ]
+  },
+  "B-07_desgaste_oclusao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SULZER",
+      "modelo": "AHLSTAR",
+      "serie": "",
+      "campo_1": "330",
+      "campo_2": "5.8",
+      "campo_3": "1180"
+    },
+    "texto_bruto": "### otsu psm6 (conf 55.7)\nSULZER\nBOMBA CENTRIFUGA _ ——\nmooeLd: ARLCTAR\nCOD AT: - =\nVAZAO: 331 =~\nPRESSAO: 5.8 ber\nROTACAO: 1800 ° >-\nN SERI@T=O¥00. 4.2.5 ———\n### otsu psm4 (conf 59.0)\nSULZER\nBOMBA CENTRIFUGA\nMODELG: ANLOTAR\nCOD AT: -\nVAZAO: 331\nPRESSAO: 5.8 ber\nROTACAO: 1860 :--\nNM SERT@r-O¥OG. 42 ...-5\n### otsu psm3 (conf 59.0)\nSULZER\nBOMBA CENTRIFUGA\nMODELG: ANLOTAR\nCOD AT: -\nVAZAO: 331\nPRESSAO: 5.8 ber\nROTACAO: 1860 :--\nNM SERT@r-O¥OG. 42 ...-5\n### adapt psm6 (conf 59.2)\nSULZER\nBOMBA CENTRIFUGA _\nMODELO: AHLSTAR\nCOD ATicy =~ —\nVAZAO: 330. tee\nPRESSAO: 5.8 bar\nROTACAO: 1180 5-7\nN SERIEr=SU2022020253 <==\n### adapt psm4 (conf 69.9)\nSULZER\nBOMBA CENTRIFUGA\nMODELO: AHLSTAR\nCOD ATivo >\nVAZAO: 330. a\nPRESSAO: 5.8 bar\nROTACAO: 1180 773\nN SERTE=SU202 5020255\n### adapt psm3 (conf 69.0)\nSULZER\nBOMBA CENTRIFUGA\nMODELO: AHLSTAR\nCOD ATivl ~\nVAZAO: 330. a\nPRESSAO: 5.8 bar\nROTACAO: 1180 773\nW SERTEt=SU202 42202\n### cinza_norm psm6 (conf 52.1)\nSULZEFR_\nBOMBA CENTRIFUGA ea Ctetiliany\nMODELO: AHLSTAR SS\nCoD ATIVS —\nVAZAO: 334 ee!\nPRESSAO: 5.8 bar\nROTACAO: 1280 pe\nN SERI@r—G¥2@04 510255 —_—_——\n### cinza_norm psm4 (conf 65.8)\nSULZER\nBOMBA CENTRIFUGA\nMODELO: AHLSTAR\ncop ATIve\nVAZAO: 33\nPRESSAO: 5.8 bar\nROTACAO: 1280 owe\nN SERT@rGU2@04- 10255\n### cinza_norm psm3 (conf 65.8)\nSULZER\nBOMBA CENTRIFUGA\nMODELO: AHLSTAR\ncop ATIve\nVAZAO: 33\nPRESSAO: 5.8 bar\nROTACAO: 1280 owe\nN SERT@rGU2@04- 10255\n### blackhat psm6 (conf 56.5)\nSULZER\nBOMBA CENTRIFUGA ES ealiecans\nMODELO: AHLSTAR tS\ncop ATIVE ——\nVAZAO: 330. OEE\nPRESSAO: 5.8 bar\nROTACAO: 1180° rp\"\nN SERIEr=S¥2004810255 ee\n### blackhat psm4 (conf 59.9)\nSULZER\nBOMBA CENTRIFUGA\nMODELO: AHLSTAR tS\ncop ATIVO\"\" 7\nVAZAO: 330. 1 — —\nPRESSAO: 5.8 bar\nROTACAO: 1180° rp\"\nN SERTEr=S02004810255",
+    "tempo_s": 2.349,
+    "suporte": {
+      "codigo": 0.0,
+      "fabricante": 1.0,
+      "modelo": 0.757,
+      "serie": 0.164,
+      "campo_1": 0.482,
+      "campo_2": 1.0,
+      "campo_3": 0.482
+    },
+    "fusao_bruta": {
+      "codigo": "",
+      "fabricante": "SULZER",
+      "modelo": "AHLSTAR",
+      "serie": "SU2004810255",
+      "campo_1": "330",
+      "campo_2": "5.8",
+      "campo_3": "1180"
+    },
+    "dica_tipo": "B",
+    "diagnostico": {
+      "nitidez": 417.7,
+      "saturacao": 0.0,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": [
+      "serie='SU2004810255': suporte 0.16 < 0.4"
+    ]
+  },
+  "B-08_rotacao.png": {
+    "campos": {
+      "codigo": "B-08",
+      "fabricante": "GRUNDFOS",
+      "modelo": "NK80",
+      "serie": "GF2020571684",
+      "campo_1": "150.0",
+      "campo_2": "7.3",
+      "campo_3": "1750"
+    },
+    "texto_bruto": "### otsu psm6 (conf 86.8)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK80\nCOD ATIVO: B-68\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### otsu psm4 (conf 88.3)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK8O\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### otsu psm3 (conf 88.3)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK8O\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### adapt psm6 (conf 91.5)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK80\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### adapt psm4 (conf 91.8)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK80\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### adapt psm3 (conf 91.8)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK80\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### cinza_norm psm6 (conf 91.2)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK80\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### cinza_norm psm4 (conf 90.7)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK80\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### cinza_norm psm3 (conf 90.7)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK80\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### blackhat psm6 (conf 89.6)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK80\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684\n### blackhat psm4 (conf 91.5)\nGRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: NK80\nCOD ATIVO: B-08\nVAZAO: 150.0 m3/h\nPRESSAO: 7.3 bar\nROTACAO: 1750 rpm\nN SERIE: GF2020571684",
+    "tempo_s": 2.026,
+    "suporte": {
+      "codigo": 0.916,
+      "fabricante": 1.0,
+      "modelo": 0.826,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "B-08",
+      "fabricante": "GRUNDFOS",
+      "modelo": "NK80",
+      "serie": "GF2020571684",
+      "campo_1": "150.0",
+      "campo_2": "7.3",
+      "campo_3": "1750"
+    },
+    "dica_tipo": "B",
+    "diagnostico": {
+      "nitidez": 2886.3,
+      "saturacao": 0.0197,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "C-01_rotacao.png": {
+    "campos": {
+      "codigo": "C-01",
+      "fabricante": "ATLASCOPCO",
+      "modelo": "GA22",
+      "serie": "AC2022640119",
+      "campo_1": "22.0",
+      "campo_2": "8.5",
+      "campo_3": "58.0"
+    },
+    "texto_bruto": "### otsu psm6 (conf 88.2)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 l/s\nN SERIE: AC2022640119\n### otsu psm4 (conf 91.5)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 1/s\nN SERIE: AC2022640119\n### otsu psm3 (conf 91.5)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 1/s\nN SERIE: AC2022640119\n### adapt psm6 (conf 89.9)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 l/s\nN SERIE: AC2022640119\n### adapt psm4 (conf 91.4)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 l/s\nN SERIE: AC2022640119\n### adapt psm3 (conf 91.4)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 l/s\nN SERIE: AC2022640119\n### cinza_norm psm6 (conf 91.5)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 1/s\nN SERIE: AC2022640119\n### cinza_norm psm4 (conf 92.2)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 l/s\nN SERIE: AC2022640119\n### cinza_norm psm3 (conf 92.2)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 l/s\nN SERIE: AC2022640119\n### blackhat psm6 (conf 88.5)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 1/s\nN SERIE: AC2022640119\n### blackhat psm4 (conf 89.8)\nATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA22\nCOD ATIVO: C-01\nPOT: 22.0 kW\nPRESSAO MAX: 8.5 bar\nVAZAO: 58.0 L/s\nN SERIE: AC2022640119",
+    "tempo_s": 2.179,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 1.0,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "C-01",
+      "fabricante": "ATLASCOPCO",
+      "modelo": "GA22",
+      "serie": "AC2022640119",
+      "campo_1": "22.0",
+      "campo_2": "8.5",
+      "campo_3": "58.0"
+    },
+    "dica_tipo": "C",
+    "diagnostico": {
+      "nitidez": 2842.8,
+      "saturacao": 0.0203,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "C-02_ruido_alto.png": {
+    "campos": {
+      "codigo": "C-02",
+      "fabricante": "ATLASCOPCO",
+      "modelo": "GA37",
+      "serie": "AC2024117553",
+      "campo_1": "37.0",
+      "campo_2": "10.0",
+      "campo_3": "94.5"
+    },
+    "texto_bruto": "### otsu psm6 (conf 85.4)\n| ATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA37\nCOD ATIVO: C-02\nPOT: 37.0 kW\n| PRESSAO MAX: 16.0 bar\n| VAZAOQ: 94.5 l/s |\nN SERIE: AC2024117553\n### otsu psm4 (conf 85.2)\n| ATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA37\nCOD ATIVO: C-62\nPOT: 37.0 kW\n| PRESSAO MAX: 16.0 bar\n| VAZAOQ: 94.5 l/s\nN SERIE: AC2024117553\n### otsu psm3 (conf 85.2)\n| ATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA37\nCOD ATIVO: C-62\nPOT: 37.0 kW\n| PRESSAO MAX: 16.0 bar\n| VAZAOQ: 94.5 l/s\nN SERIE: AC2024117553\n### adapt psm6 (conf 41.4)\n|ATLASCOPCO~ a\nCOMPRESSOR DEAR =, , ..\nMODELO: GA37- as _\n‘COD ATIVO:.C-0250 2\nPOT: B7.0KW\n| PRESSAO MAX: 10.0 bar\n| VAZAO: 94.5 U/s.- S|\nN SERIE: AC2024117553, oo,\n### adapt psm4 (conf 71.9)\n| ATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA37-\n-COD ATIVO:.C-02.—\nPOT: ‘37.0 kW\n| PRESSAO MAX: ‘10.0 bar\n| VAZAO: 94.5 U/s.-\nN SERIE: AC2024117553\"\n### adapt psm3 (conf 71.9)\n| ATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA37-\n-COD ATIVO:.C-02.—\nPOT: ‘37.0 kW\n| PRESSAO MAX: ‘10.0 bar\n| VAZAO: 94.5 U/s.-\nN SERIE: AC2024117553\"\n### cinza_norm psm6 (conf 81.3)\n| ATLASCOPCO |\nCOMPRESSOR DE AR\n| MODELO: GA37\nCOD ATIVO: C-02\n| POT: 37.0 kW :\n| PRESSAO MAX: 10.0 bar\n| VAZAO: 94.5 l/s : oe\nN SERIE: AC2024117553\n### cinza_norm psm4 (conf 89.1)\n| ATLASCOPCO\nCOMPRESSOR DE AR\n| MODELO: GA37\nCOD ATIVO: C-02\n| POT: 37.0 kW\n| PRESSAO MAX: 10.0 bar\n| VAZAO: 94.5 l/s\nN SERIE: AC2024117553\n### cinza_norm psm3 (conf 89.1)\n| ATLASCOPCO\nCOMPRESSOR DE AR\n| MODELO: GA37\nCOD ATIVO: C-02\n| POT: 37.0 kW\n| PRESSAO MAX: 10.0 bar\n| VAZAO: 94.5 l/s\nN SERIE: AC2024117553\n### blackhat psm6 (conf 16.9)\nBULA Mee CM nS PR SRE AIAN AGO ROU TLE TS Oa\na a ae ae akin aan aera BEARS SoS\nrye Ch ea 5s ieee wie Sx Beant PPR Se ears 1 SRE\nSe RB e @ we Pe eos a) ae ee se soi eset\nCs ve ae J tO 5) Bree ae Se Gt RGR ote eu ae ee\n7 GST SOP on Ber ee PS ae Wi KPT COANE LOE TE aoe\ngoat eae a Se UNS BOSE AST NEAGLE NOIR FIO TEEN IASG SOATEST ike rae\nBoa R Bae ae Lak RVD EAR ee Wag Foes Se Rene Spa nus Saks\nCOMP “DE: SR irene Pak ESCA aah: Ra daher ce necenen\npCOMPRESSE BOE ARTs ES Ree NIK oS SRP ee Oa aa\nPS eee tee POS Seve OUST MeN CU Rr EN Pops cae atin:\n/MODELO: “GA37 Rie aa ee eee Oi Ge eae\npe Gees SRNL eh REN C Cep ARS RCN GRC AS TO at\nGea RRNA Tp niag PI aA ae NON ie eg a acne Ret Hare te Pace\nPuna RN tae Sta towers Sate eul ar See\nA Cn oe ee Bc eee acinear nae keoncne sh Weregsee ih astonish sant Be Beis\nAOU ATINO: C-O8)5 es se Be ign\noe Rape ene aes Oy ae Tata hoe Aes URED RE BGC SRE Ge Nr path SoBe y ahead SHG tan eae\nies Se eA OR SER POS SSRN Ts tr\nag IT: 37 200 KW RRs cS SCA NESE els haa ena ee re\nBe ORES TCO KW os eto c! EEA PRR Aur Tt PALIN ete ee ONS ACR\nMeas Me Renee eee Beer pclae Newnes ioe ac Caeae\nLate Sig ids eee ae Te eUee: Siete BS DeRe rae eth a ge eae maaan eo\nSpBrecan MAY «Ol Poe share FR GPa re KO.\nPRI 9 A MAX? 20.8: ba neh Mahwah oman ataaiG eet RE\n| eM thie dadere’ shod vrectard nk Sik hie se Me ae eee Pop ABST Ayes b ROR\nBees ee Steet ait as FOS Rr Pa eies he aoe erate\nEMAZAO: 94.5 UPS. ree Re a ee\nDarien rbd 7h ar mts toe Jace ise Gy esto Nin PRR IS Ne SLE CERES Va gtd Rod\npana eo acbao RISE Oe Cee\nBag aah pen eal oe Cr ps on aaiag big clade ia eae OSLO | Nitra Ea Setae hance\nSaas TEs ‘AC20241) #2 53.3 eet agers ge thy\nN SERIE: AC202 411 ean te AT LS EU ne ees ier eae can\nPONE GRR ae EI eS Sreesay nee SSDS esa cree seis\nBas 22 Cobar oe Nee CR Ret ay eaten SNe Sree OS oe\n### blackhat psm4 (conf 1.0)\n",
+    "tempo_s": 3.935,
+    "suporte": {
+      "codigo": 0.739,
+      "fabricante": 0.995,
+      "modelo": 1.0,
+      "serie": 0.995,
+      "campo_1": 0.965,
+      "campo_2": 0.61,
+      "campo_3": 0.995
+    },
+    "fusao_bruta": {
+      "codigo": "C-02",
+      "fabricante": "ATLASCOPCO",
+      "modelo": "GA37",
+      "serie": "AC2024117553",
+      "campo_1": "37.0",
+      "campo_2": "10.0",
+      "campo_3": "94.5"
+    },
+    "dica_tipo": "C",
+    "diagnostico": {
+      "nitidez": 15767.7,
+      "saturacao": 0.0307,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "C-03_baixa_resolucao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "INGERSOLL",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "### otsu psm6 (conf 40.0)\nINGERSOLL\nCOS8PRE S308 De AR\nREOCLO: RSSI\nCeO AYEWO: €-03\nPOT: SS$.0 ay\nPORSSAG MAL: 7.39 bar\nVAzZAO: 362.6 Ie\n@ SERIR: TA7021B00TR4\n### otsu psm4 (conf 38.5)\nINGERSOLL\nCOS8PRE S308 De AR\nROOCLO: RSSI\nCOO ATEVO: €-03\nPOT: $3.0 aw\nPORSSAG MAL: 7.39 bar\nVAzZAO: 362.6 Ie\n@ SERIZ: MmIO2 1900706\n### otsu psm3 (conf 38.5)\nINGERSOLL\nCOS8PRE S308 De AR\nROOCLO: RSSI\nCOO ATEVO: €-03\nPOT: $3.0 aw\nPORSSAG MAL: 7.39 bar\nVAzZAO: 362.6 Ie\n@ SERIZ: MmIO2 1900706\n### adapt psm6 (conf 50.7)\nINGERSOLL\nCONPRESSOA OF AN\nPCOCLO: F.552\nCCO ATL00: €-93\nPOT: 33.0 ku\nPRPLSSAD MAK: 2.5 ter\n“GAZAD1 392.0 U6\nAR SURICs CWI021IO£I5068\n### adapt psm4 (conf 47.1)\nINGERSOLL\nCONPRESsoa ot AN\nPCOLLO: F353\nCCO ATI00: €-93\nPOT: 33.0 ku\nPRPLSSAD MAK: 2.5 ter\n“GAZAD1 392.0 U6\nAR SURICs CWI021IO£I5068\n### adapt psm3 (conf 47.1)\nINGERSOLL\nCONPRESsoa ot AN\nPCOLLO: F353\nCCO ATI00: €-93\nPOT: 33.0 ku\nPRPLSSAD MAK: 2.5 ter\n“GAZAD1 392.0 U6\nAR SURICs CWI021IO£I5068\n### cinza_norm psm6 (conf 47.3)\nINGERSOLL\nCOMPRESSO@ Dt AR\nMOOTLO: SSI\nCOO ATIWO: €-@3\nPOT: 35.0 ew\nPRPESSAO MAR: 7.5 ber\nwares; 382.0 Le\n© SURI: TA2021990704\n### cinza_norm psm4 (conf 52.6)\nINGERSOLL\nCOMPRESSO@ Dt AR\nMOOTLO: SSI\nCOO ATIWO: Ces\nPOT: 55.0 ew\nPUESSAO MAE: 7.5 ber\nWares; 182.0 Ws\n© SERIE: IAIO21S90704\n### cinza_norm psm3 (conf 52.6)\nINGERSOLL\nCOMPRESSO@ Dt AR\nMOOTLO: SSI\nCOO ATIWO: Ces\nPOT: 55.0 ew\nPUESSAO MAE: 7.5 ber\nWares; 182.0 Ws\n© SERIE: IAIO21S90704\n### wiener3.2 psm6 (conf 35.4)\nINGERSOLL\nKCONMRESOROLAN SS =a\n|MCOKLO:) |R557)\nC00) AYIWO! (0:03\nPOT= 55-0) Kil!\nPFESSAO HAK=) (7.5) San\n(MAUD) 16250 Ue\n|W SERIE =| IN2OZIOELI0¢\n### wiener3.2 psm4 (conf 33.1)\nINGERSOLL\nCONPHESSORIDE An)\n|MCOKLO® |R5ST)\nCO) AYLWO: Opt\nPOT= 55-0) Ki!\nPFESSAD | MAK=) (2.5) San\n\\MAZKD1) 162; Oe\n(WW /SESIE=|\\IR20210 22204\n### wiener2.0 psm6 (conf 34.0)\nINGERSOLL\n| DUMP MESSI Ie An\n| RDOELD: PaaS\n880 AEWA: Goa\n“POT: 58.0 ew\nreese Hae: 703 baer |\nWINE; URE. B 1h |\n\" SERTE: DAI seeTI4 |\n### wiener2.0 psm4 (conf 30.7)\nINGERSOLL\nDOP REGS IS De a\nMEDELD: Raaz\n800 ATEWO: Colt\nPOT: 33.0 we\nFRESSAG HAR: 7.5 ber\nWARS; Det. B Le\n|W SERDE: DA2K2 Ieee\n### blackhat psm6 (conf 51.6)\nINGERSOLL\nCOMPRESSOn Dt AN\nPOOCLO: RSS\nCoco ATEwo: C0}\nPoTs $5.0 &¥\nPPESSAO MAR: 7.5 ber\nWAZAL; 352.0 Use\nN SCeIEs Ia2oZIs|0204\n### blackhat psm4 (conf 53.6)\nINGERSOLL\nCOMPRESSOn Dt AN\nPOOCLO: RSSI\nCoco ATEwo: C0}\nPoTs $5.0 &¥\nPPESSAO MAR: 7.5 ber\nWAZAL; 352.0 Use\nN SCeIEs Ia2oZIs|0204",
+    "tempo_s": 3.326,
+    "suporte": {
+      "codigo": 0.101,
+      "fabricante": 1.0,
+      "modelo": 0.265,
+      "serie": 0.076,
+      "campo_1": 0.101,
+      "campo_2": 0.0,
+      "campo_3": 0.101
+    },
+    "fusao_bruta": {
+      "codigo": "C-03",
+      "fabricante": "INGERSOLL",
+      "modelo": "SSI",
+      "serie": "IR2021990704",
+      "campo_1": "3.0",
+      "campo_2": "",
+      "campo_3": "362.6"
+    },
+    "dica_tipo": "",
+    "diagnostico": {
+      "nitidez": 252.5,
+      "saturacao": 0.0,
+      "sem_nitidez": true,
+      "reflexo": false
+    },
+    "rejeitados": [
+      "codigo='C-03': suporte 0.10 < 0.4",
+      "modelo='SSI': suporte 0.27 < 0.4",
+      "serie='IR2021990704': suporte 0.08 < 0.4",
+      "campo_1='3.0': suporte 0.10 < 0.4",
+      "campo_3='362.6': suporte 0.10 < 0.4"
+    ]
+  },
+  "C-04_baixo_contraste.png": {
+    "campos": {
+      "codigo": "C-04",
+      "fabricante": "KAESER",
+      "modelo": "BSD75",
+      "serie": "KA2023309476",
+      "campo_1": "75.0",
+      "campo_2": "13.0",
+      "campo_3": "128.5"
+    },
+    "texto_bruto": "### otsu psm6 (conf 91.0)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 l/s\nN SERIE: KA2023309476\n### otsu psm4 (conf 92.5)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 1/s\nN SERIE: KA2023309476\n### otsu psm3 (conf 92.5)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 1/s\nN SERIE: KA2023309476\n### adapt psm6 (conf 82.6)\n=)\n|KAESER\n|| COMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 l/s\nN SERIE: KA2023309476\n| .\n### adapt psm4 (conf 90.5)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 l/s\nN SERIE: KA2023309476\n### adapt psm3 (conf 90.5)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 l/s\nN SERIE: KA2023309476\n### cinza_norm psm6 (conf 89.8)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 l/s\nN SERIE: KA2023309476\n### cinza_norm psm4 (conf 91.8)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 l/s\nN SERIE: KA2023309476\n### cinza_norm psm3 (conf 91.8)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 l/s\nN SERIE: KA2023309476\n### blackhat psm6 (conf 92.0)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 1/s\nN SERIE: KA2023309476\n### blackhat psm4 (conf 92.3)\nKAESER\nCOMPRESSOR DE AR\nMODELO: BSD75\nCOD ATIVO: C-04\nPOT: 75.0 kW\nPRESSAO MAX: 13.0 bar\nVAZAO: 128.5 1/s\nN SERIE: KA2023309476",
+    "tempo_s": 2.121,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 1.0,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "C-04",
+      "fabricante": "KAESER",
+      "modelo": "BSD75",
+      "serie": "KA2023309476",
+      "campo_1": "75.0",
+      "campo_2": "13.0",
+      "campo_3": "128.5"
+    },
+    "dica_tipo": "C",
+    "diagnostico": {
+      "nitidez": 4186.4,
+      "saturacao": 0.0,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "C-05_reflexo_especular.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "ATLASCOPCO",
+      "modelo": "GA15",
+      "serie": "AC2019452731",
+      "campo_1": "15.0",
+      "campo_2": "",
+      "campo_3": "40.2"
+    },
+    "texto_bruto": "### otsu psm6 (conf 83.1)\nATLASCOPCO\nCOMPRESSOR °F\nMODELO: GA1\nCOD ATIVO:\nPOT: 15.0\nPRESSAO MAX:\nVAZAO: 40.2 1/s\nN SERIE: AC2019452731\n### otsu psm4 (conf 86.8)\nATLASCOPCO\nCOMPRESSOR °F\nMODELO: GA1\nCOD ATIVO:\nPOT: 15.0 |\nPRESSAO MAX:\nVAZAO: 40.2 l/s\nN SERIE: AC2019452731\n### otsu psm3 (conf 86.8)\nATLASCOPCO\nCOMPRESSOR °F\nMODELO: GA1\nCOD ATIVO:\nPOT: 15.0 |\nPRESSAO MAX:\nVAZAO: 40.2 l/s\nN SERIE: AC2019452731\n### adapt psm6 (conf 83.2)\nATLASCOPCO\nCOMPRESSOR DE /°\nMODELO: GALS\nCOD ATIVO: ¢\nPOT: 15.0 Kl.\nPRESSAO MAX: ©\nVAZAO: 40.2 l/s\nN SERIE: AC2019452731\n### adapt psm4 (conf 82.8)\nATLASCOPCO\nCOMPRESSOR DE /°\nMODELO: GA15\nCOD ATIVO: ¢\nPOT: 15.0 Ki.\nPRESSAO MAX: ©\nVAZAO: 40.2 l/s\nN SERIE: AC2019452731\n### adapt psm3 (conf 82.8)\nATLASCOPCO\nCOMPRESSOR DE /°\nMODELO: GA15\nCOD ATIVO: ¢\nPOT: 15.0 Ki.\nPRESSAO MAX: ©\nVAZAO: 40.2 l/s\nN SERIE: AC2019452731\n### cinza_norm psm6 (conf 90.5)\nATLASCOPCO\nCOMPRESSOR D\nMODELO: GA15\nCOD ATIVO:\nPOT: 15.0\nPRESSAO MAX:\nVAZAO: 40.2 1/s\nN SERIE: AC2019452731\n### cinza_norm psm4 (conf 90.7)\nATLASCOPCO\nCOMPRESSOR D\nMODELO: GA15\nCOD ATIVO:\nPOT: 15.0 |\nPRESSAO MAX:\nVAZAO: 40.2 l/s\nN SERIE: AC2019452731\n### cinza_norm psm3 (conf 90.7)\nATLASCOPCO\nCOMPRESSOR D\nMODELO: GA15\nCOD ATIVO:\nPOT: 15.0 |\nPRESSAO MAX:\nVAZAO: 40.2 l/s\nN SERIE: AC2019452731\n### blackhat psm6 (conf 82.3)\nATLASCOPCO\nCOMPRESSOR DE APF :\nMODELO: GA15\nCOD ATIVO: <\nPOT: 15.0 ki\nPRESSAO MAX: 9\nVAZAO: 40.2 1/s\nN SERIE: AC2019452731\n### blackhat psm4 (conf 84.6)\nATLASCOPCO\nCOMPRESSOR DE AP\nMODELO: GA15\nCOD ATIVO: ¢\nPOT: 15.0 k\\\nPRESSAO MAX: 9\nVAZAO: 40.2 l/s\nN SERIE: AC2019452731",
+    "tempo_s": 2.024,
+    "suporte": {
+      "codigo": 0.0,
+      "fabricante": 1.0,
+      "modelo": 0.644,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 0.172,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "",
+      "fabricante": "ATLASCOPCO",
+      "modelo": "GA15",
+      "serie": "AC2019452731",
+      "campo_1": "15.0",
+      "campo_2": "9",
+      "campo_3": "40.2"
+    },
+    "dica_tipo": "C",
+    "diagnostico": {
+      "nitidez": 2196.2,
+      "saturacao": 0.407,
+      "sem_nitidez": false,
+      "reflexo": true
+    },
+    "rejeitados": [
+      "campo_2='9': suporte 0.17 < 0.4"
+    ]
+  },
+  "C-06_perspectiva.png": {
+    "campos": {
+      "codigo": "C-06",
+      "fabricante": "KAESER",
+      "modelo": "ASD40",
+      "serie": "KA2025718063",
+      "campo_1": "40.0",
+      "campo_2": "8.0",
+      "campo_3": "101.7"
+    },
+    "texto_bruto": "### otsu psm6 (conf 79.6)\nKAESER\nCOMPRESSOR DE AR\nMODELO: ASD46\nCOD ATIVO: C-06\nPOT: 40.0 kW\nPRESSAO MAX: 8.0 bar\nVAZAO: 101.7 V/s\nN SERIE: KA2@25718063\n### otsu psm4 (conf 79.2)\nKAESER\nCOMPRESSOR DE AR\nMODELO: ASD4@\nCOD ATIVO: C-06\nPOT: 40.0 kW\nPRESSAO MAX: 8.8 bar\nVAZAO: 101.7 V/s\nN SERIE: KA2@25718063\n### otsu psm3 (conf 79.2)\nKAESER\nCOMPRESSOR DE AR\nMODELO: ASD4@\nCOD ATIVO: C-06\nPOT: 40.0 kW\nPRESSAO MAX: 8.8 bar\nVAZAO: 101.7 V/s\nN SERIE: KA2@25718063\n### adapt psm6 (conf 83.4)\nKAESER\nCOMPRESSOR DE AR\nHODELO: ASD40\nCOD ATIVO: C-06\nPOT: 40.0 ki\nPRESSAO MAX: 8.0 bar\nVAZAO: 101.7 U/s\nN SERIE: KA2025718063\n### adapt psm4 (conf 86.5)\nKAESER\nCOMPRESSOR DE AR\nHODELO: ASD40\nCOD ATIVO: C-06\nPOT: 40.0 ki\nPRESSAO MAX: 8.0 bar\nVAZA0: 101.7 U/s\nN SERIE: KA2025718063\n### adapt psm3 (conf 86.5)\nKAESER\nCOMPRESSOR DE AR\nHODELO: ASD40\nCOD ATIVO: C-06\nPOT: 40.0 ki\nPRESSAO MAX: 8.0 bar\nVAZA0: 101.7 U/s\nN SERIE: KA2025718063\n### cinza_norm psm6 (conf 84.7)\nKAESER\nCOMPRESSOR DE AR\nMODELO: ASD40\nCOD ATIVO: C-06\nPOT: 40.0 kW\nPRESSAO MAX: 8.0 bar\nVAZAO: 101.7 1/s\nN SERTE: KA2025718063\n### cinza_norm psm4 (conf 85.3)\nKAESER\nCOMPRESSOR DE AR\nMODELO: ASD40\nCOD ATIVO: C-06\nPOT: 40.0 kW\nPRESSAO MAX: 8.0 bar\nVAZAO: 101.7 1/s\nN SERTE: KA2025718063\n### cinza_norm psm3 (conf 85.3)\nKAESER\nCOMPRESSOR DE AR\nMODELO: ASD40\nCOD ATIVO: C-06\nPOT: 40.0 kW\nPRESSAO MAX: 8.0 bar\nVAZAO: 101.7 1/s\nN SERTE: KA2025718063\n### blackhat psm6 (conf 82.3)\nKAESER\nCOMPRESSOR DE AR\nMODELO: ASD40\nCOD ATIVO: C-06\nPOT: 40.0 kil\nPRESSAO MAX: 8.0 bar\nVAZAO: 101.7 U/s\nN SERIE: KA2025718063\n### blackhat psm4 (conf 83.6)\nKAESER\nCOMPRESSOR DE AR\nMODELO: ASD40\nCOD ATIVO: C-06\nPOT: 40.6 kW\nPRESSAO MAX: 8.0 bar\nVAZAO; 101.7 U/s\nN SERIE: KA2025718063",
+    "tempo_s": 2.233,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 0.753,
+      "serie": 0.753,
+      "campo_1": 0.908,
+      "campo_2": 0.836,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "C-06",
+      "fabricante": "KAESER",
+      "modelo": "ASD40",
+      "serie": "KA2025718063",
+      "campo_1": "40.0",
+      "campo_2": "8.0",
+      "campo_3": "101.7"
+    },
+    "dica_tipo": "C",
+    "diagnostico": {
+      "nitidez": 3154.8,
+      "saturacao": 0.0184,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "M-01_baixo_contraste.png": {
+    "campos": {
+      "codigo": "M-01",
+      "fabricante": "WEG",
+      "modelo": "W22",
+      "serie": "WG2024118872",
+      "campo_1": "22.0",
+      "campo_2": "380",
+      "campo_3": "42.5"
+    },
+    "texto_bruto": "### otsu psm6 (conf 92.7)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872\n### otsu psm4 (conf 91.9)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872\n### otsu psm3 (conf 91.9)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872\n### adapt psm6 (conf 72.7)\n1 —eey |\n| weG\n: MOTOR ELETRICO\ni} MODELO: W22\nCOD ATIVO: M-01 |\nPOT: 22.0 kW |\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872 :\nLe |\n### adapt psm4 (conf 92.0)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872\n### adapt psm3 (conf 92.0)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872\n### cinza_norm psm6 (conf 92.3)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872\n### cinza_norm psm4 (conf 92.2)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872\n### cinza_norm psm3 (conf 92.2)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872\n### blackhat psm6 (conf 90.5)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872\n### blackhat psm4 (conf 92.4)\nWEG\nMOTOR ELETRICO\nMODELO: W22\nCOD ATIVO: M-01\nPOT: 22.0 kW\nTENSAO: 380 V\nCORRENTE: 42.5 A\nN SERIE: WG2024118872",
+    "tempo_s": 1.926,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 1.0,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "M-01",
+      "fabricante": "WEG",
+      "modelo": "W22",
+      "serie": "WG2024118872",
+      "campo_1": "22.0",
+      "campo_2": "380",
+      "campo_3": "42.5"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 4235.8,
+      "saturacao": 0.0,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "M-02_ruido_alto.png": {
+    "campos": {
+      "codigo": "M-02",
+      "fabricante": "SIEMENS",
+      "modelo": "1LE0",
+      "serie": "SI2022004471",
+      "campo_1": "18.5",
+      "campo_2": "380",
+      "campo_3": "36.1"
+    },
+    "texto_bruto": "### otsu psm6 (conf 85.0)\nSIEMENS\nMOTOR ELETRICO\nMODELO: 1LE0\nCOD ATIVO: M-02\nPOT: 18.5 kW |\nTENSAO: 380 V\n| CORRENTE: 36.1 A\nN SERIE: $12022004471 |\n### otsu psm4 (conf 79.5)\nSIEMENS\nMOTOR ELETRICO\nMODELO: 1LE0\nCOD ATIVO: M-02\nPOT: 18.5 kW\nTENSAO: 380 V\n; CORRENTE: 36.1 A\nN SERIE: $I20226004471\n### otsu psm3 (conf 79.5)\nSIEMENS\nMOTOR ELETRICO\nMODELO: 1LE0\nCOD ATIVO: M-02\nPOT: 18.5 kW\nTENSAO: 380 V\n; CORRENTE: 36.1 A\nN SERIE: $I20226004471\n### adapt psm6 (conf 33.1)\nSIEMENS’ 0° Ow wee\nMODELO: 1LEO ee\nCOD ATIVO: M-02. oO co,\nPoT: 18.5 kW oe |\nTENSAO: 380V00 SS,\n}CORRENTE: 36-2A . °°, -\nN°SERIE: $12022004471 | |\n### adapt psm4 (conf 55.3)\n| SIEMENS\nMOTOR ELETRICO ’\nMODELO: 1LEO\n| coD ATIVO: M-02.\nPOT: 18.5 kW\nTENSAO: 380 V |\n| CORRENTE: 36-1 A .\nW'SERIE: $12022004471. |\n### adapt psm3 (conf 62.7)\n| SIEMENS\nMOTOR ELETRICO ’\nMODELO: 1LEO\n| coD ATIVO: M-02.\nPOT: 18.5 kil\nTENSAO: 380 V |\n| CORRENTE: 36.1 A ,\nN SERIE: $12022004471 .\n### cinza_norm psm6 (conf 74.4)\n| SIEMENS\n‘MOTOR ELETRICO | |\n| MODELO: 1LE0\n| COD ATIVO: M-02 3\n| PoT: 18.5 kW | ?\n| TENSAO: 380 V :\n| CORRENTE: 36.1 A | : ;\n| N SERIE: $12022004471\n### cinza_norm psm4 (conf 83.5)\n| SIEMENS\nMOTOR ELETRICO\n| MODELO: 1LE0\n| COD ATIVO: M-02\n| POT: 18.5 kW\n| TENSAO: 380 V\n| CORRENTE: 36.1 A |\n| N SERIE: $12022004471\n### cinza_norm psm3 (conf 83.5)\n| SIEMENS\nMOTOR ELETRICO\n| MODELO: 1LE0\n| COD ATIVO: M-02\n| POT: 18.5 kW\n| TENSAO: 380 V\n| CORRENTE: 36.1 A |\n| N SERIE: $12022004471\n### blackhat psm6 (conf 16.5)\nPaw Rte tc iat tee a oN haan C8\nBaa ece a Noe Sh CB Raters ac ey SPT e hag an as Ri Ae IN 2\ni St = eee Rie Sh SUNN Ome RE Sie Mate URSe See\nwe th WM Soca AS iN UR Sonat Ne CURES a semoned\nsty at ee Se eS sieeted Re thar aaa Fe Rant tna 18 TENS TOURS te ee ea a\nweet spans hoes toe PEGS oR I Re Wa oD S joey decir ay ASE shan ok\ncae nnee NOPD OS Agee i eh Sas Poets nr AR teen ISI ste Oh\n. Roe Ch eos et, Per MBS Ne Fee Dacrapaig ns ee Kathe hee ate Be CBT pevutgts, LA Keren:\n“MOT: OR: SNORE TEN ALN greg EEN ae NN\npe vere ELETRICO?) > Sees aa Nikaedy han yon een oen ist\nStik to SES OES. PM See AN eR ee ae Renate SR fi\nRe) yop ee SNC tS ta Dre AC EIS ERs eR Nahe aR ta a Pry\nM OD: SRAELRO. eet ees Raine treed aes NRE\nBY ete LO: RS hh Aries Peta cee ORME Bae: av yin titi Deane AACN E\nRST sa Pens a erareeante Fhe ie San bees ths Seca oie a\nBoM! tt Me. RD py ep eects eonainoaeN a eros ER BI PPS Reet eS\nForet ri\\ Oe M= 82: dS pasha Re en Rena Seah aoa ates Pes KP\nHee: EST ei a a\na io ag ea ett a nS Waris Mrehy SARE Sane ue Deeb eae TANS ae bP croceaieied\nPOTS 1805 “RW sca se Pe Sa oe\nVi ereLey eR eye Nerf ee RMR Te ne Mean Nao Re MAGS EN RSI: Fa\nPS ARRAY daar AEN cas Or eeNRRY Sat ag Bees a ge ee\nTete cen EN ee PaGt ie a a By, Pere Peet:\nOy ROS; U1 East he ee en or Soe te GS Mi eee Coat! ats\nae WH 6 V5 eons eet A eS S a re a te ae ARNT Cae eee\nnok Ra AV a. 3 BUS eos ea eae Pea hae eta IER Ra aie\ncoe eae Ceo Be ae ae\nDeen SSR AD aay Gea at iin bash ex CoN NORE saa taiSeomysterr ate Fon ae\ns RR EN spe oes Re PRE Ee Gare Oe rata Sey Nac ele\nCOR - TE. Y 36.1 A: Rates coe See OR Sati) 1a Mee Neral\neR eRe ES oi BO reir ER st Ay CES Ee OS eae se Bae ean taeae S\n.: res Rept ee sacar ee Waseetetaee hs DN Chiesa GSES 2 Ras ane: eae\nNe SER: BRE Ps Sv Shee ate Darra dee Oe rd eee ean ERs\noe Th «ss ; ERIE OE SS tre teat ok ried secreted reise) Sasi\neae tr ee $1202 : St AINE ED hm lta! Bile Bs Singh Pees CEO\naR rane ces cipclereoshen nth til bs nee RAR eats CONS. AG a SO et\npues Seg Ban Sees SEGA ADEE SS a ee ey sos See oe 2 Poe\nSate cas are tan NLT Hea ate Pete Cacti AiR Iecighs A,\nwba a: a fe Sirah eae t rt me Ceo ah de acs a\n### blackhat psm4 (conf 1.0)\n",
+    "tempo_s": 3.962,
+    "suporte": {
+      "codigo": 0.994,
+      "fabricante": 0.971,
+      "modelo": 0.825,
+      "serie": 0.706,
+      "campo_1": 0.994,
+      "campo_2": 0.971,
+      "campo_3": 0.907
+    },
+    "fusao_bruta": {
+      "codigo": "M-02",
+      "fabricante": "SIEMENS",
+      "modelo": "1LE0",
+      "serie": "SI2022004471",
+      "campo_1": "18.5",
+      "campo_2": "380",
+      "campo_3": "36.1"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 17174.3,
+      "saturacao": 0.038,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "M-03_ruido_alto.png": {
+    "campos": {
+      "codigo": "M-03",
+      "fabricante": "ABB",
+      "modelo": "M3BP",
+      "serie": "AB2025771203",
+      "campo_1": "11.0",
+      "campo_2": "220",
+      "campo_3": "33.8"
+    },
+    "texto_bruto": "### otsu psm6 (conf 80.8)\n| ABB\nMOTOR ELETRICO\nMODELO: M3BP\n| COD ATIVO: M-03\n| POT: 11.0 kW\nTENSAO: 226 V\n| CORRENTE: 33.8 A |\nN SERIE: AB2025771203 |\n### otsu psm4 (conf 89.4)\n| ABB\nMOTOR ELETRICO\nMODELO: M3BP\n| COD ATIVO: M-03\n| POT: 11.0 kW\nTENSAO: 226 V\n| CORRENTE: 33.8 A\nN SERIE: AB2025771203\n### otsu psm3 (conf 89.4)\n| ABB\nMOTOR ELETRICO\nMODELO: M3BP\n| COD ATIVO: M-03\n| POT: 11.0 kW\nTENSAO: 226 V\n| CORRENTE: 33.8 A\nN SERIE: AB2025771203\n### adapt psm6 (conf 36.8)\n[ABB\nMOTORELETRICO) SC Of\nMODELO: M3BP Se\nCoD ATIVO:\"M-03) 5\n[poT: 11.0 kW. . en\nTENSAO: 220°V ©\nCORRENTE: 33.8 A. | - |\nN SERIE: AB2025771203 .. © ~* |\n### adapt psm4 (conf 62.2)\ni|ABB\nMOTOR ELETRICO |\nMODELO: M3BP\n| COD ATIVO:°M-03\n| Pot: 11.0 kW\nTENSAO: 220°V\nCORRENTE: 33.8 A ;\nN SERIE: AB2025771203 . .\n### adapt psm3 (conf 62.2)\ni|ABB\nMOTOR ELETRICO |\nMODELO: M3BP\n| COD ATIVO:°M-03\n| Pot: 11.0 kW\nTENSAO: 220°V\nCORRENTE: 33.8 A ;\nN SERIE: AB2025771203 . .\n### cinza_norm psm6 (conf 82.3)\n| ABB :\nMOTOR ELEFRICO\nMODELO: M3BP\n| COD ATIVO: M-03 i :\n| pot: 11.0 kW\n| TENSAO: 220 V\n| CORRENTE: 33.8 A\nN SERIE: AB2025771203\n### cinza_norm psm4 (conf 90.7)\n| ABB\nMOTOR ELETRICO\nMODELO: M3BP\n| COD ATIVO: M-03\n| poT: 11.0 kW\n| TENSAO: 220 V\n| CORRENTE: 33.8 A\nN SERIE: AB2025771203\n### cinza_norm psm3 (conf 90.7)\n| ABB\nMOTOR ELETRICO\nMODELO: M3BP\n| COD ATIVO: M-03\n| poT: 11.0 kW\n| TENSAO: 220 V\n| CORRENTE: 33.8 A\nN SERIE: AB2025771203\n### blackhat psm6 (conf 17.7)\nA ee SE ehe ue eT\nSSA sea car Minty Sepa Ns RINE TN RSet eerrecen Ee RSE IASG\nTeale sans Sse See pee, oe sey Se Ae\nD BB. oe SABER a ae et SP 2 nao MG PN SLE oe\n. . EO Ng A et Mg ae Penk revi iy BYNES OAS Rt ee imps\n: se we Se ee ;\nPE HOSS er, AR ODT Wade eed Bea a - Reena Sete ho Pa vase Sheer ee\nhiss BPR ape Hs CARO AE SO Fees ils a a es\nBe ee LETR RIC: Ne Sy SRA Nari BT thee ths Bien a. ta\ni AG} ‘OR E sate ntl RICO. male atspee ral Nad aang? Rae D Se ees Sees sioner\nae ete ae oe oe tala. cde ae nesta ee\nEN Wate Bente a sR knhee tas aco ay iv ithan baktoaes ok Baeey fe Len SBR\n‘HODELO; er\nEP et anne amen eae RX ANON ee fay ae Rae SO aaa AAC\nhes PAT a ar Ras oS Ay. pyre BAST ES eR HTX aevor the aa itn ON ee a Bee Ste\nSSeS epee. coos ORE HT tues ts ere tae Minn AMES aan. GOP INR tea neck Eee\nCOD: wo MS aa ee Pipstain ey Co or reece ean ie fy\n2k CAR Pe ee OR MOS re Tae ER et era ect pistes oe tage Oe\nPees VT Oa RR a\nPpato 44a) chk BIS c eS gs Se Peet a Nar RSIS Ro rate Rae aay\nP/O RT. aos 26. Pare ee seh dare St Re See Rea tam Re RAR\nPOT odd aS PETA TSO Re EE a arene\n, Bebe ose tg ES ES ieee, Se rRgR crs aenean eS 7\nPo gees ween Se GES ete PWR Se ae Pe ae Sar Ste YAS te PRS Sy Bae asa et\nLTENSAO: 226°V SOP a\noa Dadi Sete PMN IG Nie SS PRC Wag apse ro ae\nse pa PAIRS SES PEST PEs GaN SRE! & SON iis Care\nepg hig ORS RSA ORE Ark ee Sosy ees ee rates oye ; Go eee\nBee eee: SUNN GENS PRT hee ROP OR inet ae Mtoe TE Se CGN Ba\nee er eaten RO re RGR RN PS Rene Noi nc aN ae NR Ee A\n: “CORRENTE: ASSO Ae. Ae ir MHS) heh BS CRD NaS BN A nes\nse Tee: SOREN SR ee iig Cee hin eR ER GSE LORD cra RE\ni te EG Ase Sa SSN aed OE EKG RIES VE ERE Wee Paneer tats\nRee ae OF eae Reto IN SON ER LSA aN ee Pe eh eee: SSE Seog\ny. as ae oa goa 3 , a : ia ae PRN aR Pay iat) aed t\nON SERTEs: AB2025771203 es eee\nPR SER as Pee tae og ee eo Bag te SNR RY Mate CRS Ree.\nRite ck Sahat: FRCS Re Be Re ORR UME NE Basha eerpk ye iia aan\n2 =a ae Reigns Be OAS i ari a ty topes RYE RARS Cee na\n### blackhat psm4 (conf 1.0)\n",
+    "tempo_s": 3.799,
+    "suporte": {
+      "codigo": 0.994,
+      "fabricante": 0.994,
+      "modelo": 0.994,
+      "serie": 1.0,
+      "campo_1": 0.994,
+      "campo_2": 0.586,
+      "campo_3": 0.994
+    },
+    "fusao_bruta": {
+      "codigo": "M-03",
+      "fabricante": "ABB",
+      "modelo": "M3BP",
+      "serie": "AB2025771203",
+      "campo_1": "11.0",
+      "campo_2": "220",
+      "campo_3": "33.8"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 15076.8,
+      "saturacao": 0.0315,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "M-04_desgaste_oclusao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "TOSHIBA",
+      "modelo": "EOPGLOBAL",
+      "serie": "",
+      "campo_1": "7.5",
+      "campo_2": "220",
+      "campo_3": ""
+    },
+    "texto_bruto": "### otsu psm6 (conf 50.2)\nTQSHIBA\nMOTOR ELETRICO ae ——\nMoDELO: EUrCLUBAL =\nCOD AT:. <=\nPOT: 7.5} =\nTENSAO: 220 V\nCORRENTE: Dow °\nN SERI@r¥O0Oi6 222-5 ——s\n### otsu psm4 (conf 66.1)\nTQSHIBA\nMOTOR ELETRICO\nMODELG: EOPCLOBAL\nCOD AT:.\nPOT: 7.5}\nTENSAO: 220 V\nCORRENTE: BO +\nWN SERIGr-FO0Oi6....5\n### otsu psm3 (conf 65.0)\nTQSHIBA\nMOTOR ELETRICO\nMODELO: EOPCLOBAL\nCOD AT:.\nPOT: 7.5}\nTENSAO: 220 V\nCORRENTE: BO +\nWN SERIGr-FO0Oi6....5\n### adapt psm6 (conf 63.0)\nTOSHIBA\nMOTOR ELETRICO ee ——.\nMODELO: EOPGLOBAL\nCOD ATI.9 . om\nPOT: 7.5 1. a.\nTENSAO: 220 V\nCORRENTE: 2470 3\nN SERIEG=1520202502¢3 ———\n### adapt psm4 (conf 66.2)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: EOPGLOBAL\nCOD ATI.9 .\nPOT: 7.5 }-\nTENSAO: 220 V\nCORRENTE: 24.0 «\nNo SERTEs=1S20. 22257525\n### adapt psm3 (conf 66.2)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: EOPGLOBAL\nCOD ATI.9 .\nPOT: 7.5 }-\nTENSAO: 220 V\nCORRENTE: 24.0 «\nNo SERTEs=1S20. 22257525\n### cinza_norm psm6 (conf 56.0)\nTOSHIBA\nMOTOR ELETRICO Loaillcaeai intinditdadl\nMODELO: EOPCLOBAL SS\nCoD ATI\" : ——\nPOT: 7.5} a\nTENSAO: 220 V\nCORRENTE: 2@00\nN SERIGr=¥62010259905 ———\n### cinza_norm psm4 (conf 73.6)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: EOPGLOBAL\nCOD AT.”\nPOT: 7.5 }\nTENSAO: 220 V\nCORRENTE: 2400 *\nN SERI@r¥62020 225505\n### cinza_norm psm3 (conf 71.0)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: EOPGLOBAL\ncop AT?\"\nPOT: 7.5 }\nTENSAO: 220 V\nCORRENTE: 2400 *\nN SERI@r¥62020 225505\n### blackhat psm6 (conf 43.4)\nFB eee ay\nMOTOR ELETRICO ——e\nMODELO: EOPGCLOBAL\ncop ATIVO\" + —_—_\nPOT: 7.5 hy liggdebantes\nTENSAO: 220 V\nCORRENTE: 24¥e\"A\nN SERIEr=¥52016339905 —_—_—_\n### blackhat psm4 (conf 63.8)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: EOPGLOBAL\ncop ATIVO\" +\nPOT: 7.5 hy\nTENSAO: 220 V\nCORRENTE: 2490\" A\nN SERIEr=F52016339905",
+    "tempo_s": 2.243,
+    "suporte": {
+      "codigo": 0.0,
+      "fabricante": 0.957,
+      "modelo": 0.628,
+      "serie": 0.094,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 0.241
+    },
+    "fusao_bruta": {
+      "codigo": "",
+      "fabricante": "TOSHIBA",
+      "modelo": "EOPGLOBAL",
+      "serie": "TS2016339905",
+      "campo_1": "7.5",
+      "campo_2": "220",
+      "campo_3": "2400"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 408.1,
+      "saturacao": 0.0,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": [
+      "serie='TS2016339905': suporte 0.09 < 0.4",
+      "campo_3='2400': suporte 0.24 < 0.4"
+    ]
+  },
+  "M-05_perspectiva.png": {
+    "campos": {
+      "codigo": "M-05",
+      "fabricante": "WEG",
+      "modelo": "W21",
+      "serie": "WG2021450018",
+      "campo_1": "37.0",
+      "campo_2": "440",
+      "campo_3": "58.7"
+    },
+    "texto_bruto": "### otsu psm6 (conf 82.9)\nWEG\nMOTOR ELETRICO\nMODELO: W21\nCOD ATIVO: M-05\nPOT: 37.6 kW\nTENSAO: 448 V\nCORRENTE: 58.7 A\nN SERIE: WG2021456018\n### otsu psm4 (conf 82.9)\nWEG\nMOTOR ELETRICO\nMODELO: W21\nCOD ATIVO: M-05\nPOT: 37.6 kW\nTENSAO: 448 V\nCORRENTE: 58.7 A\nN SERIE: WG2021456018\n### otsu psm3 (conf 82.9)\nWEG\nMOTOR ELETRICO\nMODELO: W21\nCOD ATIVO: M-05\nPOT: 37.6 kW\nTENSAO: 448 V\nCORRENTE: 58.7 A\nN SERIE: WG2021456018\n### adapt psm6 (conf 86.5)\nWEG\nMOTOR ELETRICO\nMODELO: W21\nCOD ATIVO: H-05\nPOT: 37.0 kW\nTENSAO: 440 V\nCORRENTE: 58.7 A\nN SERTE: G2021450018\n### adapt psm4 (conf 89.2)\nWEG\nMOTOR ELETRICO\nMODELO: W21\nCOD ATIVO: H-05\nPOT: 37.0 kW\nTENSAO: 440 V\nCORRENTE: 58.7 A\nN SERIE: WG2021450018\n### adapt psm3 (conf 89.2)\nWEG\nMOTOR ELETRICO\nMODELO: W21\nCOD ATIVO: H-05\nPOT: 37.0 kW\nTENSAO: 440 V\nCORRENTE: 58.7 A\nN SERIE: WG2021450018\n### cinza_norm psm6 (conf 83.7)\nWEG\nMOTOR ELETRICO\nMODELO: W212\nCOD ATIVO: M-05\nPOT: 37.0 kW\nTENSAO: 440 V\nCORRENTE: 58.7 A\nN SERIE: WG2021450018\n### cinza_norm psm4 (conf 83.7)\nWEG\nMOTOR ELETRICO\nMODELO: W212\nCOD ATIVO: M-05\nPOT: 37.0 kW\nTENSAO: 440 V\nCORRENTE: 58.7 A\nN SERIE: WG2021450018\n### cinza_norm psm3 (conf 83.7)\nWEG\nMOTOR ELETRICO\nMODELO: W212\nCOD ATIVO: M-05\nPOT: 37.0 kW\nTENSAO: 440 V\nCORRENTE: 58.7 A\nN SERIE: WG2021450018\n### blackhat psm6 (conf 88.0)\nWEG\nMOTOR ELETRICO\nMODELO: W21\nCOD ATIVO: M-05\nPOT: 37.0 kW\nTENSAO: 440 V\nCORRENTE: 58.7 A\nN SERIE: WG2021450018\n### blackhat psm4 (conf 84.0)\nWEG\nMOTOR ELETRICO\nMODELO: W21\nCOD ATIVO: H-05\nPOT: 37.6 kW\nTENSAO: 440 V\nCORRENTE: 58.7 A\nN SERTE: WG2621450018",
+    "tempo_s": 2.165,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 0.737,
+      "serie": 0.653,
+      "campo_1": 0.653,
+      "campo_2": 0.742,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "M-05",
+      "fabricante": "WEG",
+      "modelo": "W21",
+      "serie": "WG2021450018",
+      "campo_1": "37.0",
+      "campo_2": "440",
+      "campo_3": "58.7"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 3117.5,
+      "saturacao": 0.019,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "M-06_baixa_resolucao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SIEMENS",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "### otsu psm6 (conf 43.3)\nSIEMENS\nOOTOR CLATARKO\nREOCLO: LAT\nCOO ATIVO: &.06\nooT: &.S may\ntemsao: 300 V\nCORRENTE: 33.4 4\n@ SERIZ: $£27019057300\n### otsu psm4 (conf 44.5)\nSIEMENS\nOOTOR CLATARKO\nREOCLO: LAT\nCOO AYEVO: 8-06\nooT: &.S may\ntemsao: 300 V\nCORRENTE: 33.4 4\n@ SERIZ: $£27019057300\n### otsu psm3 (conf 44.5)\nSIEMENS\nOOTOR CLATARKO\nREOCLO: LAT\nCOO AYEVO: 8-06\nooT: &.S may\ntemsao: 300 V\nCORRENTE: 33.4 4\n@ SERIZ: $£27019057300\n### adapt psm6 (conf 40.2)\nSIEMENS\nNoron tlermmicga\nPCOLLO: 1LAZ\nCCO AYL00: M96\nPOT: 3.3 Xe\nvensso: 359 V\nCCRUENTE ILS A\nKA SUG: SLI028 357748\n### adapt psm4 (conf 41.4)\nSIEMENS\nNOTON tleFnICO\nPCOCLO: ILAZ\nCCO ATLNO: M96\nPOT: 3.3 Xe\nvensso: 359 V\nCCRUENTE ILS A\nKA SUG: SLI028 357748\n### adapt psm3 (conf 41.4)\nSIEMENS\nNOTON tleFnICO\nPCOCLO: ILAZ\nCCO ATLNO: M96\nPOT: 3.3 Xe\nvensso: 359 V\nCCRUENTE ILS A\nKA SUG: SLI028 357748\n### cinza_norm psm6 (conf 44.4)\nSIEMENS\nMOTOR tLetTRICe\nMOOTLO: LA?\nCOO ATIWO: #06\npot: 5.5 a\nTENsao: See Vv\nCORRENTE: LL.4 4\n® SUSIE: SI2019087340\n### cinza_norm psm4 (conf 43.4)\nSIEMENS\nMOTOR tLetTRICe\nMOOTLO: LA?\nCOO ATIWO: #06\npot: 5.5 a\nTENsao: See Vv\nCORRENTE: LL.4 4\n® SUSIE: SI2019087340\n### cinza_norm psm3 (conf 43.4)\nSIEMENS\nMOTOR tLetTRICe\nMOOTLO: LA?\nCOO ATIWO: #06\npot: 5.5 a\nTENsao: See Vv\nCORRENTE: LL.4 4\n® SUSIE: SI2019087340\n### wiener3.2 psm6 (conf 21.8)\nSIEMENS.\nNar OMELERNICO) aE\nIMCOKLO:) LRA7)\n00) AYO!) Min6\nP0T= 5.5 Ke\nFENSZ0:) 522)\nCORRENITEs | 8204/4)\n|W SESIL= SLIOLSSA 4\n### wiener3.2 psm4 (conf 26.5)\nSIEMENS.\nNATO ELEEHICD\n|MCOKLO:) 1R47)\n€60) AYIXO! Mi06\nPOT= 5.5 KM\n‘FENSA0:) S23 \\Y)\nCORRENTES 20 A)\n|W'SESIL= SL2OLsSs7T-4b\n### wiener2.0 psm6 (conf 43.8)\n‘SIEMENS\nPPE Een ne |\ncnn DLaT |\nthe ATiwh: AoGé |\n(ROT: 5.5 a |\nTEMaan: bea ¥ |\nCORRENTE; Bi. A |\nW SERDE: SEIS De |\n### wiener2.0 psm4 (conf 28.4)\nSIEMENS\nPPO EER ie\nREDELO: ULaT\n(O00 ATEWO: Rote\nPOT: 5.5 iW\nTEMaaO: Seay\nCORRENTE; Rd.a A\nW SERDE: SE20UNaNTIaE\n### blackhat psm6 (conf 39.8)\nSIEMENS\nMOTONM Chetnico\nPOOCLO: 1LAZ\nCoO AYEwOr Mite\nPots $.S kw\nFensao: S00 V\nCORRENTE: B24 A\nN SUSIEs SEQORS6T7D4e\n### blackhat psm4 (conf 43.0)\nSIEMENS\nMOTONM Chetnico\nPOOCLO: 1LAZ\nC0O AYEwOr Mode\nPots $.S kw\nFensao: S00 V\nCORRENTE: B24 A\nN SUSIEs SEQORS6T7D4e",
+    "tempo_s": 3.185,
+    "suporte": {
+      "codigo": 0.318,
+      "fabricante": 1.0,
+      "modelo": 0.239,
+      "serie": 0.239,
+      "campo_1": 0.387,
+      "campo_2": 0.273,
+      "campo_3": 0.244
+    },
+    "fusao_bruta": {
+      "codigo": "C-06",
+      "fabricante": "SIEMENS",
+      "modelo": "LA",
+      "serie": "SI2019087340",
+      "campo_1": "5",
+      "campo_2": "5",
+      "campo_3": "33.4"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 255.2,
+      "saturacao": 0.0,
+      "sem_nitidez": true,
+      "reflexo": false
+    },
+    "rejeitados": [
+      "codigo='C-06': suporte 0.32 < 0.4",
+      "modelo='LA': suporte 0.24 < 0.4",
+      "serie='SI2019087340': suporte 0.24 < 0.4",
+      "campo_1='5': suporte 0.39 < 0.4",
+      "campo_2='5': suporte 0.27 < 0.4",
+      "campo_3='33.4': suporte 0.24 < 0.4"
+    ]
+  },
+  "M-07_desgaste_oclusao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "ABB",
+      "modelo": "H2BAX",
+      "serie": "",
+      "campo_1": "45.0",
+      "campo_2": "440",
+      "campo_3": ""
+    },
+    "texto_bruto": "### otsu psm6 (conf 48.1)\nARB.\nMOTOR ELETRICO oe —_\nMODELO: ROUAX. ~~\ncop AT: ~ =\nPOT: 45.0 > See\nTENSAO: 440 V\nCORRENTE: Pawo @\nN SERI@P=ABOOK ooo 8 ———ae\n### otsu psm4 (conf 51.8)\nABB\nMOTOR ELETRICO\nMODELG: MaGAX\nCOD AT?\nPOT: 45.0 >\nTENSAO: 440 V\nCORRENTE: Paws *\nM SERIG@r-ABOOL 5.2 W 5\n### otsu psm3 (conf 48.8)\nABB _\nMOTOR ELETRICO\nMODELO: R2BAX\ncop AT: ~\nPOT: 45.0 >\nTENSAO: 440 V\nCORRENTE: Paws *\nM SERIG@r-ABOOL 5.2 W 5\n### adapt psm6 (conf 54.0)\nABB\nMOTOR ELETRICO _—_\nMODELO: H2BAX~ —\nCOD ATivw > —\nPOT: 45.0 > =\nTENSAO: 440 V\nCORRENTE: 72:0 2\nN SERTE==AB2022636223 ——oee\n### adapt psm4 (conf 63.2)\nABB_.\nMOTOR ELETRICO\nMODELO: H2BAX—\nCOD ATivy\nPOT: 45.0 >\nTENSAO: 440 V\nCORRENTE: 72.0 4\nN SERTErAB2020 2020024\n### adapt psm3 (conf 63.2)\nABB_.\nMOTOR ELETRICO\nMODELO: H2BAX—\nCOD ATivy\nPOT: 45.0 >\nTENSAO: 440 V\nCORRENTE: 72.0 4\nN SERTErAB2020 2020024\n### cinza_norm psm6 (conf 47.7)\nABD Se i\nMOTOR ELETRICO pice salient,\nMODELO: H2BAX. yy\nCoD ATIVe —\nPOT: 45.0 } 2\nTENSAO: 440 V\nCORRENTE: P2008\nN SERIG@r=AB2O05 610004 ———=\n### cinza_norm psm4 (conf 62.7)\nABB _\nMOTOR ELETRICO\nMODELO: M2BAX.\nCOD ATI)\nPOT: 45.0 }\nTENSAO: 440 V\nCORRENTE: P20\"\nN SERI@r-AB2OL SL LC004\n### cinza_norm psm3 (conf 61.3)\nABB _\nMOTOR ELETRICO\nMODELO: M2BAX.\nCop ATIVO\nPOT: 45.0 }\nTENSAO: 440 V\nCORRENTE: P20\"\nN SERI@r-AB2OL SL LC004\n### blackhat psm6 (conf 49.3)\nae +: Sng Rcalaaea .\nMOTOR ELETRICO Eee etches\nMODELO: H2BAX™ ass\nCOD ATIVOT 7 —\nPOT: 45.0 } “enn\nTENSAO: 440 V\nCORRENTE: P29\" =A\nN SERTEr=AB26C2610094 —_—_—_—_—\n### blackhat psm4 (conf 65.0)\nABB _\nMOTOR ELETRICO\nMODELO: H2BAX”\nCoD ATIVOT™ 7\nPOT: 45.0 }\nTENSAO: 440 V\nCORRENTE: 729\" \"A\nN SERI€r=AB2OC2610094",
+    "tempo_s": 2.355,
+    "suporte": {
+      "codigo": 0.0,
+      "fabricante": 0.865,
+      "modelo": 0.568,
+      "serie": 0.084,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 0.229
+    },
+    "fusao_bruta": {
+      "codigo": "",
+      "fabricante": "ABB",
+      "modelo": "H2BAX",
+      "serie": "AB2022636223",
+      "campo_1": "45.0",
+      "campo_2": "440",
+      "campo_3": "72.0"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 397.2,
+      "saturacao": 0.0,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": [
+      "serie='AB2022636223': suporte 0.08 < 0.4",
+      "campo_3='72.0': suporte 0.23 < 0.4"
+    ]
+  },
+  "M-08_nominal.png": {
+    "campos": {
+      "codigo": "M-08",
+      "fabricante": "WEG",
+      "modelo": "W22MAGNET",
+      "serie": "WG2026003317",
+      "campo_1": "15.0",
+      "campo_2": "380",
+      "campo_3": "28.6"
+    },
+    "texto_bruto": "### otsu psm6 (conf 91.0)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2626003317\n### otsu psm4 (conf 91.0)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2626003317\n### otsu psm3 (conf 91.0)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2626003317\n### adapt psm6 (conf 92.6)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2026003317\n### adapt psm4 (conf 92.6)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2026003317\n### adapt psm3 (conf 92.6)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2026003317\n### cinza_norm psm6 (conf 92.5)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2026003317\n### cinza_norm psm4 (conf 92.5)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2026003317\n### cinza_norm psm3 (conf 92.5)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2026003317\n### blackhat psm6 (conf 91.5)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2026003317\n### blackhat psm4 (conf 91.8)\nWEG\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\nPOT: 15.0 kW\nTENSAO: 380 V\nCORRENTE: 28.6 A\nN SERIE: WG2026003317",
+    "tempo_s": 1.865,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 1.0,
+      "serie": 0.733,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "M-08",
+      "fabricante": "WEG",
+      "modelo": "W22MAGNET",
+      "serie": "WG2026003317",
+      "campo_1": "15.0",
+      "campo_2": "380",
+      "campo_3": "28.6"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 3487.5,
+      "saturacao": 0.0148,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "M-09_reflexo_especular.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "TOSHIBA",
+      "modelo": "TEF",
+      "serie": "TS2020774125",
+      "campo_1": "30.0",
+      "campo_2": "440",
+      "campo_3": "48.3"
+    },
+    "texto_bruto": "### otsu psm6 (conf 84.4)\nTOSHIBA\nMOTOR ELETRI*\nMODELO: TEF\nCOD ATIVO:\nPOT: 30.0\nTENSAO: 440\nCORRENTE: 48.3\nN SERIE: TS2020774125\n### otsu psm4 (conf 82.9)\nTOSHIBA\nMOTOR ELETRI*\nMODELO: TEF\nCOD ATIVO:\nPOT: 30.0\nTENSAO: 440\nCORRENTE: 48.3 ..\nN SERIE: 1TS2020774125\n### otsu psm3 (conf 82.9)\nTOSHIBA\nMOTOR ELETRI*\nMODELO: TEF\nCOD ATIVO:\nPOT: 30.0\nTENSAO: 440\nCORRENTE: 48.3 ..\nN SERIE: 1TS2020774125\n### adapt psm6 (conf 84.6)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: TEFC\nCOD ATIVO: ©\nPOT: 30.0 Kl.\nTENSAO: 440 Vv\nCORRENTE: 48.3 A\nN SERIE: 182020774125\n### adapt psm4 (conf 84.0)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: TEFC\nCOD ATIVO: 1°\nPOT: 30.0 KI.\nTENSAO: 440 V\nCORRENTE: 48.3 A\nN SERIE: 1TS2020774125\n### adapt psm3 (conf 84.0)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: TEFC\nCOD ATIVO: 1°\nPOT: 30.0 KI.\nTENSAO: 440 V\nCORRENTE: 48.3 A\nN SERIE: 1TS2020774125\n### cinza_norm psm6 (conf 88.8)\nTOSHIBA\nMOTOR ELETRIC\nMODELO: TEF\nCOD ATIVO:\nPOT: 30.0\nTENSAO: 440\nCORRENTE: 48.3 A\nN SERIE: 1TS2020774125\n### cinza_norm psm4 (conf 90.9)\nTOSHIBA\nMOTOR ELETRIC\nMODELO: TEF\nCOD ATIVO:\nPOT: 30.0 |\nTENSAO: 440\nCORRENTE: 48.3 A\nN SERIE: 1TS2020774125\n### cinza_norm psm3 (conf 90.9)\nTOSHIBA\nMOTOR ELETRIC\nMODELO: TEF\nCOD ATIVO:\nPOT: 30.0 |\nTENSAO: 440\nCORRENTE: 48.3 A\nN SERIE: 1TS2020774125\n### blackhat psm6 (conf 85.8)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: TEFC\nCOD ATIVO: }\nPOT: 30.0 ki\nTENSAO: 440 \\V\nCORRENTE: 48.3 A\nN SERIE: TS2020774125\n### blackhat psm4 (conf 85.5)\nTOSHIBA\nMOTOR ELETRICO\nMODELO: TEFC\nCOD ATIVO: !\nPOT: 30.0 k\\\nTENSAO: 440 V\nCORRENTE: 48.3 A\nN SERIE: 1TS2020774125",
+    "tempo_s": 1.853,
+    "suporte": {
+      "codigo": 0.0,
+      "fabricante": 1.0,
+      "modelo": 0.558,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "",
+      "fabricante": "TOSHIBA",
+      "modelo": "TEF",
+      "serie": "TS2020774125",
+      "campo_1": "30.0",
+      "campo_2": "440",
+      "campo_3": "48.3"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 2161.9,
+      "saturacao": 0.4205,
+      "sem_nitidez": false,
+      "reflexo": true
+    },
+    "rejeitados": []
+  },
+  "M-10_baixa_resolucao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SIEMENS",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "3.0",
+      "campo_2": "",
+      "campo_3": "9.8"
+    },
+    "texto_bruto": "### otsu psm6 (conf 43.4)\nSIEMENS\nMOTOR CLR IRIKO\nMOOCLO: 198\nCOO ATYEVO: #-30\nPOT: 3.0 my\ntemsas: 220 ¥\nCORRENTE: 0.8 A\n@ SERIZ: 5570246179006\n### otsu psm4 (conf 44.8)\nSIEMENS\nMOTOR CLR IRIKO\nMOOCLO: 198\nCOO ATYEVO: #-30\nPOT: 3.0 my\ntemias: 220 ¥\nCORRENTE: 0.8 A\n@ SERIZ: $£7024179006\n### otsu psm3 (conf 44.8)\nSIEMENS\nMOTOR CLR IRIKO\nMOOCLO: 198\nCOO ATYEVO: #-30\nPOT: 3.0 my\ntemias: 220 ¥\nCORRENTE: 0.8 A\n@ SERIZ: $£7024179006\n### adapt psm6 (conf 56.0)\nSIEMENS\nNoron tlermicg\nPCOCLO: 1718\nCCO ATL00: M20\nPOT: 2.6 hiv\nTes20: 229 V\nCCRIENTE: 9.9 A\nA SCOT: SLIOSELTIC IC\n### adapt psm4 (conf 48.3)\nSIEMENS\nNoron tlermicg\nPCOCLO: LTB\nCCO ATLV0: MLO\nPOT: 2.6 hiv\nTes20: 229 V\nCCRIENTE: 9.9 A\nA SCOT: SLIOSELTIC IC\n### adapt psm3 (conf 48.3)\nSIEMENS\nNoron tlermicg\nPCOCLO: LTB\nCCO ATLV0: MLO\nPOT: 2.6 hiv\nTes20: 229 V\nCCRIENTE: 9.9 A\nA SCOT: SLIOSELTIC IC\n### cinza_norm psm6 (conf 50.7)\nSIEMENS\nMOTOR tLetaica\nMOOTLO: 1748\nCOO ATIWO: #-18\nPOT: 3.0 ay\nTEemsao: I Vv\nCORRENTE; 9.8 A\n® SORIE: SI2O241 29006\n### cinza_norm psm4 (conf 48.9)\nSIEMENS\nMOTOR tLetaica\nMOOTLO: 1748\nCOO ATIWO: #-18\nPOT: 3.0 ay\nTemsao: 228 V\nCORRENTE; 9.8 &\n® SERIE: SIIG2461 29006\n### cinza_norm psm3 (conf 48.9)\nSIEMENS\nMOTOR tLetaica\nMOOTLO: 1748\nCOO ATIWO: #-18\nPOT: 3.0 ay\nTemsao: 228 V\nCORRENTE; 9.8 &\n® SERIE: SIIG2461 29006\n### wiener3.2 psm6 (conf 27.1)\nSIEMENS.\nMOF OMELES NICO)\nIMCOKLO: LOHG\nC00) AYLWO? Hi20)\nPOTS 2) RM\nFENSAO:) 2 \\V)\nCORRENTE: 958) A\n|W SLRIE= 582024123006\n### wiener3.2 psm4 (conf 31.0)\nSIEMENS\nNATO ELERNICD)\n|MCOLKLO:) LOHB\nC00) AYIWO? Hi20)\nPOT= 2D) RM\n¥ENS302) 229 \\V)\nCORRENTE: 9.84\nWi SGSIE= 582024123006\n### wiener2.0 psm6 (conf 29.0)\nSIEMENS\nPPO EWE ie\nREDELO: UPB\nOPO ATEw: Belk\nFOOT: 2h ew\nTEMSan: Fag ¥\nCORRENTE; W.8 &\nW SERDE: SE202aL SIE\n### wiener2.0 psm4 (conf 24.0)\nSIEMENS\nMPO ELE RACE\nRDOELO: UME\nbho ATEWO: Reh\nFOOT: 2h ew\nTEMSan: Fag ¥\nCORRENTE; W.8 &\nW SERDE: SE202aL SIE\n### blackhat psm6 (conf 47.1)\nSIEMENS\nMOTONM thetnico\nPOOCLO: Lut\nCoo AYEwo: Moke\nPots 3.8 kw\nTENS40: 220 V\nCORRENTE; 9,8 A\nN SC#IEs SEI20B4LI900€\n### blackhat psm4 (conf 48.7)\nSIEMENS\nMOTONM thetnico\nPOOCLO: Lrut\nCoo ATEwOr Mode\nPots 3.8 kw\nTENS40: 220 V\nCORRENTE: 9.8 A\nN SC#IEs SE2IOBW4LIIOV",
+    "tempo_s": 3.12,
+    "suporte": {
+      "codigo": 0.0,
+      "fabricante": 1.0,
+      "modelo": 0.256,
+      "serie": 0.089,
+      "campo_1": 0.461,
+      "campo_2": 0.271,
+      "campo_3": 0.415
+    },
+    "fusao_bruta": {
+      "codigo": "",
+      "fabricante": "SIEMENS",
+      "modelo": "1748",
+      "serie": "SI2024129006",
+      "campo_1": "3.0",
+      "campo_2": "229",
+      "campo_3": "9.8"
+    },
+    "dica_tipo": "M",
+    "diagnostico": {
+      "nitidez": 251.9,
+      "saturacao": 0.0,
+      "sem_nitidez": true,
+      "reflexo": false
+    },
+    "rejeitados": [
+      "modelo='1748': suporte 0.26 < 0.4",
+      "serie='SI2024129006': suporte 0.09 < 0.4",
+      "campo_2='229': suporte 0.27 < 0.4"
+    ]
+  },
+  "P-01_iluminacao_desigual.png": {
+    "campos": {
+      "codigo": "P-01",
+      "fabricante": "SCHNEIDER",
+      "modelo": "PRISMAP",
+      "serie": "SC2022550138",
+      "campo_1": "440",
+      "campo_2": "630",
+      "campo_3": "IP54"
+    },
+    "texto_bruto": "### otsu psm6 (conf 87.2)\nSCHNEIDER\n|| PAINEL ELETRICO\n| MODELO: PRISMAP\nCOD ATIVO: P-01\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: SC2022550138\n### otsu psm4 (conf 90.2)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: PRISMAP\nCOD ATIVO: P-01\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: SC2022550138\n### otsu psm3 (conf 90.2)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: PRISMAP\nCOD ATIVO: P-01\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: SC2022550138\n### adapt psm6 (conf 88.1)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: PRISMAP\nCOD ATIVO: P-0O1\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: SC2022550138\n### adapt psm4 (conf 89.8)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: PRISMAP\nCOD ATIVO: P-01\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: SC2022550138\n### adapt psm3 (conf 89.8)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: PRISMAP\nCOD ATIVO: P-01\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: SC2022550138\n### cinza_norm psm6 (conf 88.5)\n| SCHNEIDER\n| PAINEL ELETRICO\n| MODELO: PRISMAP\nCOD ATIVO: P-01\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: $C2022550138\n### cinza_norm psm4 (conf 89.9)\n| SCHNEIDER\n| PAINEL ELETRICO\nMODELO: PRISMAP\nCOD ATIVO: P-01\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: SC2022550138\n### cinza_norm psm3 (conf 90.0)\nCHNEIDER\nPAINEL ELETRICO\nMODELO: PRISMAP\nCOD ATIVO: P-01\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: S$C2022550138\n### blackhat psm6 (conf 89.0)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: PRISMAP\nCOD ATIVO: P-01\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: SC2022550138\n### blackhat psm4 (conf 90.0)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: PRISMAP\nCOD ATIVO: P-@1\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: SC2022550138",
+    "tempo_s": 1.867,
+    "suporte": {
+      "codigo": 0.912,
+      "fabricante": 1.0,
+      "modelo": 1.0,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "P-01",
+      "fabricante": "SCHNEIDER",
+      "modelo": "PRISMAP",
+      "serie": "SC2022550138",
+      "campo_1": "440",
+      "campo_2": "630",
+      "campo_3": "IP54"
+    },
+    "dica_tipo": "P",
+    "diagnostico": {
+      "nitidez": 1370.3,
+      "saturacao": 0.294,
+      "sem_nitidez": false,
+      "reflexo": true
+    },
+    "rejeitados": []
+  },
+  "P-02_baixo_contraste.png": {
+    "campos": {
+      "codigo": "P-02",
+      "fabricante": "SCHNEIDER",
+      "modelo": "BLOKSET",
+      "serie": "SC2020991447",
+      "campo_1": "380",
+      "campo_2": "1250",
+      "campo_3": "IP55"
+    },
+    "texto_bruto": "### otsu psm6 (conf 90.4)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: SC2020991447\n### otsu psm4 (conf 91.9)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: SC2020991447\n### otsu psm3 (conf 91.9)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: SC2020991447\n### adapt psm6 (conf 79.4)\ni - aay |\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: SC2020991447 |\n= -\n### adapt psm4 (conf 92.0)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: SC2020991447\n### adapt psm3 (conf 92.0)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: SC2020991447\n### cinza_norm psm6 (conf 89.8)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: S$C2020991447\n### cinza_norm psm4 (conf 91.9)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: SC2020991447\n### cinza_norm psm3 (conf 91.9)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: SC2020991447\n### blackhat psm6 (conf 90.3)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: S$C2020991447\n### blackhat psm4 (conf 92.1)\nSCHNEIDER\nPAINEL ELETRICO\nMODELO: BLOKSET\nCOD ATIVO: P-02\nTENSAO: 380 V\nCORRENTE NOM: 1250 A\nGRAU IP: IP55\nN SERIE: SC2020991447",
+    "tempo_s": 2.062,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 1.0,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "P-02",
+      "fabricante": "SCHNEIDER",
+      "modelo": "BLOKSET",
+      "serie": "SC2020991447",
+      "campo_1": "380",
+      "campo_2": "1250",
+      "campo_3": "IP55"
+    },
+    "dica_tipo": "P",
+    "diagnostico": {
+      "nitidez": 4172.3,
+      "saturacao": 0.0,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "P-03_nominal.png": {
+    "campos": {
+      "codigo": "P-03",
+      "fabricante": "SIEMENS",
+      "modelo": "SIVACON",
+      "serie": "SI2023204866",
+      "campo_1": "440",
+      "campo_2": "800",
+      "campo_3": "IP42"
+    },
+    "texto_bruto": "### otsu psm6 (conf 90.8)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2623204866\n### otsu psm4 (conf 91.6)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2623204866\n### otsu psm3 (conf 91.6)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2623204866\n### adapt psm6 (conf 92.1)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2023204866\n### adapt psm4 (conf 92.2)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2023204866\n### adapt psm3 (conf 92.2)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2023204866\n### cinza_norm psm6 (conf 91.7)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2023204866\n### cinza_norm psm4 (conf 91.8)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2023204866\n### cinza_norm psm3 (conf 91.8)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2023204866\n### blackhat psm6 (conf 90.8)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: $12023204866\n### blackhat psm4 (conf 91.0)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SIVACON\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\nN SERIE: SI2023204866",
+    "tempo_s": 1.819,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 1.0,
+      "serie": 0.729,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "P-03",
+      "fabricante": "SIEMENS",
+      "modelo": "SIVACON",
+      "serie": "SI2023204866",
+      "campo_1": "440",
+      "campo_2": "800",
+      "campo_3": "IP42"
+    },
+    "dica_tipo": "P",
+    "diagnostico": {
+      "nitidez": 3535.4,
+      "saturacao": 0.0153,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  },
+  "P-04_iluminacao_desigual.png": {
+    "campos": {
+      "codigo": "P-04",
+      "fabricante": "ABB",
+      "modelo": "MNS",
+      "serie": "AB2021736510",
+      "campo_1": "690",
+      "campo_2": "2000",
+      "campo_3": "IP31"
+    },
+    "texto_bruto": "### otsu psm6 (conf 89.1)\n| ABB\nPAINEL ELETRICO\n| MODELO: MNS\n| COD ATIVO: P-04\nTENSAO: 696 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### otsu psm4 (conf 91.8)\nABB\nPAINEL ELETRICO\nMODELO: MNS\n| COD ATIVO: P-04\nTENSAO: 690 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### otsu psm3 (conf 91.8)\nABB\nPAINEL ELETRICO\nMODELO: MNS\n| COD ATIVO: P-04\nTENSAO: 690 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### adapt psm6 (conf 91.7)\nABB\nPAINEL ELETRICO\nMODELO: MNS\nCOD ATIVO: P-04\n| TENSAO: 690 V\n| CORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### adapt psm4 (conf 92.9)\nABB\nPAINEL ELETRICO\nMODELO: MNS\nCOD ATIVO: P-04\nTENSAO: 690 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### adapt psm3 (conf 92.9)\nABB\nPAINEL ELETRICO\nMODELO: MNS\nCOD ATIVO: P-04\nTENSAO: 690 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### cinza_norm psm6 (conf 92.1)\n| ABB\nPAINEL ELETRICO\n| MODELO: MNS\n| COD ATIVO: P-04\nTENSAO: 690 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### cinza_norm psm4 (conf 92.5)\nPAINEL ELETRICO\nMODELO: MNS\n| COD ATIVO: P-04\nTENSAO: 690 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### cinza_norm psm3 (conf 92.8)\n| ABB\nPAINEL ELETRICO\nMODELO: MNS\n| COD ATIVO: P-04\nTENSAO: 690 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### blackhat psm6 (conf 90.8)\nABB |\nPAINEL ELETRICO\nMODELO: MNS\nCOD ATIVO: P-04\nTENSAO: 690 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510\n### blackhat psm4 (conf 93.0)\nABB\nPAINEL ELETRICO\nMODELO: MNS\nCOD ATIVO: P-04\nTENSAO: 690 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510",
+    "tempo_s": 2.091,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 0.908,
+      "modelo": 1.0,
+      "serie": 1.0,
+      "campo_1": 0.915,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "P-04",
+      "fabricante": "ABB",
+      "modelo": "MNS",
+      "serie": "AB2021736510",
+      "campo_1": "690",
+      "campo_2": "2000",
+      "campo_3": "IP31"
+    },
+    "dica_tipo": "P",
+    "diagnostico": {
+      "nitidez": 1336.5,
+      "saturacao": 0.2946,
+      "sem_nitidez": false,
+      "reflexo": true
+    },
+    "rejeitados": []
+  },
+  "P-05_desfoque.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SCHNEIDER",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "### otsu psm6 (conf 1.0)\n\n### otsu psm4 (conf 1.0)\n\n### otsu psm3 (conf 1.0)\n\n### adapt psm6 (conf 27.3)\nSCHREIOER\nFe esr tiiteano\nM2710 «Coxe\n(cd atls2 9 03\nTeed 302 y\nCCeorje’g we 439 4\nCoast L9s6\nwtrese Cecectenrece\n### adapt psm4 (conf 35.8)\nSCHNEIOER\nFa waritititeao\nPll410 Coste\n(cd atts 9 03\nTied stay\nCCeorje’g we 439 4\nCoay fm [986\nWtlele WLlerectearece\n### adapt psm3 (conf 35.8)\nSCHNEIOER\nFa waritititeao\nPll410 Coste\n(cd atts 9 03\nTied stay\nCCeorje’g we 439 4\nCoay fm [986\nWtlele WLlerectearece\n### cinza_norm psm6 (conf 1.0)\n\n### cinza_norm psm4 (conf 1.0)\n\n### cinza_norm psm3 (conf 1.0)\n\n### wiener3.2 psm6 (conf 41.3)\nSCHNEIDER\nPAINE. TLETEOCO\nMOOTLO: CAIN\nCOO ATIVO: F-OS\nTINM4o: 300 ¥\nCORRENTE MOM: 400 A\nae IP: IP\nNW SERIE: KDO2SeRDNI\n### wiener3.2 psm4 (conf 42.3)\nSCHNEIDER\nPAINE. TLETEOCO\nMOOTLO: CAIN\nCOO ATIVO: P-OS\nTINM4o: 300 ¥\nCORRENTE MOM: 400 A\nCaw IP: Ite\nWS SERIE: KDePSORDII\n### wiener2.0 psm6 (conf 31.2)\nSCHNEIDER |\nPart C1 Teo\n“00t.o Gee\n(oe ative * 0\ntwee, bee ¥\n(omeenTt wr eee 4\nwae i: wie\n© ORIt MM pereeeree\n### wiener2.0 psm4 (conf 1.0)\n\n### blackhat psm6 (conf 29.0)\nSCHNCIOLES\nPoem) 118 Tee ©\nSeod,.s) meee\nCoe OTT ee) Peet\nYewwsed, Joe §\nComece’g we e006 6\nean 3%y 184\n@ Leetd, Moyerseoererd\n### blackhat psm4 (conf 30.4)\nSCHNCIOLA\nPoem) 11.8 FT eet ©\nSeod,.s) meee\nCre O73 ee) Pees\nYewwsed, Joe §\nComece’g we e006 6\neeu %_ 1984\n@ Meeld, Moerseererd",
+    "tempo_s": 2.509,
+    "suporte": {
+      "codigo": 0.0,
+      "fabricante": 0.815,
+      "modelo": 0.366,
+      "serie": 0.0,
+      "campo_1": 0.0,
+      "campo_2": 0.0,
+      "campo_3": 0.0
+    },
+    "fusao_bruta": {
+      "codigo": "",
+      "fabricante": "SCHNEIDER",
+      "modelo": "CAIN",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "dica_tipo": "",
+    "diagnostico": {
+      "nitidez": 50.8,
+      "saturacao": 0.0,
+      "sem_nitidez": true,
+      "reflexo": false
+    },
+    "rejeitados": [
+      "modelo='CAIN': suporte 0.37 < 0.4"
+    ]
+  },
+  "P-06_nominal.png": {
+    "campos": {
+      "codigo": "P-06",
+      "fabricante": "SIEMENS",
+      "modelo": "8PU",
+      "serie": "SI2018619275",
+      "campo_1": "220",
+      "campo_2": "250",
+      "campo_3": "IP65"
+    },
+    "texto_bruto": "### otsu psm6 (conf 87.9)\nSIEMENS\nPAINEL ELETRICO\nMODELO: 8PU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: SI2018619275\n### otsu psm4 (conf 89.9)\nSIEMENS\nPAINEL ELETRICO\nMODELO: 8PU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: SI2018619275\n### otsu psm3 (conf 89.9)\nSIEMENS\nPAINEL ELETRICO\nMODELO: 8PU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: SI2018619275\n### adapt psm6 (conf 91.6)\nSIEMENS\nPAINEL ELETRICO\nMODELO: 8PU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: SI2018619275\n### adapt psm4 (conf 90.3)\nSIEMENS\nPAINEL ELETRICO\nMODELO: sPU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: SI2018619275\n### adapt psm3 (conf 90.3)\nSIEMENS\nPAINEL ELETRICO\nMODELO: sPU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: SI2018619275\n### cinza_norm psm6 (conf 87.8)\nSIEMENS\nPAINEL ELETRICO\nMODELO: 8PU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: $12018619275\n### cinza_norm psm4 (conf 90.2)\nSIEMENS\nPAINEL ELETRICO\nMODELO: 8PU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: SI2018619275\n### cinza_norm psm3 (conf 90.2)\nSIEMENS\nPAINEL ELETRICO\nMODELO: 8PU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: SI2018619275\n### blackhat psm6 (conf 89.2)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SPU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: $I2018619275\n### blackhat psm4 (conf 89.3)\nSIEMENS\nPAINEL ELETRICO\nMODELO: SPU\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\nN SERIE: SI2018619275",
+    "tempo_s": 1.853,
+    "suporte": {
+      "codigo": 1.0,
+      "fabricante": 1.0,
+      "modelo": 0.636,
+      "serie": 1.0,
+      "campo_1": 1.0,
+      "campo_2": 1.0,
+      "campo_3": 1.0
+    },
+    "fusao_bruta": {
+      "codigo": "P-06",
+      "fabricante": "SIEMENS",
+      "modelo": "8PU",
+      "serie": "SI2018619275",
+      "campo_1": "220",
+      "campo_2": "250",
+      "campo_3": "IP65"
+    },
+    "dica_tipo": "P",
+    "diagnostico": {
+      "nitidez": 3496.1,
+      "saturacao": 0.0149,
+      "sem_nitidez": false,
+      "reflexo": false
+    },
+    "rejeitados": []
+  }
+}

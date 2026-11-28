@@ -15,12 +15,13 @@ placa de um ativo e o sistema:
 | --- | --- | --- |
 | [`web/`](web) | HTML · Bootstrap 5 · JS puro | **Front-end** — login, ativos, leitura de placa, dashboard do ativo, histórico |
 | [`api/`](api) | Node 24 · Fastify · ESM | **Gateway** — login, ativos, OCR, R2 e ponte com o gêmeo digital |
-| [`ocr-processor/`](ocr-processor) | Python · FastAPI · pytesseract | **Worker** — pré-processa e lê a placa |
+| [`ocr-processor/`](ocr-processor) | Python · FastAPI · pytesseract | **Worker** — lê a placa com o pipeline B4 da Sprint 4 (`OCR_PIPELINE`); pesquisa das Sprints 2–4 em [`pesquisa/`](ocr-processor/pesquisa) |
 | [`storage/`](storage) | Node · `@aws-sdk/client-s3` | **Armazenamento** — Cloudflare R2 |
 | [`twin-sensor/`](twin-sensor) | Node · Fastify | **Sensor simulado** do Forzy (contrato `/get_s1`) |
-| [`twin-dashboard/`](twin-dashboard) | Python · Streamlit | **Dashboard Forzy** — código do [repositório do time](https://github.com/Nikkas1/forzy-digital-twin-core), lendo a telemetria pela API |
+| [`twin-dashboard/`](twin-dashboard) | Python · Streamlit | **Dashboard Forzy** — código do [repositório do time](https://github.com/Nikkas1/forzy-digital-twin-core), lendo a telemetria pela API; digital twin das Sprints 2–3 em [`pesquisa/`](twin-dashboard/pesquisa) |
 | [`node-red/`](node-red) | Node-RED | **Coleta** — fluxo "API Forzy Coleta": lê S1 e S2 a cada 5 s e grava em `Motor_Forzy` |
 | [`anomaly-detector/`](anomaly-detector) | Python · XGBoost | **Anomalias** — prevê cada sensor a partir do outro e sinaliza leituras fora do padrão |
+| [`maintenance-ai/`](maintenance-ai) | Python · scikit-learn · FastAPI | **Modelos e assistente RAG** das sprints (falhas, anomalias, QML, RAG) e `verificar.py`, que confere os números no CI |
 
 ## Arquitetura
 

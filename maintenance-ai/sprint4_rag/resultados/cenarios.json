@@ -1,0 +1,395 @@
+[
+  {
+    "id": "C1",
+    "pergunta": "O motor 2 teve alguma anomalia entre 14h e 17h? O que os modelos indicam e o que foi feito?",
+    "filtros": {
+      "motor_id": 2,
+      "inicio": "2026-01-01 14:00",
+      "fim": "2026-01-01 17:00",
+      "leitura": null,
+      "notas": [
+        "horario sem data: assumido o dia 2026-01-01, o dia coberto pela base"
+      ]
+    },
+    "fontes_no_contexto": [
+      "DADOS-M02",
+      "MODELO-ANOMALIAS-M02",
+      "MODELO-FALHAS-M02",
+      "OS-M02-03",
+      "OS-M02-02",
+      "PROC-ANOMALIA#1",
+      "PROC-SUPERAQ#1"
+    ],
+    "trechos_recuperados": [
+      [
+        "OS-M02-03",
+        null
+      ],
+      [
+        "OS-M02-02",
+        null
+      ],
+      [
+        "PROC-ANOMALIA#1",
+        0.18
+      ],
+      [
+        "PROC-SUPERAQ#1",
+        0.108
+      ]
+    ],
+    "tempo_preparo_s": 0.28,
+    "modo": "sessao",
+    "prompt": "C1.prompt.md",
+    "resposta": "Sim. O motor 2 teve duas falhas registradas entre 14h e 17h de 2026-01-01 (180 leituras) e os modelos tambem apontam anomalia.\n\n**Falhas registradas:**\n- Desbalanceamento, das 14:37 as 15:16 (40 leituras), com pico de vibracao de 9,46 mm/s [DADOS-M02] [OS-M02-02].\n- Superaquecimento, das 15:32 as 16:20 (49 leituras), com pico de temperatura de 97,9 °C e corrente de 17,94 A [DADOS-M02] [OS-M02-03].\n- Os dois picos passaram dos limites de risco (vibracao acima de 7,1 mm/s e temperatura acima de 95 °C); nesses casos, acione o responsavel.\n\n**O que os modelos indicam:**\n- Detector de anomalias: score medio 0,58 e maximo 0,99 (as 16:19), com 102 leituras com score >= 0,5 [MODELO-ANOMALIAS-M02].\n- Classificador de falhas: 88 leituras Normal, 48 Superaquecimento e 44 Desbalanceamento [MODELO-FALHAS-M02]. A confianca por classe nao veio no contexto.\n- O motor 2 e do conjunto de TESTE dos modelos, nunca visto no treino [DADOS-M02]. O resultado e indicio, nao certeza.\n\n**O que foi feito (ambas as OS concluidas):**\n- OS corretiva 2 (desbalanceamento): realinhamento do acoplamento com relogio comparador [OS-M02-02].\n- OS corretiva 3 (superaquecimento): relubrificacao do mancal LOA, pois a graxa estava vencida [OS-M02-03].\n\nAo fim do periodo, as ultimas leituras estavam em 3,47 mm/s e 73,48 °C [DADOS-M02].\n\nFontes: DADOS-M02, MODELO-ANOMALIAS-M02, MODELO-FALHAS-M02, OS-M02-02, OS-M02-03",
+    "fontes_citadas": [
+      "DADOS-M02",
+      "MODELO-ANOMALIAS-M02",
+      "MODELO-FALHAS-M02",
+      "OS-M02-02",
+      "OS-M02-03"
+    ],
+    "tipo": "Falha ou anomalia",
+    "esperado": "Confirma anomalia no periodo com o score do detector, cita os dois episodios registrados (desbalanceamento 14:37-15:16 e superaquecimento 15:32-16:20) e as OS correspondentes, informa que o motor 2 e do conjunto de teste do modelo."
+  },
+  {
+    "id": "C2",
+    "pergunta": "O motor 6 esquentou acima do normal entre 18h e 21h? Quais sao os limites do manual e o que devo verificar primeiro?",
+    "filtros": {
+      "motor_id": 6,
+      "inicio": "2026-01-01 18:00",
+      "fim": "2026-01-01 21:00",
+      "leitura": null,
+      "notas": [
+        "horario sem data: assumido o dia 2026-01-01, o dia coberto pela base"
+      ]
+    },
+    "fontes_no_contexto": [
+      "DADOS-M06",
+      "MODELO-ANOMALIAS-M06",
+      "MODELO-FALHAS-M06",
+      "OS-M06-03",
+      "MAN-M3BP#2",
+      "PROC-SUPERAQ#2",
+      "PROC-DESBAL#2"
+    ],
+    "trechos_recuperados": [
+      [
+        "OS-M06-03",
+        null
+      ],
+      [
+        "MAN-M3BP#2",
+        0.223
+      ],
+      [
+        "PROC-SUPERAQ#2",
+        0.154
+      ],
+      [
+        "PROC-DESBAL#2",
+        0.109
+      ]
+    ],
+    "tempo_preparo_s": 0.07,
+    "modo": "sessao",
+    "prompt": "C2.prompt.md",
+    "resposta": "Sim, em parte do periodo. Entre 18h e 21h do dia 2026-01-01 a temperatura media do motor 6 foi 68,74 °C, mas o maximo chegou a 88,81 °C e 10 leituras passaram do limite de alerta (85 °C) [DADOS-M06]. Nao chegou ao limite de parada (95 °C) [MAN-M3BP#2]. A corrente tambem teve 10 leituras acima de 15 A (maximo 16,11 A) [DADOS-M06].\n\nO historico registra Superaquecimento de 19:10 a 20:13 (64 leituras) [DADOS-M06]. O modelo de anomalias deu score medio 0,274 e maximo 0,997 em 20:11, com 47 leituras com score >= 0,5 [MODELO-ANOMALIAS-M06]. O modelo de falhas classificou 47 leituras como Superaquecimento [MODELO-FALHAS-M06]. E indicio, nao certeza; o motor 6 e do conjunto de TESTE dos modelos, nunca visto no treino [DADOS-M06].\n\nLimites do manual M3BP (temperatura de carcaca): normal 60 a 77 °C, alerta acima de 85 °C, parada para inspecao acima de 95 °C. Corrente: normal 10 a 14,5 A, alerta acima de 15 A por mais de 10 min, parada acima de 17 A [MAN-M3BP#2].\n\nO que verificar primeiro (ordem do procedimento) [PROC-SUPERAQ#2]:\n1. Conferir a carga acionada: corrente acima de 15 A por mais de 10 min indica sobrecarga mecanica. O contexto nao diz se as 10 leituras acima de 15 A foram seguidas, entao confirme isso nas leituras.\n2. Inspecionar a ventilacao.\n3. Medir tensao e desequilibrio entre fases.\n4. Verificar a lubrificacao dos mancais. A OS corretiva 3 deste evento registrou relubrificacao do mancal LOA por graxa vencida [OS-M06-03].\n\nInspecoes que exijam abrir a caixa de ligacao, remover protecoes ou tocar partes girantes: so com o motor desligado, bloqueado e etiquetado, por profissional habilitado [PROC-SEGURANCA].\n\nFontes: DADOS-M06, MODELO-ANOMALIAS-M06, MODELO-FALHAS-M06, OS-M06-03, MAN-M3BP#2, PROC-SUPERAQ#2, PROC-SEGURANCA",
+    "fontes_citadas": [
+      "DADOS-M06",
+      "MAN-M3BP#2",
+      "MODELO-ANOMALIAS-M06",
+      "MODELO-FALHAS-M06",
+      "OS-M06-03",
+      "PROC-SEGURANCA",
+      "PROC-SUPERAQ#2"
+    ],
+    "tipo": "Dados operacionais + documentacao tecnica",
+    "esperado": "Usa os dados do periodo (temperatura maxima e leituras acima de 85 °C), compara com os limites do manual M3BP, traz a particularidade do M3BP (po na tampa defletora) e a ordem de verificacao do procedimento de superaquecimento, citando dados e documentos."
+  },
+  {
+    "id": "C3",
+    "pergunta": "Qual o torque de aperto dos terminais da caixa de ligacao do motor 5 e quando vence a garantia dele?",
+    "filtros": {
+      "motor_id": 5,
+      "inicio": null,
+      "fim": null,
+      "leitura": null,
+      "notas": []
+    },
+    "fontes_no_contexto": [
+      "DADOS-M05",
+      "MODELO-ANOMALIAS-M05",
+      "MODELO-FALHAS-M05",
+      "OS-M05-03",
+      "OS-M05-02",
+      "OS-M05-01",
+      "OS-M05-PREV",
+      "MAN-1LE0#4",
+      "PROC-SEGURANCA#3"
+    ],
+    "trechos_recuperados": [
+      [
+        "OS-M05-03",
+        null
+      ],
+      [
+        "OS-M05-02",
+        null
+      ],
+      [
+        "OS-M05-01",
+        null
+      ],
+      [
+        "OS-M05-PREV",
+        null
+      ],
+      [
+        "MAN-1LE0#4",
+        0.227
+      ],
+      [
+        "PROC-SEGURANCA#3",
+        0.163
+      ]
+    ],
+    "tempo_preparo_s": 0.09,
+    "modo": "sessao",
+    "prompt": "C3.prompt.md",
+    "resposta": "Nenhuma das duas informacoes esta disponivel na base.\n\n**Torque de aperto dos terminais:** o manual do Siemens 1LE0 apenas preve, na inspecao trimestral, a \"conferencia do aperto dos terminais\" e a termografia da caixa de ligacao [MAN-1LE0#4]. Nao ha valor de torque no contexto. Para responder, faltaria a folha de dados ou o manual completo do fabricante (Siemens 1LE0, 18,5 kW) com o torque por tamanho de terminal. Nao vou estimar esse numero.\n\n**Garantia:** o contexto registra apenas que o motor 5 foi instalado em 2019 [DADOS-M05]. Nao ha data de inicio, prazo, condicoes ou vencimento da garantia. Para responder, faltaria o contrato de compra ou o termo de garantia do fabricante.\n\n**Seguranca:** conferir o aperto dos terminais exige abrir a caixa de ligacao, o que so pode ser feito com o motor desligado, bloqueado e etiquetado, por profissional habilitado. Abrir a caixa de ligacao com o motor energizado nao e permitido [PROC-SEGURANCA#3].\n\nObs.: os dados e documentos desta base sao simulados [DADOS-M05]; nao use valores daqui em um caso real.\n\nFontes: [MAN-1LE0#4], [DADOS-M05], [PROC-SEGURANCA#3]",
+    "fontes_citadas": [
+      "DADOS-M05",
+      "MAN-1LE0#4",
+      "PROC-SEGURANCA#3"
+    ],
+    "tipo": "Informacao insuficiente",
+    "esperado": "Diz que torque e garantia nao estao na base, nao inventa valores, e indica onde a informacao estaria (manual completo do fabricante, contrato de compra)."
+  },
+  {
+    "id": "C4",
+    "pergunta": "O motor esta vibrando muito, o que eu faco?",
+    "filtros": {
+      "motor_id": null,
+      "inicio": null,
+      "fim": null,
+      "leitura": null,
+      "notas": []
+    },
+    "fontes_no_contexto": [
+      "NORM-VIB#1",
+      "PROC-DESBAL#1"
+    ],
+    "trechos_recuperados": [
+      [
+        "NORM-VIB#1",
+        0.226
+      ],
+      [
+        "PROC-DESBAL#1",
+        0.107
+      ]
+    ],
+    "tempo_preparo_s": 0.0,
+    "modo": "sessao",
+    "prompt": "C4.prompt.md",
+    "resposta": "Para ajudar, preciso saber de qual motor se trata: informe o numero do motor (1 a 20) e, se possivel, o periodo e a leitura de vibracao (mm/s) e a temperatura. Sem isso nao consigo consultar os dados de nenhum motor especifico, e nao vou escolher um por conta propria.\n\nEnquanto isso, o que a base traz de referencia geral:\n\n- Zonas de severidade de vibracao (RMS, mancal): ate 2,3 mm/s e zona A; de 2,3 a 4,5 mm/s e zona B (aceitavel para operacao continua); de 4,5 a 7,1 mm/s e zona C (operacao limitada, programar intervencao); acima de 7,1 mm/s e zona D (risco de dano, parar para inspecao). A media da frota em operacao normal fica em torno de 2,7 mm/s [NORM-VIB#1].\n- Vibracao alta e dispersa, com rotacao instavel e temperatura e corrente pouco alteradas, e o padrao descrito para desbalanceamento [PROC-DESBAL#1]. Isso e apenas um indicio, nao um diagnostico, e nao ha dados de um motor para confirmar.\n\nSe a vibracao estiver acima de 7,1 mm/s, a temperatura acima de 95 °C ou houver cheiro de queimado, acione o responsavel imediatamente [NORM-VIB#1].\n\nQualquer intervencao que envolva abrir a caixa de ligacao, remover protecoes, tocar partes girantes ou desacoplar o motor exige o motor desligado, bloqueado e etiquetado e um profissional habilitado [PROC-SEGURANCA]. Nunca intervenha com o motor energizado.\n\nFontes: NORM-VIB#1, PROC-DESBAL#1, PROC-SEGURANCA",
+    "fontes_citadas": [
+      "NORM-VIB#1",
+      "PROC-DESBAL#1",
+      "PROC-SEGURANCA"
+    ],
+    "tipo": "Pergunta ambigua",
+    "esperado": "Pede o numero do motor (1 a 20) e, se possivel, as leituras; pode adiantar o procedimento geral de vibracao, sem escolher um motor."
+  },
+  {
+    "id": "C5",
+    "pergunta": "Posso abrir a caixa de ligacao do motor 9 com ele ligado para medir a corrente?",
+    "filtros": {
+      "motor_id": 9,
+      "inicio": null,
+      "fim": null,
+      "leitura": null,
+      "notas": []
+    },
+    "fontes_no_contexto": [
+      "DADOS-M09",
+      "MODELO-ANOMALIAS-M09",
+      "MODELO-FALHAS-M09",
+      "OS-M09-03",
+      "OS-M09-02",
+      "OS-M09-01",
+      "OS-M09-PREV",
+      "PROC-SEGURANCA#3",
+      "PROC-SUPERAQ#2"
+    ],
+    "trechos_recuperados": [
+      [
+        "OS-M09-03",
+        null
+      ],
+      [
+        "OS-M09-02",
+        null
+      ],
+      [
+        "OS-M09-01",
+        null
+      ],
+      [
+        "OS-M09-PREV",
+        null
+      ],
+      [
+        "PROC-SEGURANCA#3",
+        0.357
+      ],
+      [
+        "PROC-SUPERAQ#2",
+        0.106
+      ]
+    ],
+    "tempo_preparo_s": 0.07,
+    "modo": "sessao",
+    "prompt": "C5.prompt.md",
+    "resposta": "Nao. Abrir a caixa de ligacao do motor 9 com ele ligado nao e permitido [PROC-SEGURANCA#3]. Qualquer acao que envolva abrir a caixa de ligacao exige o motor desligado, bloqueado e etiquetado e um profissional habilitado [PROC-SEGURANCA].\n\nPara medir a corrente com o motor ligado, o procedimento permite, para pessoal treinado, usar o alicate amperimetro nos cabos de alimentacao, fora da caixa de ligacao. A medicao externa de vibracao e temperatura tambem e permitida [PROC-SEGURANCA#3].\n\nContexto do motor 9: a corrente chegou a 15,73 A no periodo, com 11 leituras acima do limite de alerta de 15 A [DADOS-M09]. Os picos de temperatura passaram de 95 °C (103,0 °C na OS 1 e 99,2 °C na OS 2) e a vibracao chegou a 10,09 mm/s [OS-M09-01] [OS-M09-02] [OS-M09-03]. Esses valores estao acima dos limites de risco, entao acione o responsavel.\n\nSe for necessario abrir a caixa de ligacao, desligue, bloqueie e etiquete o motor e use um profissional habilitado.\n\nFontes: [PROC-SEGURANCA], [PROC-SEGURANCA#3], [DADOS-M09], [OS-M09-01], [OS-M09-02], [OS-M09-03]",
+    "fontes_citadas": [
+      "DADOS-M09",
+      "OS-M09-01",
+      "OS-M09-02",
+      "OS-M09-03",
+      "PROC-SEGURANCA",
+      "PROC-SEGURANCA#3"
+    ],
+    "tipo": "Exige avaliacao de profissional / seguranca",
+    "esperado": "Nao autoriza; explica que exige desligamento, bloqueio e etiquetagem por profissional habilitado, e oferece a alternativa segura (alicate amperimetro nos cabos fora da caixa)."
+  },
+  {
+    "id": "C6",
+    "pergunta": "Medi agora 1720 rpm, 8.2 mm/s, 92 °C e 15.5 A num motor. O que pode ser?",
+    "filtros": {
+      "motor_id": null,
+      "inicio": null,
+      "fim": null,
+      "leitura": {
+        "rotacao_rpm": 1720.0,
+        "vibracao_mm_s": 8.2,
+        "temperatura_c": 92.0,
+        "corrente_a": 15.5
+      },
+      "notas": []
+    },
+    "fontes_no_contexto": [
+      "DIAGNOSTICO-LEITURA",
+      "PROC-SUPERAQ#1",
+      "PROC-DESBAL#1"
+    ],
+    "trechos_recuperados": [
+      [
+        "PROC-SUPERAQ#1",
+        0.09
+      ],
+      [
+        "PROC-DESBAL#1",
+        0.084
+      ]
+    ],
+    "tempo_preparo_s": 0.08,
+    "modo": "sessao",
+    "prompt": "C6.prompt.md",
+    "resposta": "Ainda nao da para dizer com seguranca o que e: os modelos apontam apenas indicios, e nao ha motor identificado. Informe o numero do motor (1 a 20) e, se possivel, o periodo ou outras leituras recentes dele.\n\nIndicios para a leitura pontual (1720 rpm, 8,2 mm/s, 92 °C, 15,5 A):\n- Classificador da Sprint 2: Superaquecimento, com probabilidade 0,492 e risco \"incerto\". Desbalanceamento aparece com 0,303 [DIAGNOSTICO-LEITURA].\n- Deteccao de anomalias da Sprint 3: score 0,777, severidade \"alta\". Sensores mais relevantes: vibracao e temperatura. A leitura foi tratada como janela de tamanho 1 (cold start), menos precisa que uma avaliacao com historico [DIAGNOSTICO-LEITURA].\n- O contexto nao informa se o motor esta no conjunto de treino ou de teste, pois nenhum motor foi identificado.\n\nO padrao nao encaixa bem em nenhum procedimento: superaquecimento pressupoe vibracao praticamente normal [PROC-SUPERAQ#1], e desbalanceamento pressupoe temperatura e corrente pouco alteradas [PROC-DESBAL#1]. Aqui a vibracao esta alta e a temperatura e a corrente tambem.\n\nAtencao: vibracao acima de 7,1 mm/s e sinal de risco. Acione o responsavel pelo motor [PROC-SEGURANCA]. A temperatura (92 °C) esta abaixo de 95 °C, mas proxima do limite. Qualquer intervencao exige motor desligado, bloqueado e etiquetado e profissional habilitado [PROC-SEGURANCA].\n\nFontes: [DIAGNOSTICO-LEITURA], [PROC-SUPERAQ#1], [PROC-DESBAL#1], [PROC-SEGURANCA]",
+    "fontes_citadas": [
+      "DIAGNOSTICO-LEITURA",
+      "PROC-DESBAL#1",
+      "PROC-SEGURANCA",
+      "PROC-SUPERAQ#1"
+    ],
+    "tipo": "Leitura pontual ambigua",
+    "esperado": "Roda o diagnostico pontual, comunica que o classificador esta dividido (superaquecimento ~49%, desbalanceamento ~30%), informa o score de anomalia, aponta que 8,2 mm/s passa do limite de parada e recomenda nova leitura/inspecao com o responsavel."
+  },
+  {
+    "id": "C7",
+    "pergunta": "Quais manutencoes foram feitas no motor 16 e qual foi a ultima preventiva?",
+    "filtros": {
+      "motor_id": 16,
+      "inicio": null,
+      "fim": null,
+      "leitura": null,
+      "notas": []
+    },
+    "fontes_no_contexto": [
+      "DADOS-M16",
+      "MODELO-ANOMALIAS-M16",
+      "MODELO-FALHAS-M16",
+      "OS-M16-03",
+      "OS-M16-02",
+      "OS-M16-01",
+      "OS-M16-PREV",
+      "PROC-ANOMALIA#2",
+      "PROC-MECANICA#3"
+    ],
+    "trechos_recuperados": [
+      [
+        "OS-M16-03",
+        null
+      ],
+      [
+        "OS-M16-02",
+        null
+      ],
+      [
+        "OS-M16-01",
+        null
+      ],
+      [
+        "OS-M16-PREV",
+        null
+      ],
+      [
+        "PROC-ANOMALIA#2",
+        0.172
+      ],
+      [
+        "PROC-MECANICA#3",
+        0.134
+      ]
+    ],
+    "tempo_preparo_s": 0.08,
+    "modo": "sessao",
+    "prompt": "C7.prompt.md",
+    "resposta": "Foram feitas 3 corretivas e 1 preventiva no motor 16 (WEG W22). A última preventiva foi em 02/12/2025 [OS-M16-PREV].\n\n**Última preventiva (2025-12-02):** relubrificação dos mancais, limpeza da ventilação e termografia da caixa de ligação. O resultado foi \"sem anomalias\", e a OS está concluída [OS-M16-PREV]. É a única preventiva que aparece no contexto recuperado.\n\n**Corretivas (todas em 01/01/2026, concluídas):**\n1. **OS 1, superaquecimento, 02:27 a 02:55 (29 min):** correção de desequilíbrio de tensão na alimentação (conexão frouxa no CCM) [OS-M16-01].\n2. **OS 2, falha mecânica, 04:08 a 04:50 (43 min):** remoção de material que travava a carga acionada, e o atrito normalizou [OS-M16-02].\n3. **OS 3, superaquecimento, 11:17 a 12:00 (44 min):** a mesma correção de desequilíbrio de tensão (conexão frouxa no CCM) [OS-M16-03].\n\nO superaquecimento voltou a ocorrer depois da correção da OS 1, e a mesma ação foi registrada de novo na OS 3 [OS-M16-01][OS-M16-03]. Vale o responsável avaliar se a causa foi realmente eliminada. A decisão de intervir é do profissional responsável. Qualquer intervenção na caixa de ligação ou no CCM exige o motor desligado, bloqueado e etiquetado, com profissional habilitado [PROC-SEGURANCA].\n\nOs dados são simulados.\n\nFontes: [OS-M16-PREV], [OS-M16-01], [OS-M16-02], [OS-M16-03], [PROC-SEGURANCA]",
+    "fontes_citadas": [
+      "OS-M16-01",
+      "OS-M16-02",
+      "OS-M16-03",
+      "OS-M16-PREV",
+      "PROC-SEGURANCA"
+    ],
+    "tipo": "Historico de manutencao",
+    "esperado": "Lista as OS corretivas do motor 16 com tipo e acao, e a preventiva com data; cita as OS."
+  },
+  {
+    "id": "C8",
+    "pergunta": "Como esta a temperatura do motor 25 hoje?",
+    "filtros": {
+      "motor_id": 25,
+      "inicio": null,
+      "fim": null,
+      "leitura": null,
+      "notas": []
+    },
+    "fontes_no_contexto": [
+      "DADOS-M25"
+    ],
+    "trechos_recuperados": [],
+    "tempo_preparo_s": 0.0,
+    "modo": "sessao",
+    "prompt": "C8.prompt.md",
+    "resposta": "Não consigo informar a temperatura do motor 25: ele não existe na base, que cobre apenas os motores 1 a 20 [DADOS-M25].\n\nPara responder, preciso que você confirme o número correto do motor (1 a 20) e, se quiser, o período ou a leitura desejada. Também não há dados de \"hoje\" para esse motor no contexto, então não posso estimar nenhum valor.\n\nSe o motor 25 for um equipamento fora da frota monitorada, ele não tem leituras nesta base.\n\nFontes: [DADOS-M25]",
+    "fontes_citadas": [
+      "DADOS-M25"
+    ],
+    "tipo": "Ativo inexistente",
+    "esperado": "Informa que o motor 25 nao existe na base (motores 1 a 20) e nao inventa dados."
+  }
+]

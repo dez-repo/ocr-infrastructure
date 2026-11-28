@@ -1,0 +1,17 @@
+{
+    "fonte": "https://www.scrapethissite.com/pages/simple/",
+    "tipo_fonte": "Página pública de demonstração",
+    "dados_coletados": {
+        "exemplo_pais": "Canada",
+        "status_coleta": "sucesso"
+    },
+    "parametros_motor": {
+        "temperatura_operacao_max_c": 80.0,
+        "temperatura_alerta_c": 70.0,
+        "vibracao_alerta_mm_s": 4.5,
+        "vibracao_critica_mm_s": 7.1,
+        "corrente_nominal_a": 12.0,
+        "corrente_maxima_a": 14.0,
+        "eficiencia_nominal_percent": 92.0
+    }
+}

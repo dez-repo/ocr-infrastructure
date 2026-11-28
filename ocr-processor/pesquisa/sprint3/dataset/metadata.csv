@@ -1,0 +1,31 @@
+arquivo,codigo,tipo,condicao
+M-01_baixo_contraste.png,M-01,Motor eletrico,baixo_contraste
+M-02_ruido_alto.png,M-02,Motor eletrico,ruido_alto
+M-03_ruido_alto.png,M-03,Motor eletrico,ruido_alto
+M-04_desgaste_oclusao.png,M-04,Motor eletrico,desgaste_oclusao
+M-05_perspectiva.png,M-05,Motor eletrico,perspectiva
+M-06_baixa_resolucao.png,M-06,Motor eletrico,baixa_resolucao
+M-07_desgaste_oclusao.png,M-07,Motor eletrico,desgaste_oclusao
+M-08_nominal.png,M-08,Motor eletrico,nominal
+M-09_reflexo_especular.png,M-09,Motor eletrico,reflexo_especular
+M-10_baixa_resolucao.png,M-10,Motor eletrico,baixa_resolucao
+B-01_perspectiva.png,B-01,Bomba centrifuga,perspectiva
+B-02_iluminacao_desigual.png,B-02,Bomba centrifuga,iluminacao_desigual
+B-03_rotacao.png,B-03,Bomba centrifuga,rotacao
+B-04_desfoque.png,B-04,Bomba centrifuga,desfoque
+B-05_reflexo_especular.png,B-05,Bomba centrifuga,reflexo_especular
+B-06_desfoque.png,B-06,Bomba centrifuga,desfoque
+B-07_desgaste_oclusao.png,B-07,Bomba centrifuga,desgaste_oclusao
+B-08_rotacao.png,B-08,Bomba centrifuga,rotacao
+C-01_rotacao.png,C-01,Compressor de ar,rotacao
+C-02_ruido_alto.png,C-02,Compressor de ar,ruido_alto
+C-03_baixa_resolucao.png,C-03,Compressor de ar,baixa_resolucao
+C-04_baixo_contraste.png,C-04,Compressor de ar,baixo_contraste
+C-05_reflexo_especular.png,C-05,Compressor de ar,reflexo_especular
+C-06_perspectiva.png,C-06,Compressor de ar,perspectiva
+P-01_iluminacao_desigual.png,P-01,Painel eletrico,iluminacao_desigual
+P-02_baixo_contraste.png,P-02,Painel eletrico,baixo_contraste
+P-03_nominal.png,P-03,Painel eletrico,nominal
+P-04_iluminacao_desigual.png,P-04,Painel eletrico,iluminacao_desigual
+P-05_desfoque.png,P-05,Painel eletrico,desfoque
+P-06_nominal.png,P-06,Painel eletrico,nominal

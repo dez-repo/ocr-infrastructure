@@ -24,8 +24,8 @@ def _correct_rotation(gray, rotation: float):
     return cv2.warpAffine(gray, matrix, (width, height), borderValue=235)
 
 
-def preprocess(image_bytes: bytes, rotation: float = 0.0):
-    """Devolve a imagem binarizada pronta para OCR."""
+def to_gray(image_bytes: bytes, rotation: float = 0.0):
+    """Decodifica, converte para cinza e corrige a rotação informada."""
     image = _decode(image_bytes)
 
     is_decodable = image is not None
@@ -33,7 +33,12 @@ def preprocess(image_bytes: bytes, rotation: float = 0.0):
         raise ValueError("imagem inválida ou ilegível")
 
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    rotated = _correct_rotation(gray, rotation)
+    return _correct_rotation(gray, rotation)
+
+
+def preprocess(image_bytes: bytes, rotation: float = 0.0):
+    """Devolve a imagem binarizada pronta para OCR (pipeline baseline)."""
+    rotated = to_gray(image_bytes, rotation)
 
     clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))
     contrast = clahe.apply(rotated)

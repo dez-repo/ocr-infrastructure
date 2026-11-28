@@ -1,6 +1,6 @@
 """Contratos de entrada e saída do worker de OCR."""
 
-from typing import Optional
+from typing import List, Optional
 
 from pydantic import BaseModel
 
@@ -23,3 +23,7 @@ class OcrResponse(BaseModel):
     text: str
     fields: OcrFields
     processed_image_base64: str
+    # Extras opcionais (a API ignora): qual pipeline leu e por que algum
+    # valor lido foi descartado pela validação.
+    pipeline: Optional[str] = None
+    review: List[str] = []
