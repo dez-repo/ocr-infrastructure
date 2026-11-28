@@ -1,0 +1,8 @@
+{
+    "ativo_id": "MOTOR-001",
+    "timestamp": "2026-08-25T18:00:00",
+    "temperatura_c": 76.5,
+    "vibracao_mm_s": 5.2,
+    "corrente_a": 13.1,
+    "eficiencia_percent": 89.5
+}
