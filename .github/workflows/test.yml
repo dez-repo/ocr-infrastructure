@@ -75,6 +75,26 @@ jobs:
         working-directory: anomaly-detector
         run: python -m pytest -q
 
+  maintenance-ai:
+    name: maintenance-ai — verifica os números das sprints (Python 3.11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: install
+        working-directory: maintenance-ai
+        run: pip install -r requirements.txt
+      - name: verificar.py (modelos, RAG, APIs e leitura de placas)
+        working-directory: maintenance-ai
+        run: python verificar.py --visao
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-verificacao
+          path: maintenance-ai/verificacao/
+
   compose:
     name: docker compose config
     runs-on: ubuntu-latest
