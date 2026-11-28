@@ -1,0 +1,128 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    env:
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/home/deploy/apps/inteligent-machine' }}
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Prepare serve env
+      env:
+        NODE_ENV: ${{ vars.NODE_ENV || 'production' }}
+        LOG_LEVEL: ${{ vars.LOG_LEVEL || 'info' }}
+        APP_SECRET: ${{ secrets.APP_SECRET }}
+
+        AUTH_USERNAME: ${{ secrets.AUTH_USERNAME }}
+        AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
+        AUTH_TOKEN_TTL: ${{ vars.AUTH_TOKEN_TTL || '28800' }}
+
+        MONGO_USER: ${{ secrets.MONGO_USER }}
+        MONGO_PASS: ${{ secrets.MONGO_PASS }}
+        MONGO_DB: ${{ vars.MONGO_DB || 'intelligent_machine' }}
+
+        R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+        R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        R2_ORIGINALS_BUCKET: ${{ vars.R2_ORIGINALS_BUCKET }}
+        R2_PROCESSED_BUCKET: ${{ vars.R2_PROCESSED_BUCKET }}
+
+        WEB_API_BASE_URL: ${{ vars.WEB_API_BASE_URL }}
+        TWIN_DASHBOARD_URL: ${{ vars.TWIN_DASHBOARD_URL }}
+        TWIN_DASHBOARD_PORT: ${{ vars.TWIN_DASHBOARD_PORT || '8501' }}
+        SEED_DEMO_DATA: ${{ vars.SEED_DEMO_DATA || 'true' }}
+
+        FORZY_S1_URL: ${{ vars.FORZY_S1_URL }}
+        FORZY_S2_URL: ${{ vars.FORZY_S2_URL }}
+        ANOMALY_THRESHOLD: ${{ vars.ANOMALY_THRESHOLD || '4' }}
+      run: |
+        {
+          echo "# Internals"
+          echo "COMMIT_SHA=$GITHUB_SHA"
+          echo "NODE_ENV=$NODE_ENV"
+          echo "PORT=3000"
+          echo "LOG_LEVEL=$LOG_LEVEL"
+          echo "APP_SECRET=$APP_SECRET"
+          echo "## Login"
+          echo "AUTH_USERNAME=$AUTH_USERNAME"
+          echo "AUTH_PASSWORD=$AUTH_PASSWORD"
+          echo "AUTH_TOKEN_TTL=$AUTH_TOKEN_TTL"
+          echo "## Mongo (container interno)"
+          echo "MONGO_CONNECTION_TYPE=mongodb://"
+          echo "MONGO_USER=$MONGO_USER"
+          echo "MONGO_PASS=$MONGO_PASS"
+          echo "MONGO_HOST=mongodb"
+          echo "MONGO_PORT=27017"
+          echo "MONGO_DB=$MONGO_DB"
+          echo "OCR_JOBS_COLLECTION=ocr_jobs"
+          echo "ASSETS_COLLECTION=assets"
+          echo "MOTOR_FORZY_COLLECTION=Motor_Forzy"
+          echo "## Serviços internos"
+          echo "OCR_PROCESSOR_URL=http://ocr-processor:8000"
+          echo "TWIN_TELEMETRY_URL=http://twin-sensor:3001/get_s1"
+          echo "SEED_DEMO_DATA=$SEED_DEMO_DATA"
+          echo "## Coleta Forzy (Node-RED) e detector de anomalias"
+          echo "FORZY_S1_URL=$FORZY_S1_URL"
+          echo "FORZY_S2_URL=$FORZY_S2_URL"
+          echo "ANOMALY_THRESHOLD=$ANOMALY_THRESHOLD"
+          echo "## Storage (Cloudflare R2)"
+          echo "R2_ACCOUNT_ID=$R2_ACCOUNT_ID"
+          echo "R2_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID"
+          echo "R2_SECRET_ACCESS_KEY=$R2_SECRET_ACCESS_KEY"
+          echo "R2_ORIGINALS_BUCKET=$R2_ORIGINALS_BUCKET"
+          echo "R2_PROCESSED_BUCKET=$R2_PROCESSED_BUCKET"
+          echo "## URLs vistas pelo navegador"
+          echo "WEB_API_BASE_URL=$WEB_API_BASE_URL"
+          echo "TWIN_DASHBOARD_URL=$TWIN_DASHBOARD_URL"
+          echo "TWIN_DASHBOARD_PORT=$TWIN_DASHBOARD_PORT"
+        } > ~/.env
+    # Entre montar o `.env` e derrubar os containers: um nome que o passo acima
+    # não preencheu falha o release aqui, com o nome do que falta, em vez de
+    # subir uma stack que só descobre a falta no primeiro pedido.
+    - name: Check serve env
+      run: node scripts/check-env.mjs ~/.env
+
+    - name: Configure SSH
+      env:
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USERNAME }}
+        key: ${{ secrets.SSH_KEY }}
+      run: |
+        mkdir -p ~/.ssh/
+        echo "$key" | tr -d '\r' > ~/.ssh/id_key
+        chmod 400 ~/.ssh/id_key
+        cat >>~/.ssh/config <<END
+        Host server-url
+          HostName $host
+          User $username
+          IdentityFile ~/.ssh/id_key
+          StrictHostKeyChecking no
+        END
+
+    - name: clone on first deploy
+      run: ssh server-url "test -d $DEPLOY_PATH/.git || git clone git@github.com:${{ github.repository }}.git $DEPLOY_PATH"
+
+    - name: fetch changes
+      run: ssh server-url "cd $DEPLOY_PATH && git fetch --all"
+
+    - name: git pull
+      run: ssh server-url "cd $DEPLOY_PATH && git checkout main && git pull"
+
+    - name: Transfer .env to server
+      run: scp ~/.env server-url:$DEPLOY_PATH/.env
+
+    - name: stop containers
+      run: ssh server-url "sh $DEPLOY_PATH/scripts/stop-containers.sh"
+
+    - name: compose up
+      run: ssh server-url "cd $DEPLOY_PATH && docker compose up -d --build"

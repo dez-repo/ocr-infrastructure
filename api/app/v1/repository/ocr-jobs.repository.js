@@ -14,5 +14,9 @@ export const OcrJobs = (dependencies) => {
   return {
     insertOne: (job) => _jobs.insertOne(job),
     findOne: (query) => _jobs.findOne(query),
+    find: async (query = {}) => {
+      const cursor = await _jobs.find(query);
+      return cursor.sort({ createdAt: -1 }).toArray();
+    },
   };
 };

@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import fs from 'node:fs';
 
 import Fastify from 'fastify';
@@ -27,6 +27,8 @@ StartupConfig({
   logger,
   fastify,
   SimpleConnection,
+  createHmac,
+  timingSafeEqual,
 }).then(async (startupConfig) => {
   fastify.log.info('fastify started');
 
