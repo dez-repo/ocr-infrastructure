@@ -1,0 +1,392 @@
+{
+  "B-01_perspectiva.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "[KSB",
+      "modelo": "HECANORA",
+      "serie": "KSZO213304871",
+      "campo_1": "8",
+      "campo_2": "5",
+      "campo_3": "1750"
+    },
+    "texto_bruto": "[KSB\n[BOMBA CENTRIFUGA\n‘MODELO: HECANORA\n000 ATIVO: B-O1\nVAZAO! 128.8 m3/h\nPRESSAO; 6.5 bar\nROTACAO: 1750 rpm\nN SERIE: KSZO213304871",
+    "tempo_s": 0.155
+  },
+  "B-02_iluminacao_desigual.png": {
+    "campos": {
+      "codigo": "B-6@2",
+      "fabricante": "1 KSB",
+      "modelo": "ETANORM",
+      "serie": "KS2023118820",
+      "campo_1": "85.0",
+      "campo_2": "4.2",
+      "campo_3": "145"
+    },
+    "texto_bruto": "1 KSB\n\n| BOMBA CENTRIFUGA\nMODELO: ETANORM\nCOD ATIVO: B-6@2\nVAZAO: 85.0 m3/h\nPRESSAO: 4.2 bar\nROTACAO: 145@ rpm\nN SERIE: KS2023118820",
+    "tempo_s": 0.143
+  },
+  "B-03_rotacao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "Sonne",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "Sonne\ngoueh cern oee\none?* wee\ncod atsyo® g-03\nRTA 730-° walt\nreson 9.8 pat\ngotncho? 2900 rps\nN cert? 520200",
+    "tempo_s": 0.135
+  },
+  "B-04_desfoque.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SCHNZIOER",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "SCHNZIOER\n000084 Cinta VA\nWeel O: £7088\n\nCoe arTve: 6-66\nalas, 63.0 019\nwegitass 3.8 ber\netal ads 1440 rye\n\nUW SERITs WM reL0earIEF",
+    "tempo_s": 0.16
+  },
+  "B-05_reflexo_especular.png": {
+    "campos": {
+      "codigo": "B-¢",
+      "fabricante": "GRUNDFOS",
+      "modelo": "CR15",
+      "serie": "GF2025660348",
+      "campo_1": "17.5",
+      "campo_2": "10.4",
+      "campo_3": "3500"
+    },
+    "texto_bruto": "GRUNDFOS\nBOMBA CENTRIFUGA\nMODELO: CR15\n\nCOD ATIVO: B-¢\n\nVAZAO: 17.5 m3\nPRESSAO: 10.4 ba.\nROTACAO: 3500 rpm\n\nN SERIE: GF2025660348",
+    "tempo_s": 0.106
+  },
+  "B-06_desfoque.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "KSB",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "KSB\n006A C18 faa VCR\nPOCTLO: MRATITEC\n\nCoe aTrve: 6-06\nbAlees 60.0 03.0\nPetilAd: 17.0 ber\n\nOT alas) [000 eps\n\n@ E820. MLTeLAZZ OEP",
+    "tempo_s": 0.156
+  },
+  "B-07_desgaste_oclusao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SULZER_ ees",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "SULZER_ ees\nBOMBA CENTRIFUGA 7 —\nnove SPAMTSTAR ats\ncop ATET—7 wey Ome\nyazan 330.8, treme, oT! Boe\npaesgaor $8 bar als\nROTACAO? IN8O FPO ae\n\nW SERTER*6UZOD4S10255  —",
+    "tempo_s": 0.235
+  },
+  "B-08_rotacao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "Sonne",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "Sonne\na xn\nwooed? xed\ncod prsvo* p-02\nIRLDO® 450-8 walt\npress 4.3 Pe\ngothcho? 415° rp\nwv ERE’ 700",
+    "tempo_s": 0.123
+  },
+  "C-01_rotacao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "qnsere",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "22.8",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "qnsere\n—owenesson pe AR\none?* gnze\ncod gtyo® c-0}\npot: 22.8 wi\npress Anh? 3.5 pat\nyRZbO* 58-8 als\nN cert? ro",
+    "tempo_s": 0.136
+  },
+  "C-02_ruido_alto.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "See oe. a S |",
+      "modelo": "Le",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "See oe. a S |\n;COMPRESSDE PEAR = 2 I\npee seh i a ae a H\nj MODELO: Le ee oe |\n[DRO oo\none oe\nPere ERO AK eo |\npoke CR Oe, Se eee See A\neee ers",
+    "tempo_s": 0.362
+  },
+  "C-03_baixa_resolucao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "INGERSOLL",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "8",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "INGERSOLL\nCOMPRESSOR DE AA\nPCOILO: RSSI\n\nCO ATEOs C03\n\nPOT: $5.8 hv\n\nPLSSAO MAL: 7.5 dor\nVATAD: 152.0 V/6\n\nW SUAIC: TR2021815206",
+    "tempo_s": 0.144
+  },
+  "C-04_baixo_contraste.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "| KAESER : ,",
+      "modelo": "BSD75",
+      "serie": "KA2023309476",
+      "campo_1": "75.0",
+      "campo_2": "13.0",
+      "campo_3": ""
+    },
+    "texto_bruto": "| KAESER : ,\n| COMPRESSOR DE AR\n] MODELO: BSD75 :\n{Cop ATIVO: c-o4\n{ POT: 75.0 kw - :\n\nPRESSAO MAX: 13.0 bar . !\n]VAzA0: 128.5 /s ;\n\nN SERIE: KA2023309476 f",
+    "tempo_s": 0.148
+  },
+  "C-05_reflexo_especular.png": {
+    "campos": {
+      "codigo": "¢-¢",
+      "fabricante": "ATLASCOPCO",
+      "modelo": "GA15",
+      "serie": "AC2019452731",
+      "campo_1": "15.0",
+      "campo_2": "9.6",
+      "campo_3": "40.2"
+    },
+    "texto_bruto": "ATLASCOPCO\nCOMPRESSOR DE AR\nMODELO: GA15\n\nCoD ATIVO: ¢-¢\n\nPOT: 15.0 kW\n\nPRESSAO MAX: 9.6\nVAZAO: 40.2 U/s\n\nN SERIE: AC2019452731",
+    "tempo_s": 0.117
+  },
+  "C-06_perspectiva.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "feagseR",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "40.8",
+      "campo_2": "8.0",
+      "campo_3": ""
+    },
+    "texto_bruto": "feagseR\n‘COMPRESSOR DE AR\nODELO: ASDC\n(00 ATIVO: C-06\nPOT: 40.8 kW\nPRESSAO PAN: 8.0 bar\nVAZKO: 101.7 L/s\nW SERIE: KAZB25718063",
+    "tempo_s": 0.15
+  },
+  "M-01_baixo_contraste.png": {
+    "campos": {
+      "codigo": "H-01",
+      "fabricante": "WEG",
+      "modelo": "w22",
+      "serie": "WG2024118872",
+      "campo_1": "22.0",
+      "campo_2": "380",
+      "campo_3": "42.5"
+    },
+    "texto_bruto": "WEG\nj MOTOR ELETRICO .\n| MODELO: w22 . :\n| CoD ATIVO: H-01 7\n| POT: 22.0 kw - - i\nTENSAO: 380 V :\n| CORRENTE: 42.5 a :\nN SERIE: WG2024118872 :\nf",
+    "tempo_s": 0.125
+  },
+  "M-02_ruido_alto.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "nara ee Soe ee -",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "nara ee Soe ee -\n[eae a\nPSIEME : aC ee ae oe oa\n| moneta, ac Se oa\nne ee |\nees oo a5 ee ae a a oo & a a -\nfae oe oe o De ne\n\nFOE SN ee oe",
+    "tempo_s": 0.295
+  },
+  "M-03_ruido_alto.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "ee",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "ee\n[Morenci\np Mota Pe oo me\n{MOOELO:: ee. os\n|\nRac ee\nba ae Lo ee\n1 CORE fer e ee ee ey\nee sa\n[EO",
+    "tempo_s": 0.392
+  },
+  "M-04_desgaste_oclusao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "TOSHIBA, cere",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "7.5",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "TOSHIBA, cere\nMOTORELETRICO —\nHODELOT EOPCLOBAL . anes To.\nCoD ATI ae\npot: 7.5 cs pee\nqensaor 20Vo ee\nCORRENTE: RAAT TST ”\n\nH SERTER“752028339905 i ——",
+    "tempo_s": 0.253
+  },
+  "M-05_perspectiva.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "fweg",
+      "modelo": "Wel",
+      "serie": "",
+      "campo_1": "37.8",
+      "campo_2": "440",
+      "campo_3": "7"
+    },
+    "texto_bruto": "fweg\n‘MOTOR ELETRICO\nMODELO: Wel\nOOD ATIVO: H-O8\nPOT: 37.8 hit\nTENSAO: 440 V\nCORRENTE; $8.7 A\nW SERIE: WO2021450018",
+    "tempo_s": 0.132
+  },
+  "M-06_baixa_resolucao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SIEMENS",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "3",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "SIEMENS\n\nMOTOR CLRTRICO\nPCOLLO: 1LAZ\n\nCOO ATIVO: M06\n\nPOTs $.3 kif\n\nTimo: 332 ¥\nCORRENTES 31,4 A\n\nWH SCAIL: SI20L9377340",
+    "tempo_s": 0.152
+  },
+  "M-07_desgaste_oclusao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "ABB. oe",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "45.0",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "ABB. oe\nMOTOR ELETRICO . . ————\nnovesm mene” Dobe\ncop ATITIT ei\npot: 45.0 ds J a ~ a\nTENSAOE. MOV ec co\nCORRENTE? V270'At ee\nu SERIEPAB2022610025 \": CO ———",
+    "tempo_s": 0.251
+  },
+  "M-08_nominal.png": {
+    "campos": {
+      "codigo": "M-08",
+      "fabricante": "WEG",
+      "modelo": "W22MAGNET",
+      "serie": "WG2026003317",
+      "campo_1": "15.0",
+      "campo_2": "380",
+      "campo_3": "28.6"
+    },
+    "texto_bruto": "WEG\n\nMOTOR ELETRICO\nMODELO: W22MAGNET\nCOD ATIVO: M-08\n\nPOT: 15.0 kW\n\nTENSAO: 380 V\nCORRENTE: 28.6 A\n\nN SERIE: WG2026003317",
+    "tempo_s": 0.123
+  },
+  "M-09_reflexo_especular.png": {
+    "campos": {
+      "codigo": "M-C",
+      "fabricante": "TOSHIBA",
+      "modelo": "TEFC",
+      "serie": "152020774125,",
+      "campo_1": "30.0",
+      "campo_2": "440",
+      "campo_3": "48.3"
+    },
+    "texto_bruto": "TOSHIBA\n\nMOTOR ELETRICO\nMODELO: TEFC\n\nCOD ATIVO: M-C\n\nPOT: 30.0 kW\n\nTENSAO: 440 V\nCORRENTE: 48.3 A\n\nN SERIE: 152020774125,",
+    "tempo_s": 0.109
+  },
+  "M-10_baixa_resolucao.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SIEMENS",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "SIEMENS\n\nMOTOR CLETRICO\nPCOLLO: lus\n\nCCO ATINO: MLO\n\nOTs 3.0 kv\n\nTEmseo: 239 ¥\nCOREENTES 9.8 A\nWSUMIE: SL2024129008",
+    "tempo_s": 0.136
+  },
+  "P-01_iluminacao_desigual.png": {
+    "campos": {
+      "codigo": "P-@1",
+      "fabricante": "1 SCHNEIDER",
+      "modelo": "PRISMAP",
+      "serie": "$C2622550138",
+      "campo_1": "440",
+      "campo_2": "630",
+      "campo_3": "IP54"
+    },
+    "texto_bruto": "1 SCHNEIDER\n\n}) PAINEL ELETRICO\n\nH MODELO: PRISMAP\nCOD ATIVO: P-@1\nTENSAO: 440 V\nCORRENTE NOM: 630 A\nGRAU IP: IP54\nN SERIE: $C2622550138",
+    "tempo_s": 0.114
+  },
+  "P-02_baixo_contraste.png": {
+    "campos": {
+      "codigo": "P-62",
+      "fabricante": "| SCHNEIDER :",
+      "modelo": "BLOKSET",
+      "serie": "$c2020991447",
+      "campo_1": "380",
+      "campo_2": "1250",
+      "campo_3": "1"
+    },
+    "texto_bruto": "| SCHNEIDER :\n| PAINEL ELETRICO\n| MODELO: BLOKSET\n| COD ATIVO: P-62 :\nTENSAO: 380 V an oO\nCORRENTE NOM: 1250 A :\n| GRAU IP: 1P55 :\n| N SERIE: $c2020991447 &",
+    "tempo_s": 0.142
+  },
+  "P-03_nominal.png": {
+    "campos": {
+      "codigo": "P-03",
+      "fabricante": "SIEMENS",
+      "modelo": "SIVACON",
+      "serie": "$12023204866",
+      "campo_1": "440",
+      "campo_2": "800",
+      "campo_3": "IP42"
+    },
+    "texto_bruto": "SIEMENS\n\nPAINEL ELETRICO\nMODELO: SIVACON\n\nCOD ATIVO: P-03\nTENSAO: 440 V\nCORRENTE NOM: 800 A\nGRAU IP: IP42\n\nN SERIE: $12023204866",
+    "tempo_s": 0.108
+  },
+  "P-04_iluminacao_desigual.png": {
+    "campos": {
+      "codigo": "P-64",
+      "fabricante": "/ ABB",
+      "modelo": "MNS",
+      "serie": "AB2021736510",
+      "campo_1": "698",
+      "campo_2": "2000",
+      "campo_3": "IP31"
+    },
+    "texto_bruto": "/ ABB\n\n| PAINEL ELETRICO\n\n| MODELO: MNS\n\n| COD ATIVO: P-64\nTENSAO: 698 V\nCORRENTE NOM: 2000 A\nGRAU IP: IP31\nN SERIE: AB2021736510",
+    "tempo_s": 0.159
+  },
+  "P-05_desfoque.png": {
+    "campos": {
+      "codigo": "",
+      "fabricante": "SCHNEIDER",
+      "modelo": "",
+      "serie": "",
+      "campo_1": "",
+      "campo_2": "",
+      "campo_3": ""
+    },
+    "texto_bruto": "SCHNEIDER\nfama y CLE Taco\nOOOO: Grae\n\nCoO ATT vO: P-08\nTewtes, 300 8\nComagu’g mow, 400 A\nCand 205 tte\n\nBO $2028 s BC r0r0007026",
+    "tempo_s": 0.146
+  },
+  "P-06_nominal.png": {
+    "campos": {
+      "codigo": "P-06",
+      "fabricante": "SIEMENS",
+      "modelo": "8PU",
+      "serie": "$12018619275",
+      "campo_1": "220",
+      "campo_2": "250",
+      "campo_3": "IP65"
+    },
+    "texto_bruto": "SIEMENS\n\nPAINEL ELETRICO\nMODELO: 8PU\n\nCOD ATIVO: P-06\nTENSAO: 220 V\nCORRENTE NOM: 250 A\nGRAU IP: IP65\n\nN SERIE: $12018619275",
+    "tempo_s": 0.111
+  }
+}

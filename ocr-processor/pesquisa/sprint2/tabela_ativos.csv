@@ -1,0 +1,11 @@
+codigo_ativo,tipo,setor,fabricante,modelo,info_esperada_placa
+M-01,Motor elétrico,Linha de Produção 1,WEG,W22,"Cód., potência, tensão, corrente, nº série"
+M-02,Motor elétrico,Linha de Produção 1,Siemens,1LE0,"Cód., potência, tensão, corrente, nº série"
+M-03,Motor elétrico,Linha de Produção 2,ABB,M3BP,"Cód., potência, tensão, corrente, nº série"
+M-04,Motor elétrico,Linha de Produção 2,Toshiba,EQP-Global,"Cód., potência, tensão, corrente, nº série"
+B-01,Bomba centrífuga,Linha de Produção 1,KSB,Meganorm,"Cód., vazão, pressão, nº série"
+B-02,Bomba centrífuga,Linha de Produção 2,KSB,Meganorm,"Cód., vazão, pressão, nº série"
+C-01,Compressor de ar,Sala de Compressores,Atlas Copco,GA 22,"Cód., potência, pressão máx., nº série"
+C-02,Compressor de ar,Sala de Compressores,Atlas Copco,GA 22,"Cód., potência, pressão máx., nº série"
+P-01,Painel elétrico,Subestação / Painéis Elétricos,Schneider,Prisma+,"Cód., tensão, corrente nominal, IP"
+P-02,Painel elétrico,Subestação / Painéis Elétricos,Schneider,Prisma+,"Cód., tensão, corrente nominal, IP"
